@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IntelliAfrica — Drone Light Show — Module 1 Skybrush Studio for Blender</title>
+  <style>
+    :root {
+      --navy: #0d141c;
+      --navy-mid: #15202c;
+      --navy-soft: #1c2a3a;
+      --accent: #f5a623;
+      --text: #e8edf3;
+      --muted: #b7c2ce;
+      --heading: #f4f7fb;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: var(--text);
+      font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    }
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      padding: 56px 72px 88px;
+      background:
+        radial-gradient(1200px 600px at 100% -10%, rgba(245,166,35,.16), transparent 55%),
+        linear-gradient(180deg, #101820 0%, var(--navy) 55%, #080d13 100%);
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    h1, h2, h3 { color: var(--heading); margin: 0 0 .4em; font-weight: 700; letter-spacing: .01em; }
+    h1 { font-size: 72px; line-height: 1.05; }
+    h2 { font-size: 46px; line-height: 1.15; max-width: 1600px; }
+    h3 { font-size: 24px; color: var(--accent); }
+    p, li { font-size: 24px; line-height: 1.35; color: var(--text); }
+    .lede { font-size: 26px; color: var(--muted); max-width: 1500px; }
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .chrome {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      color: var(--muted);
+      border-top: 1px solid rgba(245,166,35,.28);
+      padding-top: 12px;
+    }
+    .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 40px; height: 920px; align-items: center; }
+    .hero.compact { height: 860px; grid-template-columns: .8fr 1.2fr; }
+    .hero-art img, .shot {
+      width: 100%;
+      height: auto;
+      max-height: 780px;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: #0a1016;
+    }
+    .shot-wide { max-height: 320px; }
+    .shot-short { max-height: 280px; margin-top: 16px; }
+    .thumb { width: 100%; height: 120px; object-fit: contain; background: #fff; border-radius: 8px; }
+    .pills { display: flex; gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
+    .pills li {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(245,166,35,.4);
+      font-size: 18px;
+      color: var(--accent);
+    }
+    .pills li:first-child { background: var(--accent); color: #0d141c; font-weight: 700; }
+    .grid-4, .grid-3 { display: grid; gap: 20px; margin-top: 28px; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-4.tight { margin-top: 18px; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .active-card { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(245,166,35,.35); }
+    .num { color: var(--accent); font-weight: 800; letter-spacing: .12em; margin: 0 0 8px; font-size: 14px; }
+    .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: start; margin-top: 12px; }
+    .split img { max-height: 720px; }
+    .split-top { display: flex; flex-direction: column; gap: 16px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 16px; }
+    figure { margin: 0; }
+    figcaption { color: var(--muted); font-size: 20px; margin-top: 10px; }
+    .callout {
+      background: var(--navy-soft);
+      border-left: 6px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    .callout.tall { min-height: 520px; }
+    .big-list { padding-left: 1.2em; }
+    .big-list li { margin: 0 0 14px; }
+    .note {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: rgba(245,166,35,.08);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 22px;
+    }
+    table.plain {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--navy-mid);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    table.plain th, table.plain td {
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: 22px;
+    }
+    table.plain th { color: var(--accent); }
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 48px;
+      font-size: 28px;
+      margin-top: 24px;
+    }
+    .steps li { margin: 6px 0; }
+    a { color: var(--accent); }
+    code { color: var(--accent); }
+    @media print {
+      html, body { background: #0d141c; }
+      .slide {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+    @page { size: 1920px 1080px; margin: 0; }
+  </style>
+</head>
+<body>
+
+<section class="slide" aria-label="Slide 1: Slide 1">
+  
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Course · Drone Light Show</p>
+      <h1>Skybrush Studio<br>for Blender</h1>
+      <p class="lede">Module 1 — design, validate, and export a show file before live playback.</p>
+      <ul class="pills">
+        <li>Studio</li>
+        <li>Protocol</li>
+        <li>Live</li>
+        <li>Server</li>
+      </ul>
+    </div>
+    <div class="hero-art">
+      <img src="assets/image1.jpeg" alt="Drone light-show figures formed from many points of light" class="shot">
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>01</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 2: Slide 2">
+  
+  <p class="eyebrow">Course map</p>
+  <h2>Four parts of this programme</h2>
+  <p class="lede">We follow the Skybrush toolchain. This module is the design desk. The later modules take the file into communication, live control, and the server.</p>
+  <div class="grid-4">
+    <article class="card active-card">
+      <p class="num">01</p>
+      <h3>Studio for Blender</h3>
+      <p>Author formations, lights, takeoff, landing, and export <code>.skyc</code>.</p>
+    </article>
+    <article class="card">
+      <p class="num">02</p>
+      <h3>Protocol specification</h3>
+      <p>How show data and commands move between software and the fleet.</p>
+    </article>
+    <article class="card">
+      <p class="num">03</p>
+      <h3>Skybrush Live</h3>
+      <p>Operator console: upload, clock, rehearsal, abort, and recovery.</p>
+    </article>
+    <article class="card">
+      <p class="num">04</p>
+      <h3>Skybrush Server</h3>
+      <p>Backend that talks to the aircraft and keeps the fleet in sync.</p>
+    </article>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>02</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 3: Slide 3">
+  
+  <p class="eyebrow">Module 1 outcomes</p>
+  <h2>By the end of this module you can</h2>
+  <div class="split">
+    <ul class="big-list">
+      <li>Name the hardware a Skybrush outdoor light-show drone needs.</li>
+      <li>Install Skybrush Studio for Blender on the current LTS release.</li>
+      <li>Explain takeoff grid, formations, storyboard, and transitions.</li>
+      <li>Walk a show from empty scene to a checked <code>.skyc</code> file.</li>
+    </ul>
+    <div class="callout">
+      <h3>This module does not</h3>
+      <p>Authorise public flying, replace aviation permissions, or replace Skybrush Live operator training. Design first. Fly later.</p>
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>03</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 4: Slide 4">
+  
+  <p class="eyebrow">Suite</p>
+  <h2>Where Studio sits in Skybrush</h2>
+  <div class="split">
+    <div>
+      <h3>Design and validation</h3>
+      <ul>
+        <li><strong>Studio for Blender</strong> — design frontend (this module)</li>
+        <li><strong>Studio Server</strong> — planning backend (cloud community or local licence)</li>
+        <li><strong>Viewer</strong> — 3D review and client preview</li>
+      </ul>
+      <h3>Execution (later modules)</h3>
+      <ul>
+        <li><strong>Live</strong> — show management frontend</li>
+        <li><strong>Server</strong> — fleet-control backend</li>
+        <li><strong>Firmware</strong> — ArduCopter-based show firmware on the aircraft</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <h3>Studio’s job</h3>
+      <p>Turn a Blender scene into trajectories, lights, and notes packed as one <code>.skyc</code> file that Viewer and Live can open.</p>
+      <p class="tiny">Docs: docs.skybrush.io</p>
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>04</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 5: Slide 5">
+  
+  <p class="eyebrow">Equipment</p>
+  <h2>A light-show drone is a system</h2>
+  <div class="split">
+    <div>
+      <p>Outdoor Skybrush shows use aircraft that can run a modified ArduCopter firmware. Pre-built firmware exists for common autopilot boards; otherwise you compile and flash it.</p>
+      <h3>Required</h3>
+      <ul>
+        <li>Flight controller that runs ArduPilot (microSD slot, prefer 2&nbsp;MB flash)</li>
+        <li>Wi-Fi module (station mode) to the ground-station router</li>
+        <li>GNSS receiver — RTK strongly recommended</li>
+        <li>RC receiver</li>
+        <li>Aerial RGB / RGBW light fixture</li>
+      </ul>
+      <h3>Optional</h3>
+      <ul><li>SiK telemetry radio as a secondary link</li></ul>
+    </div>
+    <img src="assets/image2.png" alt="Pixhawk 6X wiring diagram for a typical show airframe" class="shot">
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>05</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 6: Slide 6">
+  
+  <p class="eyebrow">Equipment</p>
+  <h2>Flight controller and Wi-Fi</h2>
+  <div class="split">
+    <div>
+      <h3>Flight controller</h3>
+      <ul>
+        <li>Must run ArduPilot and store the show plus logs on microSD.</li>
+        <li>2&nbsp;MB flash (and extra RAM) is strongly recommended — LED driving is memory-heavy.</li>
+        <li>Older 1&nbsp;MB boards are a tight fit for Skybrush firmware.</li>
+      </ul>
+      <h3>Wi-Fi</h3>
+      <ul>
+        <li>Each drone joins the ground-station router in station mode.</li>
+        <li>Used to upload trajectories and stream MAVLink telemetry.</li>
+        <li>Typical path: modified mavesp8266 on ESP8266. ESP32 if dual-band is required (official support still developing).</li>
+        <li>4G/5G + VPN needs an onboard computer — autopilots cannot terminate VPN themselves.</li>
+      </ul>
+    </div>
+    <img src="assets/image3.png" alt="Example ArduPilot-capable flight controller" class="shot">
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>06</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 7: Slide 7">
+  
+  <p class="eyebrow">Equipment</p>
+  <h2>RTK GNSS — recommended outdoors</h2>
+  <div class="split">
+    <img src="assets/image4.jpeg" alt="RTK GNSS module used for centimetre-level positioning" class="shot">
+    <div>
+      <ul class="big-list">
+        <li>Standard GNSS is often 2–3&nbsp;m. RTK can reach about 1–10&nbsp;cm when corrections are healthy.</li>
+        <li>Tighter accuracy → cleaner visuals, smaller spacing, safer shows.</li>
+        <li>You need an RTK-capable receiver on <strong>every drone</strong> and an RTK base (or other correction source) on the ground.</li>
+        <li>A non-RTK base cannot generate corrections. A non-RTK rover cannot apply them.</li>
+        <li>You can test without RTK, but you must open spacing and expect messier altitude.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>07</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 8: Slide 8">
+  
+  <p class="eyebrow">Equipment</p>
+  <h2>RC receiver — three jobs</h2>
+  <div class="split">
+    <div>
+      <ol class="big-list">
+        <li>Test-fly and tune new or modified airframes.</li>
+        <li>Start the show using the recommended Skybrush method.</li>
+        <li>Provide a backup control path in an emergency.</li>
+      </ol>
+      <p>Binding one transmitter to many aircraft is an operational problem you plan for — it is not automatic.</p>
+    </div>
+    <img src="assets/image5.png" alt="Example RC receiver used as a show and emergency link" class="shot">
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>08</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 9: Slide 9">
+  
+  <p class="eyebrow">Equipment</p>
+  <h2>Light fixtures Skybrush can drive</h2>
+  <div class="split-top">
+    <img src="assets/image6.png" alt="High-intensity aerial LED fixture" class="shot shot-wide">
+    <div class="grid-4 tight">
+      <article class="card">
+        <img src="assets/image7.jpeg" alt="PWM LED board" class="thumb">
+        <h3>PWM RGB / RGBW</h3>
+        <p>Three or four servo outputs to a custom LED board.</p>
+      </article>
+      <article class="card">
+        <img src="assets/image8.png" alt="NeoPixel LED string" class="thumb">
+        <h3>NeoPixel (WS2812)</h3>
+        <p>One serial line. Needs a stronger MCU (typically STM32H7), RAM, and DMA.</p>
+      </article>
+      <article class="card">
+        <img src="assets/image9.png" alt="I2C LED controller" class="thumb">
+        <h3>I2C module</h3>
+        <p>External MCU (for example Arduino Nano) as an I2C LED driver.</p>
+      </article>
+      <article class="card">
+        <img src="assets/image10.png" alt="ESP module used for Wi-Fi and LEDs" class="thumb">
+        <h3>Wi-Fi module LEDs</h3>
+        <p>ESP8266 / ESP32 firmware that handles MAVLink and the lights.</p>
+      </article>
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>09</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 10: Slide 10">
+  
+  <p class="eyebrow">Software</p>
+  <h2>Install Studio for Blender</h2>
+  <div class="split">
+    <ol class="big-list">
+      <li>Match Blender’s hardware guidance. You need a working internet connection.</li>
+      <li>Install the current Blender <strong>LTS</strong> (check blender.org — the manual was written against 5.0 LTS).</li>
+      <li>Download the Studio <code>.zip</code> from the Skybrush site. In Blender: <strong>Edit → Preferences → Add-ons → Install from Disk</strong>, then enable <em>Skybrush Studio</em>.</li>
+      <li>Blender 4.2+: <strong>Edit → Preferences → System → Allow Online Access</strong>. Raise network timeout for large fleets (export is the slow step; default is 10&nbsp;s).</li>
+      <li>This academy uses the <strong>community cloud Studio Server</strong>. A professional licence can run a local server instead.</li>
+    </ol>
+    <div>
+      <img src="assets/image12.png" alt="Blender hardware requirements page" class="shot"><img src="assets/image17.png" alt="Installing the Skybrush Studio add-on from disk" class="shot">
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>10</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 11: Slide 11">
+  
+  <p class="eyebrow">Software</p>
+  <h2>Updates and online planning</h2>
+  <div class="split">
+    <div>
+      <h3>Why online access matters</h3>
+      <p>Transition planning, formation decomposition, takeoff/landing planning, and export talk to Studio Server. Without network permission those operators fail.</p>
+      <h3>Updating the add-on</h3>
+      <ol>
+        <li>Disable the add-on</li>
+        <li>Install the new zip</li>
+        <li>Quit Blender completely</li>
+        <li>Restart and re-enable</li>
+      </ol>
+      <p>If it still misbehaves, uninstall fully and install again. Blender does not unload Python add-ons cleanly in-place.</p>
+    </div>
+    <img src="assets/image13.png" alt="Downloading a Blender LTS build" class="shot">
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>11</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 12: Slide 12">
+  
+  <p class="eyebrow">Key concepts</p>
+  <h2>Units, time, and coordinates</h2>
+  <div class="split">
+    <div>
+      <ul class="big-list">
+        <li><strong>1 Blender unit = 1 metre.</strong> Turn on metric units.</li>
+        <li><strong>Time is seconds.</strong> Use 25&nbsp;FPS (not 24) so samples line up with typical 100 / 400 / 1000&nbsp;Hz control loops. Output FPS must divide the scene FPS (25 → 5 is valid).</li>
+        <li><strong>Start the timeline at frame 0.</strong> Frame 0 is always t = 0 in the exported show, even if you export a sub-range.</li>
+        <li>Blender time is relative. The real-world start clock is set later in <strong>Skybrush Live</strong>.</li>
+      </ul>
+    </div>
+    <table class="plain">
+      <thead><tr><th>Blender</th><th>Live / world</th></tr></thead>
+      <tbody>
+        <tr><td>(0, 0, 0)</td><td>Show origin</td></tr>
+        <tr><td>+X</td><td>Front (show heading)</td></tr>
+        <tr><td>+Y</td><td>Left</td></tr>
+        <tr><td>+Z</td><td>Up</td></tr>
+        <tr><td>Z = 0</td><td>Ground</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <img src="assets/image18.jpeg" alt="Skybrush coordinate convention diagram" class="shot shot-short">
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>12</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 13: Slide 13">
+  
+  <p class="eyebrow">Key concepts</p>
+  <h2>Takeoff grid, formations, transitions</h2>
+  <div class="grid-3">
+    <article class="card">
+      <h3>Takeoff grid</h3>
+      <p>Drones start on the ground, usually 2–4&nbsp;m apart. Offset every second row if you need extra separation. Create Takeoff Grid builds the <code>Drones</code>, <code>Formations</code>, and <code>Templates</code> collections — do not rename <code>Formations</code>.</p>
+    </article>
+    <article class="card">
+      <h3>Formations</h3>
+      <p>Static or animated shapes. Markers can be empties, mesh origins, or vertices in a group named <code>Drones</code>. Marker count must equal fleet size.</p>
+    </article>
+    <article class="card">
+      <h3>Transitions</h3>
+      <p>Studio Server plans the paths between formations. Typical duration 15–30&nbsp;s. Storyboard entries must not overlap. Recalculate Transitions assigns drones to markers.</p>
+    </article>
+  </div>
+  <p class="note">For static, non-staggered moves: straight lines, zero speed at both ends, and spacing that should stay near 0.7 × the tighter of the two formations. Dynamic / staggered moves do not get that distance guarantee yet.</p>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>13</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 14: Slide 14">
+  
+  <p class="eyebrow">Key concepts</p>
+  <h2>Storyboard, RTH, lights</h2>
+  <div class="grid-3">
+    <article class="card">
+      <h3>Storyboard</h3>
+      <p>The show clock: each entry has a start frame, duration, and formation. Purpose (Takeoff / Show / Land) is written into <code>.skyc</code>. On site, Live keeps Show formations and can rebuild takeoff and landing.</p>
+    </article>
+    <article class="card">
+      <h3>Return-to-home &amp; land</h3>
+      <p>After the last artistic cue, RTH to ~10–20&nbsp;m above the landing grid, then Land to Z = 0. Drones may land on a different pad than they left — that is intentional. Exact pad return is a licensed Smart RTH feature.</p>
+    </article>
+    <article class="card">
+      <h3>Lights</h3>
+      <p>One RGB colour per drone per frame. Bake colours on the LED material, then overlay parametric effects in the LEDs tab. Firmware maps that to RGB or RGBW on the fixture.</p>
+    </article>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>14</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 15: Slide 15">
+  
+  <p class="eyebrow">Studio UI</p>
+  <h2>Five tabs in the 3D Viewport sidebar</h2>
+  <p class="lede">Press <strong>N</strong>. Use Blender for modelling and animation. Use these tabs to turn the scene into a show.</p>
+  <div class="split">
+    <ul class="big-list">
+      <li><strong>Skybrush</strong> — show type, origin, swarm, drone template</li>
+      <li><strong>Formations</strong> — grid, takeoff, RTH, land, storyboard</li>
+      <li><strong>LEDs</strong> — keyframed colour and parametric effects</li>
+      <li><strong>Pyro</strong> — optional launch triggers (licence-dependent)</li>
+      <li><strong>Safety &amp; Export</strong> — proximity / speed / altitude checks and <code>.skyc</code></li>
+    </ul>
+    <img src="assets/image37.png" alt="Blender sidebar showing the five Skybrush Studio tabs" class="shot">
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>15</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 16: Slide 16">
+  
+  <p class="eyebrow">Studio UI</p>
+  <h2>Show panel and Swarm panel</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/image20.jpeg" alt="Show panel with indoor/outdoor and origin fields" class="shot">
+      <figcaption>Show: indoor vs outdoor, optional lat / lon / heading baked into the file.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image21.jpeg" alt="Swarm panel with drone collection and template" class="shot">
+      <figcaption>Swarm: drone collection (default <code>Drones</code>), preferred acceleration, Sphere / Cone / custom template, radius before you build the grid.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>16</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 17: Slide 17">
+  
+  <p class="eyebrow">Studio UI</p>
+  <h2>Formations panel</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/image23.jpeg" alt="Formations panel tools" class="shot">
+      <figcaption>Create, update, and append formations. Create Takeoff Grid is the real project start.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image24.jpeg" alt="Create Takeoff Grid operator options" class="shot">
+      <figcaption>Rows, columns, count, spacing. Layered slots if several drones share one pad.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>17</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 18: Slide 18">
+  
+  <p class="eyebrow">Studio UI</p>
+  <h2>Takeoff, RTH, land</h2>
+  <div class="grid-3">
+    <figure>
+      <img src="assets/image25.jpeg" alt="Automatic takeoff operator" class="shot">
+      <figcaption>Takeoff uses average vertical speed, not peak. Layered takeoff if pads are tight.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image26.jpeg" alt="Return to home operator" class="shot">
+      <figcaption>RTH from the last formation to a hover above the landing grid.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image27.jpeg" alt="Landing operator" class="shot">
+      <figcaption>Land to Z = 0. Motor spindown delay spaces layers so nearby motors stop first.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>18</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 19: Slide 19">
+  
+  <p class="eyebrow">Studio UI</p>
+  <h2>Storyboard and transitions</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/image22.jpeg" alt="Storyboard list of formations" class="shot">
+      <figcaption>Start, duration, purpose, auto vs manual mapping. Leave Auto / Synchronized until you know why you would change it.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image42.png" alt="Storyboard in a working show file" class="shot">
+      <figcaption>After Recalculate Transitions, drones follow constraints during each formation window and blend between them.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>19</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 20: Slide 20">
+  
+  <p class="eyebrow">Studio UI</p>
+  <h2>LEDs tab</h2>
+  <div class="split">
+    <div>
+      <ul>
+        <li>LED colour lives on the <strong>first material slot</strong> (usually named like “LED color of …”).</li>
+        <li>Primary / secondary pickers do nothing until you Apply or Fade to.</li>
+        <li><strong>Apply</strong> = hard cut (two keyframes). <strong>Fade to</strong> = linear blend from the last key.</li>
+        <li>Gradients across a selection paint the fleet in one action.</li>
+        <li>Light Effects are parametric (ramp, image, or Python). They are not baked, so timing edits stay cheap, but playback is heavier.</li>
+      </ul>
+    </div>
+    <div>
+      <img src="assets/image31.jpeg" alt="LED Control panel" class="shot"><img src="assets/image32.jpeg" alt="Apply and Fade colour popup" class="shot">
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>20</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 21: Slide 21">
+  
+  <p class="eyebrow">Studio UI</p>
+  <h2>Safety Check and Export</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/image35.jpeg" alt="Safety Check panel" class="shot">
+      <figcaption>Proximity (red), altitude (yellow), velocity (blue), acceleration (magenta). Distances are centre-to-centre — add propeller size yourself.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image36.jpeg" alt="Export panel with .skyc options" class="shot">
+      <figcaption>Export to <code>.skyc</code> for Viewer and Live. Optional CSV and validation PDF. Trajectory and light FPS must divide scene FPS.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>21</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 22: Slide 22">
+  
+  <p class="eyebrow">Workflow</p>
+  <h2>1–2 · Sidebar, then takeoff grid</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/image38.png" alt="Skybrush tab Show and Swarm panels in a new file" class="shot">
+      <figcaption>Set indoor/outdoor, origin if you know it, drone template, then move to Formations.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image39.png" alt="Takeoff grid created in the 3D view" class="shot">
+      <figcaption>Create Takeoff Grid spawns the fleet, the first storyboard entry, and the collections Studio expects.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>22</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 23: Slide 23">
+  
+  <p class="eyebrow">Workflow</p>
+  <h2>3–4 · Automatic takeoff and formations</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/image40.png" alt="Fleet after automatic takeoff" class="shot">
+      <figcaption>Takeoff writes a second storyboard entry. Use average climb rate; peak speed will be higher.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image41.png" alt="Creating a formation from a mesh" class="shot">
+      <figcaption>Static: empties or vertices. Animated: put the mesh in the formation (vertex group <code>Drones</code>) so the drones ride the animation.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>23</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 24: Slide 24">
+  
+  <p class="eyebrow">Workflow</p>
+  <h2>5–7 · Storyboard, transitions, RTH</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/image43.png" alt="Return-to-home formation above the grid" class="shot">
+      <figcaption>Leave 15–30 s between formations. Recalculate Transitions. Then RTH and Land at the end.</figcaption>
+    </figure>
+    <div class="callout tall">
+      <h3>Marker count rule</h3>
+      <p>Too few markers: add placeholders so spare drones have somewhere to go. Too many: Recalculate Transitions will refuse.</p>
+      <h3>Purpose field</h3>
+      <p>Takeoff / Show / Land is not decoration. Live uses it when adapting the show on site.</p>
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>24</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 25: Slide 25">
+  
+  <p class="eyebrow">Workflow</p>
+  <h2>8–10 · Lights, check, export</h2>
+  <div class="pair">
+    <figure>
+      <img src="assets/image44.png" alt="LED colour applied across the fleet" class="shot">
+      <figcaption>Paint after motion is stable. Gradients and Light Effects sit on top of the base colour.</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/image45.png" alt="Export and safety workflow in the viewport" class="shot">
+      <figcaption>Clear viewport warnings. Validate Trajectories needs Viewer running. Then Export to <code>.skyc</code>.</figcaption>
+    </figure>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>25</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 26: Slide 26">
+  
+  <p class="eyebrow">Workflow</p>
+  <h2>Standard Studio sequence</h2>
+  <ol class="steps">
+    <li>Configure Show and Swarm</li>
+    <li>Create takeoff grid</li>
+    <li>Add takeoff</li>
+    <li>Design formations</li>
+    <li>Build the storyboard</li>
+    <li>Recalculate transitions</li>
+    <li>Add RTH and landing</li>
+    <li>Add LED programme</li>
+    <li>Run safety checks</li>
+    <li>Export <code>.skyc</code></li>
+  </ol>
+  <p class="note">Pyro and yaw are optional extras and generally need a professional licence. Do not block Module 1 on them.</p>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>26</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 27: Slide 27">
+  
+  <p class="eyebrow">Studio in practice</p>
+  <h2>A finished design still lives in Blender</h2>
+  <div class="hero compact">
+    <div class="hero-copy">
+      <p>The .skyc file is the handoff, not a replacement for the blend file. Keep the Blender project: that is where you edit formations, lights, and storyboard after a rehearsal note comes back from Live.</p>
+    </div>
+    <img src="assets/image46.jpeg" alt="Large formation in Blender with Skybrush panels open" class="shot">
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>27</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 28: Slide 28">
+  
+  <p class="eyebrow">Practice</p>
+  <h2>Module 1 studio task</h2>
+  <div class="split">
+    <ol class="big-list">
+      <li>Install Blender LTS + Studio, enable online access.</li>
+      <li>Build a small outdoor grid (for example 4 × 4, 3&nbsp;m spacing).</li>
+      <li>Add takeoff, two formations (one static, one from a simple mesh), storyboard with ≥15&nbsp;s transitions.</li>
+      <li>Recalculate transitions, RTH, land.</li>
+      <li>Apply a two-colour LED programme.</li>
+      <li>Clear proximity / altitude / speed warnings for your limits.</li>
+      <li>Export <code>.skyc</code> and open it in Viewer if you have it.</li>
+    </ol>
+    <div class="callout">
+      <h3>Bring to class</h3>
+      <p>The <code>.blend</code>, the <code>.skyc</code>, and a short note of any safety warning you could not clear and why.</p>
+    </div>
+  </div>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>28</span>
+  </footer>
+</section>
+
+<section class="slide" aria-label="Slide 29: Slide 29">
+  
+  <p class="eyebrow">Next</p>
+  <h2>Module 1 closes · Module 2 opens the protocol</h2>
+  <div class="grid-3">
+    <article class="card">
+      <p class="num">Done</p>
+      <h3>Studio for Blender</h3>
+      <p>Hardware picture, install, concepts, UI, and a file you can hand to Live.</p>
+    </article>
+    <article class="card active-card">
+      <p class="num">Next</p>
+      <h3>Protocol specification</h3>
+      <p>What is inside the show definition and how commands and telemetry are specified.</p>
+    </article>
+    <article class="card">
+      <p class="num">Later</p>
+      <h3>Live and Server</h3>
+      <p>Operator console, show clock, and the backend that talks to the fleet.</p>
+    </article>
+  </div>
+  <p class="lede">Reference: <a href="https://docs.skybrush.io/public/skybrush-studio-for-blender/latest/">Studio for Blender docs</a> · <a href="https://docs.skybrush.io/public/doc/latest/index.html">Skybrush documentation hub</a></p>
+
+  <footer class="chrome">
+    <span>IntelliAfrica · Drone Light Show</span>
+    <span>Module 1 · Skybrush Studio for Blender</span>
+    <span>29</span>
+  </footer>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+import "server-only";
+
+import { Prisma } from "@prisma/client";
+import type { Course } from "@/lib/courses";
+import { resolveCourseSlug } from "@/lib/course-slug-aliases";
+import { prisma } from "@/lib/db";
+
+const publishedCourse = {
+  published: true,
+} satisfies Prisma.CourseWhereInput;
+
+const courseDetailInclude = {
+  category: true,
+  modules: {
+    orderBy: { sortOrder: "asc" },
+    include: {
+      lessons: {
+        orderBy: { sortOrder: "asc" },
+      },
+    },
+  },
+  materials: {
+    orderBy: { createdAt: "asc" },
+  },
+} satisfies Prisma.CourseInclude;
+
+type CourseRecord = Prisma.CourseGetPayload<{
+  include: typeof courseDetailInclude;
+}>;
+
+function failPublicCourseQuery(context: string, error: unknown): never {
+  console.error(`[courses] ${context}`, error);
+  throw new Error("Unable to load course data. Please try again later.");
+}
+
+function toPublicCourse(course: CourseRecord): Course {
+  return {
+    slug: course.slug,
+    title: course.title,
+    shortDescription: course.shortDescription,
+    description: course.description,
+    overview: course.overview,
+    image: course.image,
+    previewVideoUrl: course.previewVideoUrl,
+    category: course.category.name,
+    learningOutcomes: course.learningOutcomes,
+    industryApplications: course.industryApplications,
+    requirements: course.requirements,
+    targetAudience: course.targetAudience,
+    modules: course.modules.map((module) => ({
+      title: module.title,
+      lessons: module.lessons.map((lesson) => lesson.title),
+    })),
+    materials: course.materials.map((material) => ({
+      title: material.title,
+      href: material.url || undefined,
+    })),
+  };
+}
+
+export async function getPublishedCourses(): Promise<Course[]> {
+  try {
+    const courses = await prisma.course.findMany({
+      where: publishedCourse,
+      orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
+      include: courseDetailInclude,
+    });
+
+    return courses.map(toPublicCourse);
+  } catch (error) {
+    failPublicCourseQuery("getPublishedCourses", error);
+  }
+}
+
+export async function getPublishedCourseBySlug(
+  slug: string,
+): Promise<Course | null> {
+  try {
+    const canonicalSlug = resolveCourseSlug(slug);
+    const course = await prisma.course.findFirst({
+      where: {
+        ...publishedCourse,
+        slug: canonicalSlug,
+      },
+      include: courseDetailInclude,
+    });
+
+    return course ? toPublicCourse(course) : null;
+  } catch (error) {
+    failPublicCourseQuery("getPublishedCourseBySlug", error);
+  }
+}
+
+export async function getPublishedCoursePageData(
+  slug: string,
+): Promise<{ id: string; course: Course } | null> {
+  try {
+    const canonicalSlug = resolveCourseSlug(slug);
+    const course = await prisma.course.findFirst({
+      where: {
+        ...publishedCourse,
+        slug: canonicalSlug,
+      },
+      include: courseDetailInclude,
+    });
+
+    if (!course) {
+      return null;
+    }
+
+    return {
+      id: course.id,
+      course: toPublicCourse(course),
+    };
+  } catch (error) {
+    failPublicCourseQuery("getPublishedCoursePageData", error);
+  }
+}
+
+export async function getPublishedCourseCategories(): Promise<string[]> {
+  try {
+    const categories = await prisma.courseCategory.findMany({
+      where: {
+        courses: {
+          some: publishedCourse,
+        },
+      },
+      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+      select: {
+        name: true,
+      },
+    });
+
+    return categories.map((category) => category.name);
+  } catch (error) {
+    failPublicCourseQuery("getPublishedCourseCategories", error);
+  }
+}
+
+export async function getPublishedCoursesByCategory(
+  categoryName: string,
+): Promise<Course[]> {
+  try {
+    const courses = await prisma.course.findMany({
+      where: {
+        ...publishedCourse,
+        category: {
+          name: categoryName,
+        },
+      },
+      orderBy: [{ sortOrder: "asc" }, { title: "asc" }],
+      include: courseDetailInclude,
+    });
+
+    return courses.map(toPublicCourse);
+  } catch (error) {
+    failPublicCourseQuery("getPublishedCoursesByCategory", error);
+  }
+}

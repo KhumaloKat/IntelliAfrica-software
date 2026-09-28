@@ -1,0 +1,97 @@
+Real Estate Infrastructure Inspection — sourced materials
+IntelliAfrica course slug: real-estate-infrastructure-inspection
+
+INFORMATION (summarise; do not paste manuals into slides)
+=========================================================
+South Africa (primary for this school)
+- SACAA UAS page: https://www.caa.co.za/industry-information/uas/
+  Commercial property work is not hobby flying. Typical stack: Air Service Licence,
+  UASOC, Remote Pilot Licence, Certificate of Registration, UAS Letter of Approval,
+  third-party insurance.
+- Civil Aviation Regulations Part 101.05.14 (26th amendment wording on Acts):
+  https://source.acts.co.za/civil-aviation-act-2009/nr425_101_05_14_operations_in_.php
+  Do not operate a UA within 50 m laterally of a structure or building unless the
+  operator holds a UASOC with Director approval, has the owner's permission, and
+  keeps people on the ground safe.
+- SACAA: do not fly 50 m or closer to people or to property without the owner's
+  permission; stay VLOS; inspect the aircraft before flight.
+- Privacy: POPIA applies to identifiable people on occupied sites. Neighbour
+  windows are in the brief, not an extra.
+
+Comparative (do not treat as SA law)
+- FAA commercial operators: https://www.faa.gov/uas/commercial_operators
+- FAA Part 107 is a US remote-pilot path. Useful for international clients only.
+
+Capture method (technical, not a licence)
+- Nadir lawnmower / double-grid for roofs; 45° oblique orbit or four-side passes
+  for edges, chimneys, eaves; then close stills of flashing, junctions, HVAC.
+- Overlap often cited at 70–85% when a mesh or orthomosaic is required.
+- Facade stand-off often cited around 12–18 m with 70–80% overlap (DroneDeploy
+  facade guidance is a vendor method, not a standard):
+  https://help.dronedeploy.com/hc/en-us/articles/21722056984215
+- Research target for 3D rooftop reconstruction (Queen's University / arXiv):
+  GSD about 0.75–1.26 cm with ~85% overlap:
+  https://arxiv.org/html/2504.02084v1
+- Condition language: cracks, stains, missing sealant, damaged masonry, loose
+  panels, ponding, blocked drains. Separate observed fact from inferred cause.
+  Escalate structure, electrics, and damp to a qualified person.
+
+Course boundary (already in courses.ts)
+- Does not replace a registered valuer, structural engineer, or building inspector.
+- Does not authorise access to restricted sites or issue SACAA credentials.
+
+PICTURES (downloaded into assets/)
+==================================
+CC BY-SA 4.0 — keep attribution on slides that use them
+- aerial-house-roof.jpg
+  Moat House Farm, Clavering. Hoothootwoot / Wikimedia Commons.
+  https://commons.wikimedia.org/wiki/File:Moat_House_2021.jpg
+- aerial-house-context.jpg
+  Ainsley House, Campbell, California. Grendelkhan / Wikimedia Commons.
+  https://commons.wikimedia.org/wiki/File:Aerial_view_of_Ainsley_House_in_Campbell,_California.jpg
+- aerial-site-grounds.jpg
+  Odyssey House, Yarra Main Trail. Bob Tan / Wikimedia Commons.
+  https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Odyssey_House_along_the_Yarra_Main_Trail.jpg
+- aerial-roof-detail.jpg
+  Haus am Horn, Weimar. Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons).
+  https://commons.wikimedia.org/wiki/File:Haus_am_Horn,_Luftaufnahme-0032.jpg
+- new-development-site.jpg
+  Neubaugebiet Efferen-West. Superbass / CC BY-SA 4.0 (via Wikimedia Commons).
+  https://commons.wikimedia.org/wiki/File:2020-08-02-Neubaugebiet_Efferen_West-0008.jpg
+
+CC BY 2.0
+- estate-grounds-hostel.jpg
+  Stayokay Ameland. dronepicr / Flickr via Wikimedia Commons.
+  https://commons.wikimedia.org/wiki/File:Stayokay_Ameland_jeugdherberg_Hollum.jpg
+
+Public domain (U.S. government)
+- hail-damaged-roof.jpg
+  FEMA Photo Library, Win Henderson, hail-damaged municipal roof, Moore OK, 2010.
+  Ground inspection photo — use as a condition-cue example, not as a drone still.
+  https://commons.wikimedia.org/wiki/File:FEMA_-_44371_-_FEMA_PA_inspection_of_a_hail_damaged_roof_in_OK.jpg
+
+Original IntelliAfrica diagrams (no third-party licence)
+- diagram-capture-patterns.png
+- diagram-roof-grid.png
+- diagram-facade-grid.png
+- diagram-site-assets.png
+- diagram-sa-50m-rule.png
+- diagram-handover.png
+
+South African photos added for the four module decks
+====================================================
+- sa-erinvale-estate.jpg — Erinvale Estate, Somerset West (DJI). Aerial Picture and Video / CC BY-SA 4.0
+- sa-erinvale-mountains.jpg — Erinvale and Hottentots Holland. SkyPixels / Wikimedia
+- sa-johannesburg-aerial.jpg — Johannesburg. Dominique Lancastre / CC BY-SA 4.0
+- sa-rosebank.jpg — Rosebank, Johannesburg. Unsplash via Commons (CC0)
+- sa-bryanston.jpg — Bryanston. Martie Swart / CC BY 2.0
+- sa-rondebosch.jpg — Rondebosch East Common. Discott / CC BY-SA 4.0
+- sa-soweto-roofs.jpg — Soweto roof stock. Matt-80 / CC BY 2.0
+- sa-welgelegen.jpg — Welgelegen Homestead, Mowbray. Wiki Loves Monuments / CC BY-SA
+- sa-knorhoek.jpg — Knorhoek Manor. Wiki Loves Monuments / CC BY-SA 4.0
+- sa-bokaap-facades.jpg — Bo-Kaap. Bernard Dupont / CC BY-SA 2.0
+- sa-bokaap-context.jpg — Bo-Kaap. Barry Haynes / CC BY-SA 4.0
+- sa-waterkloof.jpg — Waterkloof Village, Pretoria. JMK / Wikimedia Commons
+
+- Vendor marketing stills (United UAV, DJI ads, listing-site photos).
+- Copyrighted report templates. Summarise the checklist idea instead.
