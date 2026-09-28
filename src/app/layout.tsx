@@ -5,6 +5,7 @@ import { SiteChrome } from "@/components/layout/SiteChrome";
 import { site } from "@/lib/data";
 import "@/styles/next-adaptations.css";
 import "@/styles/brand.css";
+import "@/styles/cloud.css";
 
 export const metadata: Metadata = {
   title: {
@@ -12,6 +13,12 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  openGraph: {
+    title: `${site.name} | ${site.tagline}`,
+    description: site.description,
+    siteName: site.name,
+    type: "website",
+  },
   icons: {
     icon: [{ url: "/intelliafrica-logo.png", type: "image/png" }],
     shortcut: "/intelliafrica-logo.png",

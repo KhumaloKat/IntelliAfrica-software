@@ -20,6 +20,11 @@ export function LessonPdfSlides({ pdfUrl, pageCount }: LessonPdfSlidesProps) {
   const resolved = resolveMediaUrl(pdfUrl);
   const totalPages = Math.max(1, pageCount ?? 1);
   const [page, setPage] = useState(1);
+  const [trackedUrl, setTrackedUrl] = useState(resolved);
+  if (resolved !== trackedUrl) {
+    setTrackedUrl(resolved);
+    setPage(1);
+  }
   const [isFullscreen, setIsFullscreen] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const swipeStartX = useRef<number | null>(null);
@@ -47,10 +52,6 @@ export function LessonPdfSlides({ pdfUrl, pageCount }: LessonPdfSlidesProps) {
     }
     goTo(delta < 0 ? page + 1 : page - 1);
   }
-
-  useEffect(() => {
-    setPage(1);
-  }, [resolved]);
 
   useEffect(() => {
     function onFullscreenChange() {
@@ -131,8 +132,6 @@ export function LessonPdfSlides({ pdfUrl, pageCount }: LessonPdfSlidesProps) {
         aria-label={`Slide ${page} of ${totalPages}`}
       >
         {pageImageUrl ? (
-          // Cloudinary renders each PDF page as an image for swipe navigation.
-          // eslint-disable-next-line @next/next/no-img-element
           <img
             key={pageImageUrl}
             src={pageImageUrl}

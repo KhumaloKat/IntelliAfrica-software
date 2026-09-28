@@ -3,7 +3,7 @@ import { site } from "@/lib/data";
 
 export const metadata = {
   title: "About",
-  description: `About ${site.name}, a drone technology and training platform.`,
+  description: `About ${site.name}, a cloud and AI training platform.`,
 };
 
 export default function AboutPage() {

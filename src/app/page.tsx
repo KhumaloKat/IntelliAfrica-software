@@ -1,37 +1,24 @@
 import { Hero } from "@/components/home/Hero";
-// import { ServicesCarousel } from "@/components/home/ServicesCarousel";
-import { DroneApplications } from "@/components/home/DroneApplications";
-import { ApplyNow } from "@/components/home/ApplyNow";
-import { CoursesCarousel } from "@/components/home/CoursesCarousel";
-import { OurFacts } from "@/components/home/OurFacts";
+import { CloudSections } from "@/components/home/CloudSections";
+import { FeaturedCourses } from "@/components/home/FeaturedCourses";
 import { ContactUs } from "@/components/home/ContactUs";
-import { Reveal } from "@/components/ui/Reveal";
+import { featuredCourseSlugs } from "@/lib/data";
 import { getPublishedCourses } from "@/lib/server/courses";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const courses = await getPublishedCourses();
+  const featured = featuredCourseSlugs
+    .map((slug) => courses.find((course) => course.slug === slug))
+    .filter((course) => course !== undefined);
 
   return (
     <>
       <Hero />
-      {/* Hidden for now: Drone Training, Applications, and IT Solutions cards.
-      <ServicesCarousel />
-      */}
-      <Reveal>
-        <OurFacts />
-      </Reveal>
-      <DroneApplications />
-      <Reveal>
-        <ApplyNow />
-      </Reveal>
-      <Reveal>
-        <CoursesCarousel courses={courses} />
-      </Reveal>
-      <Reveal>
-        <ContactUs />
-      </Reveal>
+      <CloudSections />
+      <FeaturedCourses courses={featured.length > 0 ? featured : courses.slice(0, 6)} />
+      <ContactUs />
     </>
   );
 }

@@ -7,7 +7,7 @@ type CourseRequirementsProps = {
 export function CourseRequirements({ course }: CourseRequirementsProps) {
   return (
     <section className="course-section" aria-labelledby="requirements-heading">
-      <h2 id="requirements-heading">Requirements</h2>
+      <h2 id="requirements-heading">Prerequisites</h2>
       <p>
         These are suggested starting points, not official institutional entry
         requirements.

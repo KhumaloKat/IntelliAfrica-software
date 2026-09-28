@@ -16,6 +16,9 @@ type CourseFormValues = {
   categoryId: string;
   image: string;
   previewVideoUrl: string;
+  level: string;
+  platform: string;
+  durationLabel: string;
   learningOutcomes: string[];
   industryApplications: string[];
   requirements: string[];
@@ -84,6 +87,21 @@ export function CourseForm({
         <textarea name="overview" rows={6} defaultValue={defaults.overview} required />
       </label>
       <label>
+        Platform
+        <input name="platform" defaultValue={defaults.platform} placeholder="AWS, Azure, Google Cloud, AI, Data" />
+      </label>
+      <label>
+        Level
+        <input name="level" defaultValue={defaults.level} placeholder="Foundations, Intermediate, or Advanced" />
+      </label>
+      <label>
+        Duration label
+        <input name="durationLabel" defaultValue={defaults.durationLabel} placeholder="Leave blank until a cohort length is confirmed" />
+      </label>
+      <p className="admin-field-hint">
+        Do not enter a duration, price, or certification claim unless it has been confirmed for this course.
+      </p>
+      <label>
         Preview video URL (optional)
         <input
           name="previewVideoUrl"
@@ -102,7 +120,7 @@ export function CourseForm({
       />
       <StringListEditor
         name="industryApplications"
-        label="Industry applications"
+        label="Technologies and topics"
         initial={defaults.industryApplications}
       />
       <StringListEditor

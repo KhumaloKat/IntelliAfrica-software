@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition, type ChangeEvent } from "react";
+import { useRef, useState, useTransition, type ChangeEvent } from "react";
 import { updateStudentProfileImage } from "@/lib/auth/profile-actions";
 
 function initials(name: string) {
@@ -54,12 +54,13 @@ export function ProfilePhotoField({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [preview, setPreview] = useState(image);
+  const [trackedImage, setTrackedImage] = useState(image);
+  if (image !== trackedImage) {
+    setTrackedImage(image);
+    setPreview(image);
+  }
   const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
-
-  useEffect(() => {
-    setPreview(image);
-  }, [image]);
 
   function pickFile() {
     inputRef.current?.click();

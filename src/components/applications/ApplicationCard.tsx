@@ -1,8 +1,12 @@
 import { UiCard } from "@/components/ui/UiCard";
-import type { ApplicationArea } from "@/lib/data";
 
 type ApplicationCardProps = {
-  application: ApplicationArea;
+  application: {
+    title: string;
+    shortDescription: string;
+    image: string;
+    category: string;
+  };
 };
 
 export function ApplicationCard({ application }: ApplicationCardProps) {
@@ -14,7 +18,7 @@ export function ApplicationCard({ application }: ApplicationCardProps) {
       imageAlt=""
       badge={application.category}
       href="/courses"
-      ctaLabel="Explore Training"
+      ctaLabel="Explore courses"
     />
   );
 }

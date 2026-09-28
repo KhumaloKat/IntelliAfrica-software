@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -35,10 +36,10 @@ export function UiCard({
           {badge ? <span className="ui-card-badge">{badge}</span> : null}
           {href ? (
             <Link href={href} aria-label={title}>
-              <img src={image} alt={imageAlt} />
+              <Image src={image} alt={imageAlt} width={640} height={360} />
             </Link>
           ) : (
-            <img src={image} alt={imageAlt} />
+            <Image src={image} alt={imageAlt} width={640} height={360} />
           )}
         </div>
       ) : null}

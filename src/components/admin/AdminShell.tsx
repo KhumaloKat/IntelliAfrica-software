@@ -9,6 +9,7 @@ import { site } from "@/lib/data";
 const NAV = [
   { href: "/admin/dashboard", label: "Dashboard", icon: "fa-th-large" },
   { href: "/admin/courses", label: "Courses", icon: "fa-graduation-cap" },
+  { href: "/admin/learning-paths", label: "Learning paths", icon: "fa-road" },
   { href: "/admin/students", label: "Students", icon: "fa-users" },
   { href: "/admin/enrollments", label: "Enrollments", icon: "fa-id-card" },
   { href: "/admin/enrollment-requests", label: "Requests", icon: "fa-clipboard" },
@@ -106,7 +107,7 @@ export function AdminShell({
           </form>
           <p className="admin-hello">
             <strong>Hello, {firstName}</strong>
-            <span>See what's happening in real time.</span>
+            <span>See what is happening in real time.</span>
           </p>
           <div className="admin-top-actions">
             <Link

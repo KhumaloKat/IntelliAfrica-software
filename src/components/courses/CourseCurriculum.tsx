@@ -9,10 +9,7 @@ export function CourseCurriculum({ course }: CourseCurriculumProps) {
   return (
     <section className="course-section" aria-labelledby="curriculum-heading">
       <h2 id="curriculum-heading">Course Curriculum</h2>
-      <p>
-        The curriculum is organised into modules. Lesson content will be
-        delivered in a later learning platform phase.
-      </p>
+      <p>Open a module to see the topics covered. Lesson material is available after enrolment.</p>
       <Accordion
         items={course.modules.map((module, index) => ({
           id: `${course.slug}-module-${index + 1}`,

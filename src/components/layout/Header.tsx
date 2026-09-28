@@ -19,16 +19,20 @@ type NavItem = {
 };
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/", id: "top" },
+  { label: "Home", href: "/" },
+  { label: "Courses", href: "/courses" },
+  { label: "Learning Paths", href: "/learning-paths" },
   {
-    label: "Courses",
-    href: "/courses",
+    label: "Cloud Platforms",
+    href: "/platforms",
     children: [
-      { label: "Courses", href: "/courses" },
-      { label: "Applications", href: "/#applications", id: "applications" },
+      { label: "All platforms", href: "/platforms" },
+      { label: "AWS", href: "/courses?platform=AWS" },
+      { label: "Azure", href: "/courses?platform=Azure" },
+      { label: "Google Cloud", href: "/courses?platform=Google%20Cloud" },
     ],
   },
-  { label: "Contact", href: "/contact" },
+  { label: "AI & Data", href: "/ai-data" },
   {
     label: "About",
     href: "/about",
@@ -37,6 +41,7 @@ const NAV_ITEMS: NavItem[] = [
       { label: "Team", href: "/team" },
     ],
   },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header({ user }: { user: HeaderUser }) {
@@ -74,7 +79,7 @@ export function Header({ user }: { user: HeaderUser }) {
 
       const scrollPos = window.scrollY + 80;
       let current = "top";
-      for (const id of ["top", "applications", "courses"] as const) {
+      for (const id of ["top", "platforms", "ai-data", "courses"] as const) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollPos) {
           current = id;
@@ -146,14 +151,20 @@ export function Header({ user }: { user: HeaderUser }) {
       }
       return false;
     }
-    if (item.href === "/" && pathname === "/") {
-      return activeSection === "top";
+    if (item.href === "/") {
+      return pathname === "/";
     }
-    if (item.label === "Courses") {
-      return (
-        pathname.startsWith("/courses") ||
-        (isHome && activeSection === "applications")
-      );
+    if (item.href === "/courses" || item.label === "Courses") {
+      return pathname.startsWith("/courses");
+    }
+    if (item.href === "/learning-paths") {
+      return pathname.startsWith("/learning-paths");
+    }
+    if (item.href === "/platforms" || item.label === "Cloud Platforms") {
+      return pathname.startsWith("/platforms");
+    }
+    if (item.href === "/ai-data") {
+      return pathname.startsWith("/ai-data");
     }
     if (
       (item.href === "/about" || item.label === "About") &&
@@ -164,7 +175,7 @@ export function Header({ user }: { user: HeaderUser }) {
     if (item.href === "/contact" && pathname === "/contact") {
       return true;
     }
-    return false;
+    return pathname === item.href;
   };
 
   const headerClass = `header-area header-sticky${sticky ? " background-header" : ""}`;
@@ -300,11 +311,18 @@ export function Header({ user }: { user: HeaderUser }) {
                     </form>
                   </li>
                 ) : (
-                  <li className="login-item">
-                    <Link href="/login" onClick={closeMobile}>
-                      Login
-                    </Link>
-                  </li>
+                  <>
+                    <li className="login-item">
+                      <Link href="/login" onClick={closeMobile}>
+                        Login
+                      </Link>
+                    </li>
+                    <li className="nav-cta">
+                      <Link href="/register" onClick={closeMobile}>
+                        Get Started
+                      </Link>
+                    </li>
+                  </>
                 )}
               </ul>
               <a

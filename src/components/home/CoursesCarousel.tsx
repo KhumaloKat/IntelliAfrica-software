@@ -13,7 +13,7 @@ export function CoursesCarousel({ courses }: CoursesCarouselProps) {
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
-            <SectionHeading title="Our Drone Courses" />
+            <SectionHeading title="Featured courses" />
           </div>
           <div className="col-lg-12">
             <TemplateCarousel

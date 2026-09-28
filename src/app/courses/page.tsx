@@ -9,11 +9,16 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Courses",
-  description: `${site.name} public course catalogue for professional drone training and applications.`,
+  title: "Cloud & AI courses",
+  description: `${site.name} course catalogue for cloud computing, artificial intelligence, data, DevOps, security, and FinOps.`,
 };
 
-export default async function CoursesPage() {
+export default async function CoursesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; platform?: string; category?: string }>;
+}) {
+  const params = await searchParams;
   const [courses, categories] = await Promise.all([
     getPublishedCourses(),
     getPublishedCourseCategories(),
@@ -21,29 +26,27 @@ export default async function CoursesPage() {
 
   return (
     <>
-      <section className="heading-page header-text" id="top">
+      <section className="cloud-page-hero">
         <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <h6>Professional drone training</h6>
-              <h2>Courses</h2>
-              <p className="page-heading-intro">
-                Technical training programmes in drone operations, industry
-                applications, Skybrush light shows, real-estate inspection,
-                engineering, and computer vision.
-              </p>
-            </div>
-          </div>
+          <p className="cloud-kicker">Course catalogue</p>
+          <h1>Cloud &amp; AI courses</h1>
+          <p className="cloud-lead">
+            Search by platform, skill, or topic. Levels describe the teaching
+            sequence. Duration and fees are added by the academy when a cohort
+            is confirmed.
+          </p>
         </div>
       </section>
-      <section className="meetings-page" id="course-catalogue">
+      <section className="cloud-section" id="course-catalogue">
         <div className="container">
           <div className="row">
-            <div className="col-lg-12">
-              <div className="row">
-                <CourseCatalogue courses={courses} categories={categories} />
-              </div>
-            </div>
+            <CourseCatalogue
+              courses={courses}
+              categories={categories}
+              initialQuery={params.q ?? ""}
+              initialPlatform={params.platform ?? ""}
+              initialCategory={params.category ?? ""}
+            />
           </div>
         </div>
         <Footer />

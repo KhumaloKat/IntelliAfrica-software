@@ -91,7 +91,7 @@ export default async function AdminDashboardPage() {
           <h1>
             {greeting(now)}, {firstName}
           </h1>
-          <p>See what's happening across training, enrollments, and messages.</p>
+          <p>See what is happening across training, enrollments, and messages.</p>
         </div>
         <div className="admin-dash-pills">
           <span>

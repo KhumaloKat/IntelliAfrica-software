@@ -17,12 +17,14 @@ type CourseDetailProps = {
   course: Course;
   courseId: string;
   enrollmentMode: EnrollmentCtaMode;
+  learningPaths?: { slug: string; title: string }[];
 };
 
 export function CourseDetail({
   course,
   courseId,
   enrollmentMode,
+  learningPaths = [],
 }: CourseDetailProps) {
   const heading =
     enrollmentMode === "enrolled" ? "Continue learning" : "Request Training";
@@ -53,6 +55,19 @@ export function CourseDetail({
                   <CourseApplications course={course} />
                   <CourseRequirements course={course} />
                   <TargetAudience course={course} />
+                  {learningPaths.length > 0 ? (
+                    <section className="course-section" aria-labelledby="paths-heading">
+                      <h2 id="paths-heading">Learning paths</h2>
+                      <p>This course appears in the following study routes.</p>
+                      <ul className="course-list">
+                        {learningPaths.map((path) => (
+                          <li key={path.slug}>
+                            <Link href={`/learning-paths#${path.slug}`}>{path.title}</Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  ) : null}
                   <section
                     className="course-section enrol-section"
                     id="enrol"

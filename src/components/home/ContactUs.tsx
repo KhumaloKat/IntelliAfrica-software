@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { contactInfo } from "@/lib/data";
+import { contactInfo, enquirySubjects } from "@/lib/data";
 import { Footer } from "@/components/layout/Footer";
 import { submitContactMessage } from "@/lib/contact/actions";
 import { initialContactFormState } from "@/lib/contact/form-state";
@@ -22,7 +22,7 @@ export function ContactUs() {
                 <form id="contact" action={formAction}>
                   <div className="row">
                     <div className="col-lg-12">
-                      <h2>Contact IntelliAfrica</h2>
+                      <h2>Contact the academy</h2>
                     </div>
                     <div className="col-lg-4">
                       <fieldset>
@@ -48,13 +48,16 @@ export function ContactUs() {
                     </div>
                     <div className="col-lg-4">
                       <fieldset>
-                        <input
-                          name="subject"
-                          type="text"
-                          id="subject"
-                          placeholder="SUBJECT...*"
-                          required
-                        />
+                        <select name="subject" id="subject" required defaultValue="">
+                          <option value="" disabled>
+                            Enquiry type *
+                          </option>
+                          {enquirySubjects.map((subject) => (
+                            <option key={subject} value={subject}>
+                              {subject}
+                            </option>
+                          ))}
+                        </select>
                       </fieldset>
                     </div>
                     <div className="col-lg-12">

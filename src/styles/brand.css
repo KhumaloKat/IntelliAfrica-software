@@ -1,22 +1,22 @@
 :root,
 html[data-theme="dark"] {
   color-scheme: dark;
-  --ia-navy: #0d141c;
-  --ia-navy-deep: #080d13;
-  --ia-navy-mid: #15202c;
-  --ia-navy-soft: #1c2a3a;
-  --ia-accent: #f5a623;
-  --ia-accent-hover: #ffb53c;
-  --ia-header: #f4f6f8;
+  --ia-navy: #03142e;
+  --ia-navy-deep: #020d1f;
+  --ia-navy-mid: #0b2454;
+  --ia-navy-soft: #102a52;
+  --ia-accent: #1267e5;
+  --ia-accent-hover: #3b82f0;
+  --ia-header: #f4f8fd;
   --ia-white: #ffffff;
-  --ia-text: #e8edf3;
-  --ia-muted: #b7c2ce;
-  --ia-ink: #0d141c;
-  --ia-heading: #f4f7fb;
-  --ia-card: #15202c;
-  --ia-border: rgba(245, 166, 35, 0.22);
-  --ia-line: rgba(255, 255, 255, 0.1);
-  --ia-shadow: 0 16px 40px rgba(8, 13, 19, 0.28);
+  --ia-text: #e7eef8;
+  --ia-muted: #cbd8eb;
+  --ia-ink: #10213d;
+  --ia-heading: #f4f8fd;
+  --ia-card: #0c2148;
+  --ia-border: rgba(18, 103, 229, 0.45);
+  --ia-line: rgba(220, 230, 244, 0.16);
+  --ia-shadow: 0 16px 40px rgba(3, 20, 46, 0.45);
   --ia-radius: 16px;
   --ia-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ia-bg: var(--ia-navy);
@@ -25,7 +25,7 @@ html[data-theme="dark"] {
   --ia-card-fg: var(--ia-heading);
   --ia-primary: var(--ia-accent);
   --ia-secondary: var(--ia-navy-soft);
-  --ia-on-accent: #0d141c;
+  --ia-on-accent: #ffffff;
   --ia-on-dark: #ffffff;
   --background: var(--ia-navy);
   --surface: var(--ia-card);
@@ -40,7 +40,7 @@ html[data-theme="dark"] {
   --brand-primary: var(--ia-accent);
   --brand-secondary: var(--ia-navy-soft);
   --success: #8ee0b0;
-  --warning: var(--ia-accent);
+  --warning: #f5c16c;
   --danger: #ffb4b4;
   --input-bg: rgba(255, 255, 255, 0.08);
   --input-fg: var(--ia-text);
@@ -87,7 +87,7 @@ html {
   height: 8px;
   border-radius: 50%;
   background: var(--ia-accent);
-  box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.18);
+  box-shadow: 0 0 0 4px rgba(18, 103, 229, 0.18);
 }
 
 .ia-site .sub-header {
@@ -376,7 +376,7 @@ html {
 
 .team-org-unit {
   background: var(--ia-card);
-  border-color: rgba(245, 166, 35, 0.55);
+  border-color: rgba(18, 103, 229, 0.55);
 }
 
 .ia-site .meeting-single-item .down-content .team-org-unit h4,
@@ -408,7 +408,7 @@ html {
   margin: 0;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid rgba(245, 166, 35, 0.7);
+  border: 1px solid rgba(18, 103, 229, 0.7);
   background: var(--ia-navy-mid);
   flex-shrink: 0;
 }
@@ -444,7 +444,7 @@ html {
 .team-org-card:focus-within,
 .team-org-card.is-open {
   z-index: 40;
-  border-color: rgba(245, 166, 35, 0.7);
+  border-color: rgba(18, 103, 229, 0.7);
 }
 
 .team-org-node:has(.team-org-card:hover),
@@ -460,7 +460,7 @@ html {
   width: min(240px, 70vw);
   padding: 16px 14px 14px;
   background: var(--ia-card);
-  border: 1px solid rgba(245, 166, 35, 0.45);
+  border: 1px solid rgba(18, 103, 229, 0.45);
   border-radius: 10px;
   box-shadow: 0 18px 40px rgba(8, 13, 19, 0.45);
   opacity: 0;
@@ -507,8 +507,8 @@ html {
   width: 12px;
   height: 12px;
   background: var(--ia-card);
-  border-right: 1px solid rgba(245, 166, 35, 0.45);
-  border-bottom: 1px solid rgba(245, 166, 35, 0.45);
+  border-right: 1px solid rgba(18, 103, 229, 0.45);
+  border-bottom: 1px solid rgba(18, 103, 229, 0.45);
   transform: translateX(-50%) rotate(45deg);
 }
 
@@ -522,8 +522,8 @@ html {
   top: -6px;
   border-right: 0;
   border-bottom: 0;
-  border-left: 1px solid rgba(245, 166, 35, 0.45);
-  border-top: 1px solid rgba(245, 166, 35, 0.45);
+  border-left: 1px solid rgba(18, 103, 229, 0.45);
+  border-top: 1px solid rgba(18, 103, 229, 0.45);
 }
 
 .team-org-tree > .team-org-node > .team-org-children > .team-org-node:first-child .team-org-pop {
@@ -805,7 +805,7 @@ html {
 .ia-site .main-button-red a:hover {
   background: var(--ia-accent-hover) !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(245, 166, 35, 0.28);
+  box-shadow: 0 10px 24px rgba(18, 103, 229, 0.28);
 }
 
 .ia-site .main-button-yellow a {
@@ -987,7 +987,7 @@ html {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(245, 166, 35, 0.12);
+  background: rgba(18, 103, 229, 0.12);
   color: var(--ia-accent);
   font-size: 18px;
 }
@@ -1079,7 +1079,7 @@ html {
   background: var(--ia-accent-hover);
   color: var(--ia-ink) !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(245, 166, 35, 0.28);
+  box-shadow: 0 10px 20px rgba(18, 103, 229, 0.28);
 }
 
 .ia-site .upcoming-meetings,
@@ -1262,7 +1262,7 @@ html {
   background: var(--ia-accent-hover);
   opacity: 1;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(245, 166, 35, 0.28);
+  box-shadow: 0 10px 24px rgba(18, 103, 229, 0.28);
 }
 
 .ia-site section.contact-us .right-info {
@@ -1441,7 +1441,7 @@ html {
 
 .ia-site .lms-lesson-item.is-current a,
 .ia-site .lms-lesson-item.is-current a {
-  background: rgba(245, 166, 35, 0.18);
+  background: rgba(18, 103, 229, 0.18);
 }
 
 .ia-site .lms-complete-status {
@@ -1482,31 +1482,31 @@ html {
   :root:not([data-theme="dark"]),
   html[data-theme="light"] {
     color-scheme: light;
-    --ia-navy: #f4f6f8;
-    --ia-navy-deep: #e7edf3;
+    --ia-navy: #f4f8fd;
+    --ia-navy-deep: #e7eef8;
     --ia-navy-mid: #ffffff;
-    --ia-navy-soft: #eef2f6;
-    --ia-text: #243041;
-    --ia-muted: #5c6b7a;
-    --ia-heading: #0d141c;
+    --ia-navy-soft: #eef4fb;
+    --ia-text: #10213d;
+    --ia-muted: #3d5270;
+    --ia-heading: #061b3e;
     --ia-card: #ffffff;
-    --ia-line: rgba(13, 20, 28, 0.1);
-    --ia-border: rgba(245, 166, 35, 0.35);
-    --ia-shadow: 0 16px 40px rgba(13, 20, 28, 0.08);
+    --ia-line: #dce6f4;
+    --ia-border: #dce6f4;
+    --ia-shadow: 0 16px 40px rgba(6, 27, 62, 0.08);
     --ia-bg: var(--ia-navy);
     --ia-fg: var(--ia-text);
     --ia-on-dark: #ffffff;
     --background: var(--ia-navy);
     --surface: var(--ia-card);
     --surface-secondary: var(--ia-navy-soft);
-    --surface-hover: #e8eef4;
+    --surface-hover: #e7eef8;
     --text-primary: var(--ia-text);
     --text-secondary: var(--ia-muted);
     --text-muted: var(--ia-muted);
     --text-inverse: #ffffff;
     --border: var(--ia-line);
     --border-subtle: var(--ia-border);
-    --success: #1b7a45;
+    --success: #0b4da5;
     --danger: #b42318;
     --input-bg: #ffffff;
     --input-fg: var(--ia-text);

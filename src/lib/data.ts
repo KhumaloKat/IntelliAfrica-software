@@ -4,26 +4,12 @@ export type {
   CourseModule,
 } from "@/lib/courses";
 
-export type ApplicationArea = {
-  slug: string;
-  title: string;
-  shortDescription: string;
-  image: string;
-  category: string;
-};
-
-export type FocusArea = {
-  id: string;
-  icon: string;
-  title: string;
-  summary: string;
-};
-
 export const site = {
-  name: "IntelliAfrica",
-  tagline: "Drone Training, Applications & IT Solutions",
+  name: "Intelliafrica Cloud & AI",
+  shortName: "Intelliafrica",
+  tagline: "Cloud & AI courses and professional training",
   description:
-    "IntelliAfrica is a professional drone technology and training platform delivering practical skills, industry applications, and IT solutions.",
+    "Intelliafrica Cloud & AI is a professional training platform for cloud computing, artificial intelligence, data, DevOps, security, and FinOps.",
 };
 
 export const contactInfo = {
@@ -38,130 +24,114 @@ export const contactInfo = {
   },
 };
 
-export const heroVideo = "/videos/video.mp4";
-export const factsVideo =
-  "https://res.cloudinary.com/ye9luiag/video/upload/v1788772882/intelli.mp4";
+export const enquirySubjects = [
+  "Course Enquiry",
+  "Cloud Training",
+  "AI Training",
+  "Enterprise Training",
+  "Government Training",
+  "Partnership",
+  "General Enquiry",
+] as const;
 
 export const aboutContent = {
-  eyebrow: "Drone Academy & IT Solutions",
-  title: "About IntelliAfrica",
+  eyebrow: "Cloud & AI academy",
+  title: "About Intelliafrica Cloud & AI",
   intro:
-    "IntelliAfrica is a professional drone technology and training platform. We focus on practical drone operations, industry applications, and IT solutions that support real-world technical work.",
-  paragraphs: [
-    "The academy is built around professional drone applications rather than generic classroom theory. Training emphasises practical skills across agriculture, mapping, inspection, surveillance, engineering, and computer vision.",
-    "IntelliAfrica also provides IT solutions alongside training. The platform connects drone systems, data, and operational technology so learners and organisations can work with emerging aerial technology in a structured, professional setting.",
-    "Course content on this website is presented for public information. Programme details will continue to be refined as the training platform develops.",
+    "Intelliafrica Cloud & AI trains professionals to design, build, and operate cloud and AI systems. The public catalogue is organised around cloud platforms, data, machine learning, delivery, security, and cost.",
+  sections: [
+    {
+      title: "Who we are",
+      body: "Intelliafrica provides technology training from Midrand, South Africa. This website is the course catalogue, enrolment path, and learning space for that training.",
+    },
+    {
+      title: "What we teach",
+      body: "Courses cover cloud fundamentals, Amazon Web Services, Microsoft Azure, Google Cloud, artificial intelligence, machine learning, data engineering, analytics, DevOps, cloud security, and FinOps. Vendor names describe the technology being taught. They are not a claim of official partnership or accredited certification.",
+    },
+    {
+      title: "How learning is structured",
+      body: "A suggested path is Assess, Learn, Practice, Prepare, Validate, and Advance. Each course lists outcomes, modules, and starting requirements. Cohort length and fees are confirmed when a class is scheduled.",
+    },
+    {
+      title: "Enterprise and government training",
+      body: "Organisations can enquire about group training. The contact form records the request. A private academy, custom cohort, or public-sector programme is scoped in that conversation rather than assumed on this website.",
+    },
+    {
+      title: "Careers",
+      body: "Learning paths suggest a sequence of courses for roles such as cloud engineer, data engineer, and AI engineer. They are study routes, not job guarantees or professional licences.",
+    },
   ],
 };
 
-export const trainingAreas = [
+export const platforms = [
   {
-    id: "drone-training",
-    title: "Drone Training",
-    description:
-      "Professional training in drone operations, safety, mission planning, and practical field skills.",
-    icon: "fa-paper-plane",
-    href: "/courses",
-    ctaLabel: "View Courses",
+    id: "aws",
+    name: "AWS",
+    title: "Amazon Web Services",
+    summary:
+      "Training on AWS accounts, core services, architecture, and delivery workflows.",
+    topics: ["Fundamentals", "Architecture", "Solutions design", "DevOps"],
+    href: "/courses?platform=AWS",
   },
   {
-    id: "applications",
-    title: "Applications",
-    description:
-      "Industry use cases across agriculture, mapping, inspection, surveillance, engineering, and vision systems.",
-    icon: "fa-cogs",
-    href: "/#applications",
-    ctaLabel: "Explore Applications",
+    id: "azure",
+    name: "Azure",
+    title: "Microsoft Azure",
+    summary:
+      "Training on Azure subscriptions, administration, architecture, and AI services.",
+    topics: ["Fundamentals", "Administration", "Architecture", "AI services"],
+    href: "/courses?platform=Azure",
   },
   {
-    id: "it-solutions",
-    title: "IT Solutions",
-    description:
-      "Technology services that connect drone systems, data, and operational software for professional work.",
-    icon: "fa-laptop",
-    href: "/about",
-    ctaLabel: "Learn More",
+    id: "google-cloud",
+    name: "Google Cloud",
+    title: "Google Cloud",
+    summary:
+      "Training on Google Cloud projects, infrastructure, and data and AI placement.",
+    topics: ["Fundamentals", "Infrastructure", "Data", "AI"],
+    href: "/courses?platform=Google%20Cloud",
   },
+] as const;
+
+export const topicGroups = {
+  aiData: [
+    { title: "Artificial Intelligence", text: "Vocabulary, limits, and responsible use of AI systems.", href: "/courses/artificial-intelligence-fundamentals" },
+    { title: "Machine Learning", text: "Problem framing, data, training, and evaluation.", href: "/courses/machine-learning-fundamentals" },
+    { title: "Generative AI", text: "Prompts, retrieval, and review of generated output.", href: "/courses/generative-ai" },
+    { title: "Data Engineering", text: "Ingestion, models, pipelines, and quality.", href: "/courses/data-engineering" },
+    { title: "Data Analytics", text: "Metrics, dashboards, and decisions grounded in data.", href: "/courses/data-analytics" },
+    { title: "Computer Vision", text: "Image tasks, labels, and evaluation.", href: "/courses/computer-vision" },
+    { title: "AI Engineering", text: "Interfaces, evaluation, and operating AI features.", href: "/courses/ai-engineering" },
+  ],
+  engineering: [
+    { title: "Cloud Infrastructure", text: "Compute, storage, and virtual networks.", href: "/courses/cloud-infrastructure-fundamentals" },
+    { title: "DevOps", text: "Flow of change, environments, and feedback.", href: "/courses/devops-fundamentals" },
+    { title: "Automation", text: "Repeatable operations with accountable identity.", href: "/courses/cloud-automation" },
+    { title: "Containers", text: "Images, registries, and orchestrated runtime.", href: "/courses/containerization" },
+    { title: "Infrastructure as Code", text: "Reviewed desired state instead of one-off edits.", href: "/courses/infrastructure-as-code" },
+  ],
+  security: [
+    { title: "Identity", text: "People, workloads, and least privilege.", href: "/courses/identity-and-access-management" },
+    { title: "Security", text: "Shared responsibility and cloud controls.", href: "/courses/cloud-security-fundamentals" },
+    { title: "Governance", text: "Boundaries, data flow, and residual risk.", href: "/courses/secure-cloud-architecture" },
+    { title: "Operations", text: "Signals, triage, and operating rhythm.", href: "/courses/cloud-security-operations" },
+  ],
+};
+
+export const pathwaySteps = [
+  { title: "Assess", text: "Choose a role or a gap, then start from the matching foundations course." },
+  { title: "Learn", text: "Work through outcomes, modules, and the technologies named on the course." },
+  { title: "Practice", text: "Apply the workflow in exercises and, where enrolled, in lesson material." },
+  { title: "Prepare", text: "Use the curriculum as preparation. Vendor exams are separate unless a cohort states otherwise." },
+  { title: "Validate", text: "Check understanding against the learning outcomes. This site does not issue an accredited award by default." },
+  { title: "Advance", text: "Move along a learning path into architecture, engineering, security, or cost." },
 ];
 
-export const applications: ApplicationArea[] = [
-  {
-    slug: "agriculture",
-    title: "Agriculture",
-    category: "Agriculture",
-    image: "/course-01.jpg",
-    shortDescription:
-      "Drone operations that support crop monitoring, field assessment, and agricultural planning.",
-  },
-  {
-    slug: "mapping-surveying",
-    title: "Mapping & Surveying",
-    category: "Survey",
-    image: "/op3.png",
-    shortDescription:
-      "Aerial mapping, mission planning, and geospatial capture for professional survey work.",
-  },
-  {
-    slug: "infrastructure-inspection",
-    title: "Infrastructure Inspection",
-    category: "Inspection",
-    image: "/operation.png",
-    shortDescription:
-      "Structured inspection of built assets, energy infrastructure, and operational sites.",
-  },
-  {
-    slug: "surveillance-security",
-    title: "Surveillance & Security",
-    category: "Security",
-    image: "/course-08.png",
-    shortDescription:
-      "Observation and monitoring applications for security, awareness, and operational oversight.",
-  },
-  {
-    slug: "engineering-maintenance",
-    title: "Engineering & Maintenance",
-    category: "Engineering",
-    image: "/course-04.jpg",
-    shortDescription:
-      "Platform engineering, systems knowledge, and maintenance practice for drone operations.",
-  },
-  {
-    slug: "computer-vision-ai",
-    title: "Computer Vision & AI",
-    category: "Vision & AI",
-    image: "/course-09.png",
-    shortDescription:
-      "Intelligent perception, tracking, and computer vision methods for drone systems.",
-  },
+export const featuredCourseSlugs = [
+  "cloud-computing-fundamentals",
+  "aws-cloud-fundamentals",
+  "azure-fundamentals",
+  "google-cloud-fundamentals",
+  "artificial-intelligence-fundamentals",
+  "devops-fundamentals",
 ];
-
-export const focusAreas: FocusArea[] = [
-  {
-    id: "applications",
-    icon: "fa-paper-plane",
-    title: "Drone Applications",
-    summary: "Industry-focused operational use cases",
-  },
-  {
-    id: "training",
-    icon: "fa-cogs",
-    title: "Practical Training",
-    summary: "Hands-on technical and operational skills",
-  },
-  {
-    id: "industry",
-    icon: "fa-briefcase",
-    title: "Industry Skills",
-    summary: "Capabilities aligned to professional work",
-  },
-  {
-    id: "technology",
-    icon: "fa-lightbulb-o",
-    title: "Emerging Technology",
-    summary: "Vision, sensing, and intelligent systems",
-  },
-];
-
-export function getApplicationBySlug(slug: string) {
-  return applications.find((application) => application.slug === slug);
-}

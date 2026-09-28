@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { CourseDetail } from "@/components/courses/CourseDetail";
 import type { EnrollmentCtaMode } from "@/components/courses/EnrolCTA";
 import { getPublishedCoursePageData } from "@/lib/server/courses";
+import { getPathsForCourseSlug } from "@/lib/server/learning-paths";
 import { isStudentEnrolled } from "@/lib/server/enrollments";
 
 type CourseDetailPageProps = {
@@ -39,6 +40,7 @@ export default async function CourseDetailPage({
   }
 
   const session = await auth();
+  const relatedPaths = await getPathsForCourseSlug(pageData.course.slug);
   let enrollmentMode: EnrollmentCtaMode = "guest";
 
   if (session?.user?.role === "ADMIN") {
@@ -53,6 +55,7 @@ export default async function CourseDetailPage({
       course={pageData.course}
       courseId={pageData.id}
       enrollmentMode={enrollmentMode}
+      learningPaths={relatedPaths}
     />
   );
 }

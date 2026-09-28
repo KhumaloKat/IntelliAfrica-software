@@ -117,6 +117,9 @@ model Course {
   overview              String           @db.Text
   image                 String
   previewVideoUrl       String?
+  level                 String           @default("")
+  platform              String           @default("")
+  durationLabel         String           @default("")
   categoryId            String
   published             Boolean          @default(false)
   sortOrder             Int              @default(0)
@@ -132,6 +135,31 @@ model Course {
   enrollments           Enrollment[]
   certificates          Certificate[]
   enrollmentRequests    EnrollmentRequest[]
+  learningPaths         LearningPathCourse[]
+}
+
+model LearningPath {
+  id          String               @id @default(cuid())
+  slug        String               @unique
+  title       String
+  summary     String               @db.Text
+  skills      String[]
+  progression String[]
+  sortOrder   Int                  @default(0)
+  published   Boolean              @default(true)
+  courses     LearningPathCourse[]
+}
+
+model LearningPathCourse {
+  id        String       @id @default(cuid())
+  pathId    String
+  courseId  String
+  sortOrder Int
+  path      LearningPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  course    Course       @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([pathId, courseId])
+  @@index([pathId, sortOrder])
 }
 
 model Module {

@@ -1,10 +1,10 @@
-# IntelliAfrica
+# Intelliafrica Cloud & AI
 
-Professional drone training, industry applications, and IT solutions. This is a Next.js site with a public catalogue, student LMS, and admin CMS.
+Professional cloud and AI training. This is a Next.js site with a public catalogue, student LMS, and admin CMS.
 
 ## Features
 
-- Public marketing site: home, about, courses, applications, contact
+- Public marketing site: home, about, courses, learning paths, platforms, contact
 - Course catalogue with enrolment requests
 - Student accounts: email OTP, password reset, dashboard, lesson progress
 - Admin CMS: courses, modules, lessons, students, enrolments, contact messages

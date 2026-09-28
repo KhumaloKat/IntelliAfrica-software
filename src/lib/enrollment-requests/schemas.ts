@@ -9,7 +9,7 @@ export const TRAINING_TYPES = [
 export const EXPERIENCE_LEVELS = [
   "Beginner",
   "Some experience",
-  "Licensed / professional",
+  "Professional experience",
 ] as const;
 
 export const createEnrollmentRequestSchema = z.object({

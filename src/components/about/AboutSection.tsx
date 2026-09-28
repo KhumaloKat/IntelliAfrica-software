@@ -1,37 +1,36 @@
+import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { aboutContent } from "@/lib/data";
 
 export function AboutSection() {
   return (
     <>
-      <section className="heading-page header-text" id="top">
+      <section className="cloud-page-hero">
         <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <h6>{aboutContent.eyebrow}</h6>
-              <h2>{aboutContent.title}</h2>
-            </div>
-          </div>
+          <p className="cloud-kicker">{aboutContent.eyebrow}</p>
+          <h1>{aboutContent.title}</h1>
+          <p className="cloud-lead">{aboutContent.intro}</p>
         </div>
       </section>
-      <section className="meetings-page" id="about">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <div className="meeting-single-item">
-                <div className="down-content about-content">
-                  <h4>{aboutContent.title}</h4>
-                  <p>{aboutContent.intro}</p>
-                  {aboutContent.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+      <section className="cloud-section">
+        <div className="container cloud-grid cloud-grid-2">
+          {aboutContent.sections.map((section) => (
+            <article className="cloud-card" key={section.title}>
+              <h2>{section.title}</h2>
+              <p>{section.body}</p>
+            </article>
+          ))}
         </div>
-        <Footer />
+        <div className="container cloud-actions">
+          <Link className="cloud-btn" href="/courses">
+            Explore courses
+          </Link>
+          <Link className="cloud-btn cloud-btn-ghost cloud-btn-ghost-dark" href="/contact">
+            Contact the academy
+          </Link>
+        </div>
       </section>
+      <Footer />
     </>
   );
 }

@@ -13,7 +13,7 @@ export function CourseCard({ course }: CourseCardProps) {
         description={course.shortDescription}
         image={course.image}
         imageAlt=""
-        badge={course.category}
+        badge={course.platform || course.category}
         href={`/courses/${course.slug}`}
         ctaLabel="View Course"
       />

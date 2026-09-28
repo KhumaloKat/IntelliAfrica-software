@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Course } from "@/lib/data";
 import {
@@ -21,9 +22,14 @@ export function CourseHero({
       <div className="container">
         <div className="row align-items-center">
           <div className="col-lg-6">
-            <p className="course-hero-category">{course.category}</p>
+            <p className="course-hero-category">
+              {course.platform ? `${course.platform} · ` : ""}
+              {course.category}
+              {course.level ? ` · ${course.level}` : ""}
+            </p>
             <h1>{course.title}</h1>
             <p className="course-hero-copy">{course.shortDescription}</p>
+            {course.durationLabel ? <p className="course-hero-copy">Duration: {course.durationLabel}</p> : null}
             <div className="course-hero-actions">
               <EnrolCTA
                 courseId={courseId}
@@ -36,10 +42,12 @@ export function CourseHero({
             </div>
           </div>
           <div className="col-lg-6">
-            <img
+            <Image
               className="course-hero-image"
               src={course.image}
-              alt={`${course.title} course image`}
+              alt={`${course.title} — ${course.category}`}
+              width={960}
+              height={540}
             />
           </div>
         </div>

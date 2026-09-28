@@ -68,7 +68,7 @@ export function buildCloudinaryPdfPageUrl(
   }
 
   // Page rendering requires the image delivery type.
-  let url = resolved.replace(/\/(raw|video)\/upload\//i, "/image/upload/");
+  const url = resolved.replace(/\/(raw|video)\/upload\//i, "/image/upload/");
 
   if (!/\/image\/upload\//i.test(url)) {
     return null;

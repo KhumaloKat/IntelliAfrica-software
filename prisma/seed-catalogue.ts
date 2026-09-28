@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
-import { courses } from "../src/lib/courses";
+import { courses, legacyDroneCourseSlugs } from "../src/lib/courses";
+import { learningPaths } from "../src/lib/learning-paths";
 
 function categorySlug(name: string) {
   return name
@@ -53,6 +54,9 @@ export async function seedCatalogueCourses(prisma: PrismaClient) {
         description: course.description,
         overview: course.overview,
         image: course.image,
+        level: course.level,
+        platform: course.platform,
+        durationLabel: course.durationLabel,
         categoryId: category.id,
         published: true,
         sortOrder: courseIndex + 1,
@@ -67,6 +71,9 @@ export async function seedCatalogueCourses(prisma: PrismaClient) {
         description: course.description,
         overview: course.overview,
         image: course.image,
+        level: course.level,
+        platform: course.platform,
+        durationLabel: course.durationLabel,
         categoryId: category.id,
         published: true,
         learningOutcomes: course.learningOutcomes,
@@ -278,6 +285,58 @@ export async function seedCatalogueCourses(prisma: PrismaClient) {
           });
         }
       }
+    }
+  }
+
+  await prisma.course.updateMany({
+    where: { slug: { in: [...legacyDroneCourseSlugs] } },
+    data: { published: false },
+  });
+
+  for (const [index, path] of learningPaths.entries()) {
+    const savedPath = await prisma.learningPath.upsert({
+      where: { slug: path.slug },
+      create: {
+        slug: path.slug,
+        title: path.title,
+        summary: path.summary,
+        skills: path.skills,
+        progression: path.progression,
+        sortOrder: index + 1,
+        published: true,
+      },
+      update: {
+        title: path.title,
+        summary: path.summary,
+        skills: path.skills,
+        progression: path.progression,
+        sortOrder: index + 1,
+        published: true,
+      },
+    });
+
+    const linkedCourses = await prisma.course.findMany({
+      where: { slug: { in: path.courseSlugs }, published: true },
+      select: { id: true, slug: true },
+    });
+    const courseIdBySlug = new Map(linkedCourses.map((item) => [item.slug, item.id]));
+
+    await prisma.learningPathCourse.deleteMany({ where: { pathId: savedPath.id } });
+    const links = path.courseSlugs.flatMap((slug, courseIndex) => {
+      const courseId = courseIdBySlug.get(slug);
+      if (!courseId) {
+        return [];
+      }
+      return [
+        {
+          pathId: savedPath.id,
+          courseId,
+          sortOrder: courseIndex + 1,
+        },
+      ];
+    });
+    if (links.length > 0) {
+      await prisma.learningPathCourse.createMany({ data: links });
     }
   }
 
