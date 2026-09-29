@@ -1,7 +1,12 @@
 import "server-only";
 
 import { Prisma } from "@prisma/client";
-import type { Course } from "@/lib/courses";
+import {
+  courses as catalogueCourses,
+  getCourseBySlug,
+  getCourseCategories,
+  type Course,
+} from "@/lib/courses";
 import { resolveCourseSlug } from "@/lib/course-slug-aliases";
 import { prisma } from "@/lib/db";
 
@@ -28,9 +33,8 @@ type CourseRecord = Prisma.CourseGetPayload<{
   include: typeof courseDetailInclude;
 }>;
 
-function failPublicCourseQuery(context: string, error: unknown): never {
-  console.error(`[courses] ${context}`, error);
-  throw new Error("Unable to load course data. Please try again later.");
+function logCourseQuery(context: string, error: unknown) {
+  console.error(`[courses] ${context}; showing the catalogue shipped with the site`, error);
 }
 
 function toPublicCourse(course: CourseRecord): Course {
@@ -71,7 +75,8 @@ export async function getPublishedCourses(): Promise<Course[]> {
 
     return courses.map(toPublicCourse);
   } catch (error) {
-    failPublicCourseQuery("getPublishedCourses", error);
+    logCourseQuery("getPublishedCourses", error);
+    return catalogueCourses;
   }
 }
 
@@ -90,7 +95,8 @@ export async function getPublishedCourseBySlug(
 
     return course ? toPublicCourse(course) : null;
   } catch (error) {
-    failPublicCourseQuery("getPublishedCourseBySlug", error);
+    logCourseQuery("getPublishedCourseBySlug", error);
+    return getCourseBySlug(slug) ?? null;
   }
 }
 
@@ -116,7 +122,9 @@ export async function getPublishedCoursePageData(
       course: toPublicCourse(course),
     };
   } catch (error) {
-    failPublicCourseQuery("getPublishedCoursePageData", error);
+    logCourseQuery("getPublishedCoursePageData", error);
+    const fallback = getCourseBySlug(slug);
+    return fallback ? { id: fallback.slug, course: fallback } : null;
   }
 }
 
@@ -136,7 +144,8 @@ export async function getPublishedCourseCategories(): Promise<string[]> {
 
     return categories.map((category) => category.name);
   } catch (error) {
-    failPublicCourseQuery("getPublishedCourseCategories", error);
+    logCourseQuery("getPublishedCourseCategories", error);
+    return getCourseCategories();
   }
 }
 
@@ -157,6 +166,7 @@ export async function getPublishedCoursesByCategory(
 
     return courses.map(toPublicCourse);
   } catch (error) {
-    failPublicCourseQuery("getPublishedCoursesByCategory", error);
+    logCourseQuery("getPublishedCoursesByCategory", error);
+    return catalogueCourses.filter((course) => course.category === categoryName);
   }
 }

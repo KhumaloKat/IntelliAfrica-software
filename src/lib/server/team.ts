@@ -6,20 +6,25 @@ import type { TeamMemberRecord, TeamOrgNode } from "@/lib/team-types";
 export type { TeamMemberRecord, TeamOrgNode };
 
 export async function listTeamMembers(): Promise<TeamMemberRecord[]> {
-  return prisma.teamMember.findMany({
-    orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
-    select: {
-      id: true,
-      slug: true,
-      kind: true,
-      name: true,
-      role: true,
-      image: true,
-      bio: true,
-      sortOrder: true,
-      reportsToId: true,
-    },
-  });
+  try {
+    return await prisma.teamMember.findMany({
+      orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+      select: {
+        id: true,
+        slug: true,
+        kind: true,
+        name: true,
+        role: true,
+        image: true,
+        bio: true,
+        sortOrder: true,
+        reportsToId: true,
+      },
+    });
+  } catch (error) {
+    console.error("[team] listTeamMembers", error);
+    return [];
+  }
 }
 
 export async function getTeamMember(id: string) {
