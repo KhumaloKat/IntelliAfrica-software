@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && prisma migrate deploy && npx tsx prisma/seed-team.ts && npx tsx prisma/seed-catalogue.ts && next build",
+    "build": "node scripts/build.mjs",
     "db:seed:team": "tsx prisma/seed-team.ts",
     "db:seed:catalogue": "tsx prisma/seed-catalogue.ts",
     "db:seed:students": "tsx prisma/seed-students.ts",

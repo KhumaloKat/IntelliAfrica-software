@@ -80,7 +80,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Next.js development server |
-| `npm run build` | Generate Prisma client, run migrations, production build |
+| `npm run build` | Generate Prisma client, migrate when `DATABASE_URL` is set, production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | ESLint |
 | `npm run db:start` | Embedded PostgreSQL on port `54329` |
@@ -98,7 +98,7 @@ Open [http://localhost:3000](http://localhost:3000).
    - `AUTH_TRUST_HOST=true`
    - `AUTH_URL` — `https://your-project.vercel.app` (or your custom domain)
    - EmailJS keys as used locally
-3. Deploy. The build command already runs `prisma generate && prisma migrate deploy && next build`.
+3. Deploy. The build generates the Prisma client, runs migrations when `DATABASE_URL` is set, then builds Next.js. An empty `DATABASE_URL` still compiles, but the live site cannot reach Postgres until that variable has the hosted connection string.
 4. Seed production **once** from your machine (do not seed on every deploy):
 
 ```bash
