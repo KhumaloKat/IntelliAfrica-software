@@ -2,7 +2,7 @@ export const COURSE_TIERS = ["Foundations", "Intermediate", "Advanced"] as const
 
 export function groupCoursesByTier<T extends { level: string }>(courses: T[]) {
   const known = new Set<string>(COURSE_TIERS);
-  const groups = COURSE_TIERS.map((level) => ({
+  const groups: { level: string; courses: T[] }[] = COURSE_TIERS.map((level) => ({
     level,
     courses: courses.filter((course) => course.level === level),
   })).filter((group) => group.courses.length > 0);

@@ -41,7 +41,7 @@ export default async function PlatformVendorPage({ params }: PlatformRouteProps)
   const ordered = page.order
     .map((courseSlug) => bySlug.get(courseSlug))
     .filter((course) => course !== undefined);
-  const listed = new Set(page.order);
+  const listed = new Set<string>(page.order);
   const extras = published.filter(
     (course) => course.platform === page.platform && !listed.has(course.slug),
   );
