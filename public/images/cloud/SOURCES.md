@@ -16,4 +16,6 @@ Photographs are from Unsplash and used under the Unsplash License (https://unspl
 | cloud-console.jpg | Cloud operations console for platform courses | https://unsplash.com/photos/1667372393119-3d4c48d07fc9 |
 | identity-security.jpg | Identity and access imagery for IAM and security operations | https://unsplash.com/photos/1614064641938-3bbee52942c7 |
 
-Platform cards use text names (AWS, Azure, Google Cloud) rather than official logos, so the site does not imply a trademark licence or partnership.
+Each course card uses its own photograph in `courses/`, named after the course slug. Those files are also Unsplash photographs, cropped lighter than the shared set above, and chosen to match the course topic. They are not product screenshots and do not imply a vendor partnership.
+
+Platform cards on the landing page use the photographs in `public/images/platforms/`.

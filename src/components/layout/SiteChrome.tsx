@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import { Header, type HeaderUser } from "@/components/layout/Header";
-import { SubHeader } from "@/components/layout/SubHeader";
 import { ThemeSync } from "@/components/layout/ThemeSync";
 
 export function SiteChrome({
@@ -22,7 +21,6 @@ export function SiteChrome({
   return (
     <>
       <ThemeSync />
-      <SubHeader />
       <Header user={user} />
       {children}
     </>

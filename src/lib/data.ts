@@ -24,6 +24,96 @@ export const contactInfo = {
   },
 };
 
+export const focusAreas = [
+  {
+    id: "cloud",
+    icon: "fa-cloud",
+    title: "Cloud platforms",
+    summary: "AWS, Azure, and Google Cloud foundations",
+    detail:
+      "Courses start with how public cloud services are organised, then move into compute, storage, networking, and architecture on AWS, Microsoft Azure, and Google Cloud. Those names describe the technology taught. They are not a claim of official partnership.",
+    topics: ["Accounts and core services", "Architecture and design review", "Day-to-day administration"],
+  },
+  {
+    id: "ai",
+    icon: "fa-lightbulb-o",
+    title: "AI and data",
+    summary: "Machine learning, analytics, and engineering",
+    detail:
+      "Study covers AI systems, machine learning, generative models, and computer vision, including how teams evaluate them. Data courses follow ingestion, databases, pipelines, and analytics on cloud platforms.",
+    topics: ["Machine learning and generative AI", "Data engineering and pipelines", "Analytics and cloud databases"],
+  },
+  {
+    id: "delivery",
+    icon: "fa-cogs",
+    title: "DevOps",
+    summary: "Pipelines, automation, and containers",
+    detail:
+      "Delivery practice for teams that build and run cloud software: workflows, continuous integration, infrastructure described in code, and containers.",
+    topics: ["CI/CD and release habits", "Infrastructure as code", "Automation and containers"],
+  },
+  {
+    id: "security",
+    icon: "fa-shield",
+    title: "Security and cost",
+    summary: "Identity, operations, and FinOps",
+    detail:
+      "Security courses cover identity, architecture boundaries, and routine operations. FinOps courses cover cost visibility, allocation, and optimisation. Completing a course does not award a vendor certification.",
+    topics: ["Identity and access", "Secure architecture and operations", "Budgets, tagging, and cost choices"],
+  },
+];
+
+export const applications = [
+  {
+    slug: "cloud-platforms",
+    title: "Cloud Platforms",
+    category: "Cloud",
+    image: "/images/landing/cloud-platforms.webp",
+    shortDescription:
+      "Training on AWS, Microsoft Azure, and Google Cloud, from foundations through architecture.",
+  },
+  {
+    slug: "ai",
+    title: "Artificial Intelligence",
+    category: "AI",
+    image: "/images/landing/ai-and-data.webp",
+    shortDescription:
+      "AI systems, machine learning, generative models, and how teams evaluate them.",
+  },
+  {
+    slug: "data",
+    title: "Data and Analytics",
+    category: "Data",
+    image: "/images/landing/ai-and-data.webp",
+    shortDescription:
+      "Data engineering, pipelines, databases, and analytics on cloud platforms.",
+  },
+  {
+    slug: "devops",
+    title: "DevOps and Automation",
+    category: "DevOps",
+    image: "/images/landing/devops.webp",
+    shortDescription:
+      "Delivery workflows, infrastructure as code, automation, and containers.",
+  },
+  {
+    slug: "security",
+    title: "Cloud Security",
+    category: "Security",
+    image: "/images/landing/security.webp",
+    shortDescription:
+      "Identity, secure architecture, and day-to-day cloud security operations.",
+  },
+  {
+    slug: "finops",
+    title: "FinOps",
+    category: "FinOps",
+    image: "/images/cloud/analytics.jpg",
+    shortDescription:
+      "Cloud cost visibility, allocation, and optimisation without a certification claim.",
+  },
+];
+
 export const enquirySubjects = [
   "Course Enquiry",
   "Cloud Training",
@@ -71,7 +161,7 @@ export const platforms = [
     summary:
       "Training on AWS accounts, core services, architecture, and delivery workflows.",
     topics: ["Fundamentals", "Architecture", "Solutions design", "DevOps"],
-    href: "/courses?platform=AWS",
+    href: "/platforms/aws",
   },
   {
     id: "azure",
@@ -80,7 +170,7 @@ export const platforms = [
     summary:
       "Training on Azure subscriptions, administration, architecture, and AI services.",
     topics: ["Fundamentals", "Administration", "Architecture", "AI services"],
-    href: "/courses?platform=Azure",
+    href: "/platforms/azure",
   },
   {
     id: "google-cloud",
@@ -89,7 +179,7 @@ export const platforms = [
     summary:
       "Training on Google Cloud projects, infrastructure, and data and AI placement.",
     topics: ["Fundamentals", "Infrastructure", "Data", "AI"],
-    href: "/courses?platform=Google%20Cloud",
+    href: "/platforms/google-cloud",
   },
 ] as const;
 

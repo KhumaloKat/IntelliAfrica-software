@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
-import { platforms, site } from "@/lib/data";
+import { site } from "@/lib/data";
+import { platformPages } from "@/lib/platform-pages";
 import { getPublishedCourses } from "@/lib/server/courses";
 
 export const dynamic = "force-dynamic";
@@ -15,39 +16,43 @@ export default async function PlatformsPage() {
 
   return (
     <>
-      <section className="cloud-page-hero">
+      <section className="heading-page header-text" id="top">
         <div className="container">
-          <p className="cloud-kicker">Cloud platforms</p>
-          <h1>Train on AWS, Azure, and Google Cloud.</h1>
-          <p className="cloud-lead">
-            These pages describe courses about the platforms. They do not state
-            that Intelliafrica is an official training partner.
-          </p>
+          <div className="row">
+            <div className="col-lg-12">
+              <h6>Cloud platforms</h6>
+              <h2>Azure, Google Cloud, and AWS</h2>
+            </div>
+          </div>
         </div>
       </section>
-      <section className="cloud-section">
-        <div className="container cloud-stack">
-          {platforms.map((platform) => {
-            const matching = courses.filter((course) => course.platform === platform.name);
+      <section className="meetings-page">
+        <div className="container vp-index">
+          {platformPages.map((page) => {
+            const titles = page.order
+              .map((slug) => courses.find((course) => course.slug === slug)?.title)
+              .filter((title) => title !== undefined);
             return (
-              <article className="cloud-card" key={platform.id} id={platform.id}>
-                <p className="cloud-badge">{platform.name}</p>
-                <h2>{platform.title}</h2>
-                <p>{platform.summary}</p>
-                <ul className="cloud-chip-list">
-                  {platform.topics.map((topic) => (
-                    <li key={topic}>{topic}</li>
-                  ))}
-                </ul>
-                <ul className="cloud-course-sequence">
-                  {matching.map((course) => (
-                    <li key={course.slug}>
-                      <Link href={`/courses/${course.slug}`}>{course.title}</Link>
-                      <span>{course.level}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              <Link
+                className={`vp-index-card vp-index-${page.theme}`}
+                href={`/platforms/${page.slug}`}
+                key={page.slug}
+              >
+                <div>
+                  <p>{page.kicker}</p>
+                  <h2>{page.title}</h2>
+                  <ol>
+                    {titles.map((title, index) => (
+                      <li key={title}>
+                        <span>{index + 1}</span>
+                        {title}
+                      </li>
+                    ))}
+                  </ol>
+                  <strong>Open this platform</strong>
+                </div>
+                <img src={page.image} alt="" />
+              </Link>
             );
           })}
         </div>

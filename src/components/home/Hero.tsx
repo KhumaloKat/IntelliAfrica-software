@@ -1,31 +1,36 @@
 import Link from "next/link";
+import { CloudScene } from "@/components/home/CloudScene";
 
 export function Hero() {
   return (
-    <section className="cloud-hero" id="top">
-      <div className="cloud-hero-copy">
-        <p className="cloud-kicker">Cloud · Artificial intelligence · Data · DevOps</p>
-        <h1>Build the skills behind intelligent cloud systems.</h1>
-        <p>
-          Intelliafrica Cloud &amp; AI trains professionals in cloud platforms,
-          machine learning, data engineering, automation, and secure operations.
-          Study AWS, Microsoft Azure, and Google Cloud without a claim of official
-          vendor accreditation.
-        </p>
-        <div className="cloud-actions">
-          <Link className="cloud-btn" href="/courses">
-            Explore Courses
-          </Link>
-          <Link className="cloud-btn cloud-btn-ghost" href="/learning-paths">
-            Explore Learning Paths
-          </Link>
+    <section className="section main-banner" id="top" data-section="section1">
+      <div className="video-overlay header-text">
+        <CloudScene />
+        <div className="container">
+          <div className="caption">
+            <div className="ia-badge">
+              <span className="ia-badge-dot" aria-hidden="true"></span>
+              Cloud · Artificial intelligence · Data · DevOps
+            </div>
+            <h2>
+              Professional <span>Cloud &amp; AI</span> Training
+            </h2>
+            <p>
+              Intelliafrica Cloud &amp; AI is a training platform for cloud
+              platforms, machine learning, data, automation, and secure
+              operations. Study AWS, Microsoft Azure, and Google Cloud as
+              technologies, without a claim of official vendor accreditation.
+            </p>
+            <div className="hero-actions">
+              <div className="main-button-red">
+                <Link href="/courses">Explore Courses</Link>
+              </div>
+              <div className="main-button-yellow">
+                <a href="#applications">Discover Training Areas</a>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-      <div className="cloud-hero-panel" aria-hidden="true">
-        <div className="cloud-node cloud-node-a" />
-        <div className="cloud-node cloud-node-b" />
-        <div className="cloud-node cloud-node-c" />
-        <p>Assess → Learn → Practice → Prepare → Validate → Advance</p>
       </div>
     </section>
   );

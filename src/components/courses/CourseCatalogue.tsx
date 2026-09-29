@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import type { Course } from "@/lib/data";
+import { groupCoursesByTier } from "@/lib/course-tiers";
 import { CourseGridCard } from "@/components/courses/CourseGridCard";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -9,7 +10,6 @@ type CourseCatalogueProps = {
   courses: Course[];
   categories: string[];
   initialQuery?: string;
-  initialPlatform?: string;
   initialCategory?: string;
 };
 
@@ -17,27 +17,18 @@ export function CourseCatalogue({
   courses,
   categories,
   initialQuery = "",
-  initialPlatform = "",
   initialCategory = "",
 }: CourseCatalogueProps) {
-  const platforms = useMemo(
-    () => Array.from(new Set(courses.map((course) => course.platform).filter(Boolean))),
-    [courses],
-  );
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState(
     initialCategory && categories.includes(initialCategory) ? initialCategory : "All Courses",
-  );
-  const [platform, setPlatform] = useState(
-    initialPlatform && platforms.includes(initialPlatform) ? initialPlatform : "All platforms",
   );
 
   const visibleCourses = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return courses.filter((course) => {
       const categoryMatch = category === "All Courses" || course.category === category;
-      const platformMatch = platform === "All platforms" || course.platform === platform;
-      if (!categoryMatch || !platformMatch) {
+      if (!categoryMatch) {
         return false;
       }
       if (!needle) {
@@ -56,7 +47,7 @@ export function CourseCatalogue({
         .toLowerCase();
       return haystack.includes(needle);
     });
-  }, [category, courses, platform, query]);
+  }, [category, courses, query]);
 
   return (
     <>
@@ -86,39 +77,44 @@ export function CourseCatalogue({
               ))}
             </ul>
           </div>
-          <div className="filters" role="tablist" aria-label="Filter courses by platform">
-            <ul>
-              {["All platforms", ...platforms].map((item) => (
-                <li key={item}>
-                  <button
-                    type="button"
-                    className={platform === item ? "active" : undefined}
-                    onClick={() => setPlatform(item)}
-                  >
-                    {item}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
       <div className="col-lg-12">
         <p className="cloud-result-count">
-          {visibleCourses.length} {visibleCourses.length === 1 ? "course" : "courses"}
+          {visibleCourses.length}{" "}
+          {visibleCourses.length === 1 ? "course" : "courses"}, numbered in tier order
         </p>
-        <div className="row grid">
-          {visibleCourses.map((course, index) => (
-            <div className="col-lg-4 templatemo-item-col" key={course.slug}>
-              <Reveal delay={Math.min(index, 8) * 40}>
-                <CourseGridCard course={course} />
-              </Reveal>
-            </div>
-          ))}
-        </div>
         {visibleCourses.length === 0 ? (
           <p className="cloud-empty">No courses match that search. Try a platform such as AWS, Azure, or AI.</p>
-        ) : null}
+        ) : (
+          groupCoursesByTier(visibleCourses).map((group, groupIndex, groups) => {
+            const start =
+              groups
+                .slice(0, groupIndex)
+                .reduce((total, item) => total + item.courses.length, 0) + 1;
+            const end = start + group.courses.length - 1;
+            return (
+              <section className="course-tier-block" key={group.level}>
+                <h3>{group.level}</h3>
+                <p className="course-tier-range">
+                  {start === end ? `Course ${start}` : `Courses ${start}–${end}`}
+                </p>
+                <div className="row grid">
+                  {group.courses.map((course, index) => (
+                    <div className="col-lg-4 templatemo-item-col" key={course.slug}>
+                      <Reveal delay={Math.min(index, 8) * 40}>
+                        <div className="course-numbered">
+                          <span className="course-number">{start + index}</span>
+                          <CourseGridCard course={course} />
+                        </div>
+                      </Reveal>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            );
+          })
+        )}
       </div>
     </>
   );

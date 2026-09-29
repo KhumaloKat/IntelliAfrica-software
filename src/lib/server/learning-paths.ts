@@ -14,6 +14,7 @@ export async function getPublishedLearningPaths() {
             select: {
               slug: true,
               title: true,
+              shortDescription: true,
               published: true,
               level: true,
               platform: true,

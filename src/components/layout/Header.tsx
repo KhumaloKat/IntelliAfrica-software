@@ -11,34 +11,41 @@ export type HeaderUser = {
   role: "STUDENT" | "ADMIN";
 } | null;
 
+type NavChild = { label: string; href: string; note?: string };
+
 type NavItem = {
   label: string;
   href: string;
   id?: string;
-  children?: { label: string; href: string; id?: string }[];
+  image?: string;
+  children?: NavChild[];
 };
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Courses", href: "/courses" },
-  { label: "Learning Paths", href: "/learning-paths" },
   {
-    label: "Cloud Platforms",
+    label: "Platforms",
     href: "/platforms",
+    image: "/images/cloud/data-centre.jpg",
     children: [
-      { label: "All platforms", href: "/platforms" },
-      { label: "AWS", href: "/courses?platform=AWS" },
-      { label: "Azure", href: "/courses?platform=Azure" },
-      { label: "Google Cloud", href: "/courses?platform=Google%20Cloud" },
+      { label: "All platforms", href: "/platforms", note: "How the platforms are grouped" },
+      { label: "AWS", href: "/platforms/aws", note: "Amazon Web Services courses" },
+      { label: "Azure", href: "/platforms/azure", note: "Microsoft Azure courses" },
+      { label: "Google Cloud", href: "/platforms/google-cloud", note: "Google Cloud courses" },
     ],
   },
-  { label: "AI & Data", href: "/ai-data" },
+  { label: "Courses", href: "/courses" },
   {
-    label: "About",
-    href: "/about",
+    label: "Learning Paths",
+    href: "/learning-paths",
+    image: "/images/cloud/analytics.jpg",
     children: [
-      { label: "About", href: "/about" },
-      { label: "Team", href: "/team" },
+      { label: "Cloud Engineer", href: "/learning-paths#cloud-engineer", note: "Infrastructure and automation" },
+      { label: "Cloud Architect", href: "/learning-paths#cloud-architect", note: "Design and trade-offs" },
+      { label: "AI Engineer", href: "/learning-paths#ai-engineer", note: "AI features in the cloud" },
+      { label: "Data Engineer", href: "/learning-paths#data-engineer", note: "Pipelines and databases" },
+      { label: "Cloud Security Engineer", href: "/learning-paths#cloud-security-engineer", note: "Identity and operations" },
+      { label: "FinOps Practitioner", href: "/learning-paths#finops-practitioner", note: "Cost visibility" },
     ],
   },
   { label: "Contact", href: "/contact" },
@@ -67,11 +74,19 @@ export function Header({ user }: { user: HeaderUser }) {
 
   useEffect(() => {
     const onScroll = () => {
+      const subHeader = document.querySelector(".sub-header") as HTMLElement | null;
+      const subHeight = subHeader?.offsetHeight ?? 0;
+      const subBottom = subHeader
+        ? Math.max(0, Math.round(subHeader.getBoundingClientRect().bottom))
+        : 0;
+      document.documentElement.style.setProperty("--ia-sub-header-height", `${subHeight}px`);
+      document.documentElement.style.setProperty("--ia-sticky-top", `${subBottom}px`);
+
       const headerText = document.querySelector(".header-text") as HTMLElement | null;
       const header = document.querySelector("header") as HTMLElement | null;
       const box = headerText?.offsetHeight ?? 0;
       const headerHeight = header?.offsetHeight ?? 0;
-      setSticky(window.scrollY >= box - headerHeight);
+      setSticky(window.scrollY >= Math.max(box - headerHeight, subHeight));
 
       if (!isHome) {
         return;
@@ -79,7 +94,7 @@ export function Header({ user }: { user: HeaderUser }) {
 
       const scrollPos = window.scrollY + 80;
       let current = "top";
-      for (const id of ["top", "platforms", "ai-data", "courses"] as const) {
+      for (const id of ["top", "platforms", "courses"] as const) {
         const el = document.getElementById(id);
         if (el && el.offsetTop <= scrollPos) {
           current = id;
@@ -160,11 +175,8 @@ export function Header({ user }: { user: HeaderUser }) {
     if (item.href === "/learning-paths") {
       return pathname.startsWith("/learning-paths");
     }
-    if (item.href === "/platforms" || item.label === "Cloud Platforms") {
+    if (item.href === "/platforms" || item.label === "Platforms") {
       return pathname.startsWith("/platforms");
-    }
-    if (item.href === "/ai-data") {
-      return pathname.startsWith("/ai-data");
     }
     if (
       (item.href === "/about" || item.label === "About") &&
@@ -199,7 +211,17 @@ export function Header({ user }: { user: HeaderUser }) {
                   item.children ? (
                     <li
                       key={item.label}
-                      className={`has-sub${openSub === item.label ? " is-open-sub" : ""}`}
+                      className={`has-sub ia-mega${openSub === item.label ? " is-open-sub" : ""}`}
+                      onMouseEnter={() => {
+                        if (window.innerWidth >= 992) {
+                          setOpenSub(item.label);
+                        }
+                      }}
+                      onMouseLeave={() => {
+                        if (window.innerWidth >= 992) {
+                          setOpenSub(null);
+                        }
+                      }}
                     >
                       <a
                         href={item.href}
@@ -207,54 +229,35 @@ export function Header({ user }: { user: HeaderUser }) {
                         aria-haspopup="true"
                         aria-expanded={openSub === item.label}
                         onClick={(event) => {
-                          if (window.innerWidth < 768) {
+                          if (window.innerWidth < 992) {
                             event.preventDefault();
                             setOpenSub((current) =>
                               current === item.label ? null : item.label,
                             );
-                            return;
+                          } else {
+                            closeMobile();
                           }
-                          closeMobile();
                         }}
                       >
                         {item.label}
+                        <span className="ia-chevron" aria-hidden="true" />
                       </a>
-                      <ul className="sub-menu">
-                        {item.children.map((child) => (
-                          <li key={child.href}>
-                            {isHome && child.id ? (
-                              <a
-                                href={`#${child.id}`}
-                                className={
-                                  activeSection === child.id ? "active" : undefined
-                                }
-                                onClick={(event) => {
-                                  event.preventDefault();
-                                  scrollToHash(`#${child.id}`);
-                                  setActiveSection(child.id ?? "top");
-                                  closeMobile();
-                                }}
-                              >
-                                {child.label}
-                              </a>
-                            ) : (
-                              <Link
-                                href={child.href}
-                                className={
-                                  pathname === child.href ||
-                                  (child.href === "/courses" &&
-                                    pathname.startsWith("/courses"))
-                                    ? "active"
-                                    : undefined
-                                }
-                                onClick={closeMobile}
-                              >
-                                {child.label}
+                      <div className="ia-mega-panel">
+                        <Link href={item.href} className="ia-mega-side" onClick={closeMobile}>
+                          {item.image ? <img src={item.image} alt="" /> : null}
+                          <strong>{item.label}</strong>
+                        </Link>
+                        <ul>
+                          {item.children.map((child) => (
+                            <li key={`${child.href}-${child.label}`}>
+                              <Link href={child.href} onClick={closeMobile}>
+                                <span>{child.label}</span>
+                                {child.note ? <small>{child.note}</small> : null}
                               </Link>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </li>
                   ) : (
                     <li key={item.label}>
@@ -319,7 +322,7 @@ export function Header({ user }: { user: HeaderUser }) {
                     </li>
                     <li className="nav-cta">
                       <Link href="/register" onClick={closeMobile}>
-                        Get Started
+                        Get Started <span aria-hidden="true">›</span>
                       </Link>
                     </li>
                   </>

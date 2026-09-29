@@ -1,4 +1,5 @@
-import { UiCard } from "@/components/ui/UiCard";
+import Image from "next/image";
+import Link from "next/link";
 import type { Course } from "@/lib/data";
 
 type CourseCardProps = {
@@ -8,15 +9,24 @@ type CourseCardProps = {
 export function CourseCard({ course }: CourseCardProps) {
   return (
     <div className="item">
-      <UiCard
-        title={course.title}
-        description={course.shortDescription}
-        image={course.image}
-        imageAlt=""
-        badge={course.platform || course.category}
-        href={`/courses/${course.slug}`}
-        ctaLabel="View Course"
-      />
+      <Link href={`/courses/${course.slug}`}>
+        <Image src={course.image} alt="" width={640} height={420} />
+        <div className="down-content">
+          <h4>{course.title}</h4>
+          <div className="info">
+            <div className="row">
+              <div className="col-8">
+                <ul>
+                  <li>{course.category}</li>
+                </ul>
+              </div>
+              <div className="col-4">
+                <span>{course.level}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Link>
     </div>
   );
 }

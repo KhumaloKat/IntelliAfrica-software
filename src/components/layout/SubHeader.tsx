@@ -1,18 +1,11 @@
-import { contactInfo, site } from "@/lib/data";
+import { contactInfo } from "@/lib/data";
 
 export function SubHeader() {
   return (
     <div className="sub-header">
       <div className="container">
         <div className="row">
-          <div className="col-lg-8 col-sm-8">
-            <div className="left-content">
-              <p>
-                <em>{site.name}</em> — {site.tagline}
-              </p>
-            </div>
-          </div>
-          <div className="col-lg-4 col-sm-4">
+          <div className="col-lg-12">
             <div className="right-icons">
               <ul>
                 <li>

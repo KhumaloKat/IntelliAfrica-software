@@ -1,4 +1,5 @@
 import { resolveCourseSlug } from "./course-slug-aliases";
+import { courseImages } from "./course-images";
 
 export type CourseModule = {
   title: string;
@@ -60,7 +61,7 @@ function course(spec: Spec): Course {
     category: spec.category,
     level: spec.level,
     platform: spec.platform,
-    image: spec.image,
+    image: courseImages[spec.slug] ?? spec.image,
     durationLabel: "",
     shortDescription: spec.short,
     description: spec.description,

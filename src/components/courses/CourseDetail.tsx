@@ -5,13 +5,7 @@ import { CourseHero } from "@/components/courses/CourseHero";
 import { CourseOverview } from "@/components/courses/CourseOverview";
 import { LearningOutcomes } from "@/components/courses/LearningOutcomes";
 import { CourseCurriculum } from "@/components/courses/CourseCurriculum";
-import { CourseApplications } from "@/components/courses/CourseApplications";
-import { CourseRequirements } from "@/components/courses/CourseRequirements";
-import { TargetAudience } from "@/components/courses/TargetAudience";
-import {
-  EnrolCTA,
-  type EnrollmentCtaMode,
-} from "@/components/courses/EnrolCTA";
+import { EnrolCTA, type EnrollmentCtaMode } from "@/components/courses/EnrolCTA";
 
 type CourseDetailProps = {
   course: Course;
@@ -26,69 +20,77 @@ export function CourseDetail({
   enrollmentMode,
   learningPaths = [],
 }: CourseDetailProps) {
-  const heading =
-    enrollmentMode === "enrolled" ? "Continue learning" : "Request Training";
-
-  const copy =
-    enrollmentMode === "admin"
-      ? "Administrators do not submit training requests as students."
-      : enrollmentMode === "enrolled"
-        ? "You are enrolled in this course. Continue from your student course page."
-        : "Submit a training request. Our team will review it and contact you with availability and a quotation.";
+  const downloads = course.materials.filter((material) => material.href);
+  const duration = course.durationLabel || "Confirmed when a class is scheduled";
 
   return (
     <>
-      <CourseHero
-        course={course}
-        courseId={courseId}
-        enrollmentMode={enrollmentMode}
-      />
-      <section className="meetings-page course-detail-page" id="course-detail">
+      <CourseHero course={course} courseId={courseId} enrollmentMode={enrollmentMode} />
+      <section className="course-studio-body" id="course-detail">
         <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <div className="meeting-single-item course-detail-panel">
-                <div className="down-content">
-                  <CourseOverview course={course} />
-                  <LearningOutcomes course={course} />
-                  <CourseCurriculum course={course} />
-                  <CourseApplications course={course} />
-                  <CourseRequirements course={course} />
-                  <TargetAudience course={course} />
-                  {learningPaths.length > 0 ? (
-                    <section className="course-section" aria-labelledby="paths-heading">
-                      <h2 id="paths-heading">Learning paths</h2>
-                      <p>This course appears in the following study routes.</p>
-                      <ul className="course-list">
-                        {learningPaths.map((path) => (
-                          <li key={path.slug}>
-                            <Link href={`/learning-paths#${path.slug}`}>{path.title}</Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ) : null}
-                  <section
-                    className="course-section enrol-section"
-                    id="enrol"
-                    aria-labelledby="enrol-heading"
-                  >
-                    <h2 id="enrol-heading">{heading}</h2>
-                    <p>{copy}</p>
-                    <div className="enrol-section-actions">
-                      <EnrolCTA
-                        courseId={courseId}
-                        slug={course.slug}
-                        mode={enrollmentMode}
-                      />
-                      <div className="main-button-yellow">
-                        <Link href="/courses">Back to Courses</Link>
-                      </div>
-                    </div>
-                  </section>
+          <div className="course-studio-grid">
+            <div className="course-studio-main">
+              <CourseOverview course={course} />
+              <LearningOutcomes course={course} />
+              <CourseCurriculum course={course} />
+              {learningPaths.length > 0 ? (
+                <section className="course-section" aria-labelledby="paths-heading">
+                  <h2 id="paths-heading">Learning paths</h2>
+                  <p>This course appears in the following study routes.</p>
+                  <ul className="course-list">
+                    {learningPaths.map((path) => (
+                      <li key={path.slug}>
+                        <Link href={`/learning-paths#${path.slug}`}>{path.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
+            </div>
+
+            <aside className="course-studio-aside">
+              <div className="course-studio-card course-studio-enroll">
+                <EnrolCTA courseId={courseId} slug={course.slug} mode={enrollmentMode} />
+                {downloads.length > 0 ? (
+                  <ul className="course-studio-downloads">
+                    {downloads.map((material) => (
+                      <li key={material.href}>
+                        <a href={material.href}>Download {material.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                <div className="course-studio-ask">
+                  <h2>Have questions?</h2>
+                  <p>Ask about a scheduled class, a quotation, or whether this course fits a team.</p>
+                  <Link href="/contact">Enquire now</Link>
                 </div>
               </div>
-            </div>
+
+              <div className="course-studio-card">
+                <h2>Course details</h2>
+                <dl>
+                  <div>
+                    <dt>Duration</dt>
+                    <dd>{duration}</dd>
+                  </div>
+                  <div>
+                    <dt>Level</dt>
+                    <dd>{course.level || "Not set"}</dd>
+                  </div>
+                  {course.platform ? (
+                    <div>
+                      <dt>Technology</dt>
+                      <dd>{course.platform}</dd>
+                    </div>
+                  ) : null}
+                  <div>
+                    <dt>Certificate</dt>
+                    <dd>Does not award a vendor certification</dd>
+                  </div>
+                </dl>
+              </div>
+            </aside>
           </div>
         </div>
         <Footer />

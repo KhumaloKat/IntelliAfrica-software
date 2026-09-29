@@ -1,10 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { Course } from "@/lib/data";
-import {
-  EnrolCTA,
-  type EnrollmentCtaMode,
-} from "@/components/courses/EnrolCTA";
+import { EnrolCTA, type EnrollmentCtaMode } from "@/components/courses/EnrolCTA";
+import { ShareCourse } from "@/components/courses/ShareCourse";
 
 type CourseHeroProps = {
   course: Course;
@@ -12,44 +9,29 @@ type CourseHeroProps = {
   enrollmentMode: EnrollmentCtaMode;
 };
 
-export function CourseHero({
-  course,
-  courseId,
-  enrollmentMode,
-}: CourseHeroProps) {
+export function CourseHero({ course, courseId, enrollmentMode }: CourseHeroProps) {
+  const meta = [
+    "Intelliafrica Cloud & AI",
+    course.platform || null,
+    course.level || null,
+    course.durationLabel || null,
+  ].filter(Boolean);
+
   return (
-    <section className="heading-page header-text course-hero" id="top">
+    <section className="course-studio-hero" id="top">
       <div className="container">
-        <div className="row align-items-center">
-          <div className="col-lg-6">
-            <p className="course-hero-category">
-              {course.platform ? `${course.platform} · ` : ""}
-              {course.category}
-              {course.level ? ` · ${course.level}` : ""}
-            </p>
+        <div className="course-studio-hero-grid">
+          <div>
+            <p className="course-studio-pill">{course.category}</p>
             <h1>{course.title}</h1>
-            <p className="course-hero-copy">{course.shortDescription}</p>
-            {course.durationLabel ? <p className="course-hero-copy">Duration: {course.durationLabel}</p> : null}
-            <div className="course-hero-actions">
-              <EnrolCTA
-                courseId={courseId}
-                slug={course.slug}
-                mode={enrollmentMode}
-              />
-              <div className="main-button-yellow">
-                <Link href="/courses">Back to Courses</Link>
-              </div>
+            <p className="course-studio-meta">{meta.join(" · ")}</p>
+            <p className="course-studio-lead">{course.shortDescription}</p>
+            <div className="course-studio-actions">
+              <EnrolCTA courseId={courseId} slug={course.slug} mode={enrollmentMode} />
+              <ShareCourse title={course.title} />
             </div>
           </div>
-          <div className="col-lg-6">
-            <Image
-              className="course-hero-image"
-              src={course.image}
-              alt={`${course.title} — ${course.category}`}
-              width={960}
-              height={540}
-            />
-          </div>
+          <Image className="course-studio-photo" src={course.image} alt="" width={640} height={420} />
         </div>
       </div>
     </section>
