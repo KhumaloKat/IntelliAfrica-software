@@ -27,46 +27,32 @@ export function VerifyEmailForm({
   );
 
   return (
-    <div>
-      <form id="contact" action={verifyAction}>
-        <div className="row">
-          <div className="col-lg-12">
-            <h2>Verify your email</h2>
-            <p className="auth-form-copy">
-              Enter the 6-digit code we email to{" "}
-              <strong>{email || "your email"}</strong>. Check spam if it is not
-              in your inbox. The code is created when you register, sign in
-              before verifying, or tap Resend.
-            </p>
-            {mailFailed ? (
-              <p className="auth-form-error" role="alert">
-                We could not send that email just now. Use Resend code after
-                EmailJS Gmail has send permission, or try again shortly.
-              </p>
-            ) : null}
-          </div>
-          <input type="hidden" name="email" value={email} />
-          {callbackUrl ? <input type="hidden" name="callbackUrl" value={callbackUrl} /> : null}
-          <div className="col-lg-12">
-            <OtpInput disabled={verifying} />
-          </div>
-          {verifyState.error ? (
-            <div className="col-lg-12">
-              <p className="auth-form-error" role="alert">
-                {verifyState.error}
-              </p>
-            </div>
-          ) : null}
-          <div className="col-lg-12">
-            <fieldset>
-              <button type="submit" className="button" disabled={verifying || !email}>
-                {verifying ? "Verifying..." : "Verify email"}
-              </button>
-            </fieldset>
-          </div>
-        </div>
+    <div className="ge-auth-form">
+      <form className="ge-form" action={verifyAction}>
+        <h2>Verify your email</h2>
+        <p className="ge-muted">
+          Enter the 6-digit code we emailed to <strong>{email || "your email"}</strong>.
+          Check spam if it is not in your inbox.
+        </p>
+        {mailFailed ? (
+          <p className="auth-form-error" role="alert">
+            We could not send that email just now. Use Resend code after EmailJS Gmail has
+            send permission, or try again shortly.
+          </p>
+        ) : null}
+        <input type="hidden" name="email" value={email} />
+        {callbackUrl ? <input type="hidden" name="callbackUrl" value={callbackUrl} /> : null}
+        <OtpInput disabled={verifying} />
+        {verifyState.error ? (
+          <p className="auth-form-error" role="alert">
+            {verifyState.error}
+          </p>
+        ) : null}
+        <button type="submit" disabled={verifying || !email}>
+          {verifying ? "Verifying..." : "Verify email"}
+        </button>
       </form>
-      <form action={resendAction}>
+      <form className="ge-form" action={resendAction}>
         <input type="hidden" name="email" value={email} />
         <p className="auth-form-copy">
           Didn&apos;t receive it?{" "}

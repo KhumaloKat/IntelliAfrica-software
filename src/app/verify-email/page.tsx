@@ -1,5 +1,5 @@
-import { Footer } from "@/components/layout/Footer";
 import { VerifyEmailForm } from "@/components/auth/VerifyEmailForm";
+import { GeoAuthShell } from "@/components/geo/GeoAuthShell";
 import { site } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -17,31 +17,16 @@ export default async function VerifyEmailPage({
   const { email, callbackUrl, mail } = await searchParams;
 
   return (
-    <>
-      <section className="heading-page header-text" id="top">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <h6>Your account</h6>
-              <h2>Verify email</h2>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="contact-us">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-8 offset-lg-2 align-self-center">
-              <VerifyEmailForm
-                email={email?.trim().toLowerCase() ?? ""}
-                callbackUrl={callbackUrl}
-                mailFailed={mail === "0"}
-              />
-            </div>
-          </div>
-        </div>
-        <Footer />
-      </section>
-    </>
+    <GeoAuthShell
+      eyebrow="Your account"
+      title="Verify email"
+      lead="Enter the 6-digit code we sent so we can activate your student account."
+    >
+      <VerifyEmailForm
+        email={email?.trim().toLowerCase() ?? ""}
+        callbackUrl={callbackUrl}
+        mailFailed={mail === "0"}
+      />
+    </GeoAuthShell>
   );
 }

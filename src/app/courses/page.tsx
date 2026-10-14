@@ -9,8 +9,8 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Cloud & AI courses",
-  description: `${site.name} course catalogue for cloud computing, artificial intelligence, data, DevOps, security, and FinOps.`,
+  title: "Academy courses",
+  description: `${site.name} academy catalogue, including scheduled professional courses.`,
 };
 
 export default async function CoursesPage({
@@ -30,7 +30,7 @@ export default async function CoursesPage({
         <div className="container">
           <div className="row">
             <div className="col-lg-12">
-              <h6>Cloud and AI training</h6>
+              <h6>GeoElevate academy</h6>
               <h2>Courses</h2>
               <p className="page-heading-intro">
                 Every course is numbered and grouped by tier: Foundations, then

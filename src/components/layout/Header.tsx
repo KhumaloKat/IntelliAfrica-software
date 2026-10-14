@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { logoutAction } from "@/lib/auth/actions";
-import { site } from "@/lib/data";
+import { geo, navItems as geoNav } from "@/lib/geoelevate";
 
 export type HeaderUser = {
   name: string;
@@ -21,35 +21,10 @@ type NavItem = {
   children?: NavChild[];
 };
 
-const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/" },
-  {
-    label: "Platforms",
-    href: "/platforms",
-    image: "/images/cloud/data-centre.jpg",
-    children: [
-      { label: "All platforms", href: "/platforms", note: "How the platforms are grouped" },
-      { label: "AWS", href: "/platforms/aws", note: "Amazon Web Services courses" },
-      { label: "Azure", href: "/platforms/azure", note: "Microsoft Azure courses" },
-      { label: "Google Cloud", href: "/platforms/google-cloud", note: "Google Cloud courses" },
-    ],
-  },
-  { label: "Courses", href: "/courses" },
-  {
-    label: "Learning Paths",
-    href: "/learning-paths",
-    image: "/images/cloud/analytics.jpg",
-    children: [
-      { label: "Cloud Engineer", href: "/learning-paths#cloud-engineer", note: "Infrastructure and automation" },
-      { label: "Cloud Architect", href: "/learning-paths#cloud-architect", note: "Design and trade-offs" },
-      { label: "AI Engineer", href: "/learning-paths#ai-engineer", note: "AI features in the cloud" },
-      { label: "Data Engineer", href: "/learning-paths#data-engineer", note: "Pipelines and databases" },
-      { label: "Cloud Security Engineer", href: "/learning-paths#cloud-security-engineer", note: "Identity and operations" },
-      { label: "FinOps Practitioner", href: "/learning-paths#finops-practitioner", note: "Cost visibility" },
-    ],
-  },
-  { label: "Contact", href: "/contact" },
-];
+const NAV_ITEMS: NavItem[] = geoNav.map((item) => ({
+  label: item.label,
+  href: item.href,
+}));
 
 export function Header({ user }: { user: HeaderUser }) {
   const pathname = usePathname();
@@ -169,28 +144,13 @@ export function Header({ user }: { user: HeaderUser }) {
     if (item.href === "/") {
       return pathname === "/";
     }
-    if (item.href === "/courses" || item.label === "Courses") {
-      return pathname.startsWith("/courses");
-    }
-    if (item.href === "/learning-paths") {
-      return pathname.startsWith("/learning-paths");
-    }
-    if (item.href === "/platforms" || item.label === "Platforms") {
-      return pathname.startsWith("/platforms");
-    }
-    if (
-      (item.href === "/about" || item.label === "About") &&
-      (pathname === "/about" || pathname.startsWith("/team"))
-    ) {
-      return true;
-    }
-    if (item.href === "/contact" && pathname === "/contact") {
+    if (item.href !== "/" && pathname.startsWith(item.href)) {
       return true;
     }
     return pathname === item.href;
   };
 
-  const headerClass = `header-area header-sticky${sticky ? " background-header" : ""}`;
+  const headerClass = `header-area header-sticky ge-header${sticky ? " background-header" : ""}`;
 
   return (
     <header className={headerClass}>
@@ -204,7 +164,10 @@ export function Header({ user }: { user: HeaderUser }) {
                 onClick={closeMobile}
               >
                 <img src="/intelliafrica-logo.png" alt="" />
-                <span>{site.name}</span>
+                <span>
+                  IntelliAfrica GeoElevate
+                  <small>{geo.line}</small>
+                </span>
               </Link>
               <ul className={`nav${mobileOpen ? " is-open" : ""}`}>
                 {navItems.map((item) =>
@@ -315,14 +278,19 @@ export function Header({ user }: { user: HeaderUser }) {
                   </li>
                 ) : (
                   <>
+                    <li className="nav-search">
+                      <Link href="/courses" aria-label="Search courses" onClick={closeMobile}>
+                        <i className="fa fa-search" />
+                      </Link>
+                    </li>
                     <li className="login-item">
                       <Link href="/login" onClick={closeMobile}>
                         Login
                       </Link>
                     </li>
                     <li className="nav-cta">
-                      <Link href="/register" onClick={closeMobile}>
-                        Get Started <span aria-hidden="true">›</span>
+                      <Link href="/contact" onClick={closeMobile}>
+                        Request a Proposal
                       </Link>
                     </li>
                   </>

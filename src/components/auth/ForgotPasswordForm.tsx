@@ -13,48 +13,30 @@ export function ForgotPasswordForm() {
   const [state, formAction, pending] = useActionState(requestPasswordResetAction, initial);
 
   return (
-    <form id="contact" action={formAction}>
-      <div className="row">
-        <div className="col-lg-12">
-          <h2>Forgot password</h2>
-          <p className="auth-form-copy">
-            Enter your email and we will send a reset code if an account exists.
-          </p>
-        </div>
-        <div className="col-lg-12">
-          <fieldset>
-            <input name="email" type="email" autoComplete="email" placeholder="YOUR EMAIL...*" required />
-          </fieldset>
-        </div>
-        {state.error ? (
-          <div className="col-lg-12">
-            <p className="auth-form-error" role="alert">
-              {state.error}
-            </p>
-          </div>
-        ) : null}
-        {state.message ? (
-          <div className="col-lg-12">
-            <p className="auth-form-success" role="status">
-              {state.message}
-            </p>
-          </div>
-        ) : null}
-        <div className="col-lg-12">
-          <fieldset>
-            <button type="submit" className="button" disabled={pending}>
-              {pending ? "Sending..." : "Send reset code"}
-            </button>
-          </fieldset>
-        </div>
-        <div className="col-lg-12">
-          <p className="auth-form-copy">
-            <Link href="/reset-password">I already have a code</Link>
-            {" · "}
-            <Link href="/login">Back to login</Link>
-          </p>
-        </div>
-      </div>
+    <form className="ge-form ge-auth-form" action={formAction}>
+      <h2>Forgot password</h2>
+      <p className="ge-muted">
+        Enter your email and we will send a reset code if an account exists.
+      </p>
+      <input name="email" type="email" autoComplete="email" placeholder="Email *" required />
+      {state.error ? (
+        <p className="auth-form-error" role="alert">
+          {state.error}
+        </p>
+      ) : null}
+      {state.message ? (
+        <p className="auth-form-success" role="status">
+          {state.message}
+        </p>
+      ) : null}
+      <button type="submit" disabled={pending}>
+        {pending ? "Sending..." : "Send reset code"}
+      </button>
+      <p className="auth-form-copy">
+        <Link href="/reset-password">I already have a code</Link>
+        {" · "}
+        <Link href="/login">Back to login</Link>
+      </p>
     </form>
   );
 }

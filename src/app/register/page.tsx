@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { RegisterForm } from "@/components/auth/RegisterForm";
-import { Footer } from "@/components/layout/Footer";
+import { GeoAuthShell } from "@/components/geo/GeoAuthShell";
 import { getSafeCallbackUrl, resolvePostLoginPath } from "@/lib/auth/callback-url";
 import { site } from "@/lib/data";
 
@@ -26,27 +26,12 @@ export default async function RegisterPage({
   }
 
   return (
-    <>
-      <section className="heading-page header-text" id="top">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <h6>Join IntelliAfrica</h6>
-              <h2>Register</h2>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="contact-us">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-8 offset-lg-2 align-self-center">
-              <RegisterForm callbackUrl={safeCallback || undefined} />
-            </div>
-          </div>
-        </div>
-        <Footer />
-      </section>
-    </>
+    <GeoAuthShell
+      eyebrow="Join IntelliAfrica"
+      title="Register"
+      lead="Create a student account for GeoElevate training and certification pathways."
+    >
+      <RegisterForm callbackUrl={safeCallback || undefined} />
+    </GeoAuthShell>
   );
 }

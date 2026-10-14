@@ -1,5 +1,5 @@
-import { Footer } from "@/components/layout/Footer";
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
+import { GeoAuthShell } from "@/components/geo/GeoAuthShell";
 import { site } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -17,27 +17,12 @@ export default async function ResetPasswordPage({
   const { email } = await searchParams;
 
   return (
-    <>
-      <section className="heading-page header-text" id="top">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <h6>Your account</h6>
-              <h2>Reset password</h2>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="contact-us">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-8 offset-lg-2 align-self-center">
-              <ResetPasswordForm email={email?.trim().toLowerCase()} />
-            </div>
-          </div>
-        </div>
-        <Footer />
-      </section>
-    </>
+    <GeoAuthShell
+      eyebrow="Your account"
+      title="Reset password"
+      lead="Enter the code from your email and choose a new password."
+    >
+      <ResetPasswordForm email={email?.trim().toLowerCase()} />
+    </GeoAuthShell>
   );
 }

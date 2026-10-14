@@ -7,6 +7,7 @@ import "@/styles/next-adaptations.css";
 import "@/styles/brand.css";
 import "@/styles/cloud.css";
 import "@/styles/vendor-platforms.css";
+import "@/styles/geoelevate.css";
 
 export const metadata: Metadata = {
   title: {

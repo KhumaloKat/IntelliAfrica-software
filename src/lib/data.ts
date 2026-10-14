@@ -5,11 +5,11 @@ export type {
 } from "@/lib/courses";
 
 export const site = {
-  name: "Intelliafrica Cloud & AI",
-  shortName: "Intelliafrica",
-  tagline: "Cloud & AI courses and professional training",
+  name: "IntelliAfrica GeoElevate",
+  shortName: "IntelliAfrica",
+  tagline: "Drones | GIS | Spatial solutions",
   description:
-    "Intelliafrica Cloud & AI is a professional training platform for cloud computing, artificial intelligence, data, DevOps, security, and FinOps.",
+    "IntelliAfrica GeoElevate is a South African geospatial company delivering drone mapping, ArcGIS and GIS services, asset management, Esri-aligned training, and enterprise spatial solutions for government and industry.",
 };
 
 export const contactInfo = {
@@ -115,40 +115,42 @@ export const applications = [
 ];
 
 export const enquirySubjects = [
-  "Course Enquiry",
-  "Cloud Training",
-  "AI Training",
-  "Enterprise Training",
-  "Government Training",
-  "Partnership",
+  "Request a Proposal",
+  "GIS / ArcGIS Services",
+  "Drone Mapping",
+  "Esri Training",
+  "Municipal / Tender Enquiry",
+  "Enterprise GIS",
+  "Partnership / Consortium",
+  "Academy Login Support",
   "General Enquiry",
 ] as const;
 
 export const aboutContent = {
-  eyebrow: "Cloud & AI academy",
-  title: "About Intelliafrica Cloud & AI",
+  eyebrow: "About us",
+  title: "Leading geospatial innovation for a better South Africa",
   intro:
-    "Intelliafrica Cloud & AI trains professionals to design, build, and operate cloud and AI systems. The public catalogue is organised around cloud platforms, data, machine learning, delivery, security, and cost.",
+    "GeoElevate is the drones, GIS and spatial-solutions division of IntelliAfrica. We help government and industry plan, build and sustain critical infrastructure using drone capture, ArcGIS workflows, asset registers and professional training.",
   sections: [
     {
       title: "Who we are",
-      body: "Intelliafrica provides technology training from Midrand, South Africa. This website is the course catalogue, enrolment path, and learning space for that training.",
+      body: "Based in Midrand, we combine aerial survey, enterprise GIS, water and utilities intelligence, and a learning academy. The drone practice and the geospatial practice are designed to bid and deliver together.",
     },
     {
-      title: "What we teach",
-      body: "Courses cover cloud fundamentals, Amazon Web Services, Microsoft Azure, Google Cloud, artificial intelligence, machine learning, data engineering, analytics, DevOps, cloud security, and FinOps. Vendor names describe the technology being taught. They are not a claim of official partnership or accredited certification.",
+      title: "What we deliver",
+      body: "Drone mapping and inspections, GIS and ArcGIS enterprise systems, utility network and asset management, water and sanitation GIS, environmental and land management, Esri certification preparation, and GIS licensing support through authorised commercial partners where a tender requires it.",
     },
     {
-      title: "How learning is structured",
-      body: "A suggested path is Assess, Learn, Practice, Prepare, Validate, and Advance. Each course lists outcomes, modules, and starting requirements. Cohort length and fees are confirmed when a class is scheduled.",
+      title: "How we work with Esri technology",
+      body: "Esri and ArcGIS are trademarks of Esri. We train and implement ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise and related APIs. Official Esri partner, authorised-training or licence-resale status is confirmed in each proposal and bid pack — not assumed from this website.",
     },
     {
-      title: "Enterprise and government training",
-      body: "Organisations can enquire about group training. The contact form records the request. A private academy, custom cohort, or public-sector programme is scoped in that conversation rather than assumed on this website.",
+      title: "Public sector",
+      body: "Municipal GIS strategies, web GIS portals, Enterprise GIS support, training RFQs and water/asset GIS programmes are the procurements this business unit is built for. We bid as lead, specialist or consortium member.",
     },
     {
-      title: "Careers",
-      body: "Learning paths suggest a sequence of courses for roles such as cloud engineer, data engineer, and AI engineer. They are study routes, not job guarantees or professional licences.",
+      title: "Academy",
+      body: "The learning space on this site remains available for scheduled courses. Completing a GeoElevate course does not by itself issue an Esri Technical Certification or a QCTO occupational award unless the cohort documentation says so.",
     },
   ],
 };
