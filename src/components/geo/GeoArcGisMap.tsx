@@ -9,7 +9,8 @@ const THEME = "https://js.arcgis.com/4.31/esri/themes/light/main.css";
 type ArcGisRequire = (modules: string[], callback: (...modules: unknown[]) => void) => void;
 
 function getRequire(): ArcGisRequire | undefined {
-  return (window as Window & { require?: ArcGisRequire }).require;
+  const requireFn = (window as unknown as { require?: ArcGisRequire }).require;
+  return typeof requireFn === "function" ? requireFn : undefined;
 }
 
 function loadSdk(): Promise<ArcGisRequire> {
