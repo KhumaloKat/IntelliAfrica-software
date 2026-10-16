@@ -278,11 +278,6 @@ export function Header({ user }: { user: HeaderUser }) {
                   </li>
                 ) : (
                   <>
-                    <li className="nav-search">
-                      <Link href="/courses" aria-label="Search courses" onClick={closeMobile}>
-                        <i className="fa fa-search" />
-                      </Link>
-                    </li>
                     <li className="login-item">
                       <Link href="/login" onClick={closeMobile}>
                         Login

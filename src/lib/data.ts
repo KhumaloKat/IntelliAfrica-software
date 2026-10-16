@@ -16,6 +16,8 @@ export const contactInfo = {
   phone: "+27 83 284 9549",
   email: "info@cxi-africa.com",
   address: "777 14th Rd, Noordwyk, Midrand, 1687",
+  longitude: 28.1355,
+  latitude: -25.9419,
   website: "www.intelliafricadrone.co.za",
   socials: {
     facebook: "https://www.facebook.com/cxiaXR",

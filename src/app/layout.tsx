@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { auth } from "@/auth";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { site } from "@/lib/data";
@@ -26,9 +25,6 @@ export const metadata: Metadata = {
     shortcut: "/intelliafrica-logo.png",
     apple: "/intelliafrica-logo.png",
   },
-  other: {
-    "google-adsense-account": "ca-pub-7414525382831012",
-  },
 };
 
 export default async function RootLayout({
@@ -47,23 +43,6 @@ export default async function RootLayout({
   return (
     <html lang="en" style={{ colorScheme: "light dark" }}>
       <head>
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-C0RSTS7LET"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-C0RSTS7LET');
-          `}
-        </Script>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7414525382831012"
-          crossOrigin="anonymous"
-        />
         <link rel="icon" href="/intelliafrica-logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/intelliafrica-logo.png" />
         <link

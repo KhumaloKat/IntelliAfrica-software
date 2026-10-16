@@ -8,6 +8,7 @@ import {
   trustedAudiences,
 } from "@/lib/geoelevate";
 import { GeoAbout } from "@/components/geo/GeoAbout";
+import { GeoArcGisMap } from "@/components/geo/GeoArcGisMap";
 import { GeoContactForm } from "@/components/geo/GeoContactForm";
 import { GeoProjects } from "@/components/geo/GeoProjects";
 import { GeoFooter } from "@/components/geo/GeoFooter";
@@ -17,10 +18,19 @@ export function GeoLanding() {
   return (
     <div className="ge-page">
       <section className="ge-hero" id="top">
-        <div className="ge-hero-media">
+        <div className="ge-hero-media ge-hero-media-desktop">
           <Image
             src="/images/geo/drone-mapping-dam-city.png"
             alt="Drone mapping over a dam and city"
+            fill
+            priority
+            sizes="100vw"
+          />
+        </div>
+        <div className="ge-hero-media ge-hero-media-mobile">
+          <Image
+            src="/images/geo/drone-monitoring-dam-network.jpg"
+            alt="Drone monitoring over a dam and South Africa network map"
             fill
             priority
             sizes="100vw"
@@ -124,9 +134,7 @@ export function GeoLanding() {
               <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
             </p>
             <p>Business hours: Monday–Friday, 08:00–17:00</p>
-            <div className="ge-map">
-              <Image src="/images/geo/ge-sa-map.jpg" alt="" width={640} height={360} />
-            </div>
+            <GeoArcGisMap />
           </aside>
         </div>
       </section>

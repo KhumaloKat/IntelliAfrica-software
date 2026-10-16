@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { contactInfo, site } from "@/lib/data";
+import { GeoArcGisMap } from "@/components/geo/GeoArcGisMap";
 import { GeoContactForm } from "@/components/geo/GeoContactForm";
 import { GeoFooter } from "@/components/geo/GeoFooter";
 import { GeoPageHero } from "@/components/geo/GeoPageHero";
@@ -29,9 +29,7 @@ export default function ContactPage() {
               <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
             </p>
             <p>Monday–Friday, 08:00–17:00</p>
-            <div className="ge-map">
-              <Image src="/images/geo/ge-sa-map.jpg" alt="" width={640} height={360} />
-            </div>
+            <GeoArcGisMap />
           </aside>
         </div>
       </section>
