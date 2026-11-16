@@ -144,17 +144,16 @@ export async function requestInvoice(
 
 export async function startCardPayment(formData: FormData) {
   const sessionId = String(formData.get("sessionId") ?? "");
-  const back = (code: string): never => redirect(`/schedule/${sessionId}?notice=${code}`);
   if (!payfastConfig().configured) {
-    back("gateway");
+    redirect(`/schedule/${sessionId}?notice=gateway`);
   }
   const details = readDetails(formData);
   if (!details.ok) {
-    back(details.spam ? "received" : "details");
+    redirect(`/schedule/${sessionId}?notice=${details.spam ? "received" : "details"}`);
   }
   const opened = await openSession(sessionId);
   if (!opened.ok) {
-    back("closed");
+    redirect(`/schedule/${sessionId}?notice=closed`);
   }
   const session = opened.session;
   const registration = await prisma.registration.create({

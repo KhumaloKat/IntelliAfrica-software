@@ -209,10 +209,12 @@ export async function seedStudents(prisma: PrismaClient) {
             userId: student.id,
             courseId: course.id,
             certificateNumber: ec.certificateNumber,
+            statement: `IntelliAfrica completion record for ${course.title}. This is not an award from an external examining body.`,
             issuedAt: ec.completedAt ?? new Date(),
           },
           update: {
             certificateNumber: ec.certificateNumber,
+            statement: `IntelliAfrica completion record for ${course.title}. This is not an award from an external examining body.`,
             issuedAt: ec.completedAt ?? new Date(),
           },
         });
