@@ -56,11 +56,30 @@ html {
 }
 
 .ia-reveal {
+  --ia-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ia-reveal-dur: 0.85s;
   opacity: 0;
   transform: translate3d(0, 28px, 0);
   transition:
-    opacity 0.7s var(--ia-ease),
-    transform 0.7s var(--ia-ease);
+    opacity var(--ia-reveal-dur) var(--ia-reveal-ease),
+    transform var(--ia-reveal-dur) var(--ia-reveal-ease);
+  will-change: opacity, transform;
+}
+
+.ia-reveal-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.ia-reveal-left {
+  transform: translate3d(-36px, 0, 0);
+}
+
+.ia-reveal-right {
+  transform: translate3d(36px, 0, 0);
+}
+
+.ia-reveal-fade {
+  transform: none;
 }
 
 .ia-reveal.is-visible {

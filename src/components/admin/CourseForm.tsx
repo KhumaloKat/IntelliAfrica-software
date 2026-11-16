@@ -19,6 +19,9 @@ type CourseFormValues = {
   level: string;
   platform: string;
   durationLabel: string;
+  deliveryLabel: string;
+  credentialOwner: string;
+  claimType: "INTELLIAFRICA_COMPLETION" | "INDEPENDENT_PREP" | "AUTHORISED";
   learningOutcomes: string[];
   industryApplications: string[];
   requirements: string[];
@@ -97,6 +100,22 @@ export function CourseForm({
       <label>
         Duration label
         <input name="durationLabel" defaultValue={defaults.durationLabel} placeholder="Leave blank until a cohort length is confirmed" />
+      </label>
+      <label>
+        Delivery
+        <input name="deliveryLabel" defaultValue={defaults.deliveryLabel} placeholder="Classroom, virtual, or corporate" />
+      </label>
+      <label>
+        Credential owner referenced
+        <input name="credentialOwner" defaultValue={defaults.credentialOwner} placeholder="IntelliAfrica, PMI, PeopleCert, SAS Institute Inc." />
+      </label>
+      <label>
+        Award statement
+        <select name="claimType" defaultValue={defaults.claimType}>
+          <option value="INTELLIAFRICA_COMPLETION">IntelliAfrica completion award</option>
+          <option value="INDEPENDENT_PREP">Independent exam preparation</option>
+          <option value="AUTHORISED">Authorised training</option>
+        </select>
       </label>
       <p className="admin-field-hint">
         Do not enter a duration, price, or certification claim unless it has been confirmed for this course.

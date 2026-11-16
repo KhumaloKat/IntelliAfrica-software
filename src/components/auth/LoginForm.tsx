@@ -13,7 +13,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
     <form className="ge-form ge-auth-form" action={formAction}>
       <h2>Login</h2>
       <p className="ge-muted">
-        Sign in with the email and password for your IntelliAfrica GeoElevate account.
+        Sign in with the email and password for your IntelliAfrica account.
       </p>
       {callbackUrl ? <input type="hidden" name="callbackUrl" value={callbackUrl} /> : null}
       <input name="email" type="email" autoComplete="email" placeholder="Email *" required />

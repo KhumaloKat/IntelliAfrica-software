@@ -7,7 +7,9 @@ import { LessonPdfSlides } from "@/components/student/LessonPdfSlides";
 import { LessonSidebar } from "@/components/student/LessonSidebar";
 import { LessonVideo } from "@/components/student/LessonVideo";
 import { MarkLessonCompleteButton } from "@/components/student/MarkLessonCompleteButton";
+import { LessonQuiz } from "@/components/student/LessonQuiz";
 import { requireStudent } from "@/lib/auth/guards";
+import { prisma } from "@/lib/db";
 import { site } from "@/lib/data";
 import {
   getEnrolledLesson,
@@ -44,6 +46,22 @@ export default async function StudentLessonPage({
   }
 
   await recordLessonAccess(session.user.id, view.lesson.id);
+  const quiz = await prisma.quiz.findUnique({
+    where: { lessonId: view.lesson.id },
+    select: {
+      id: true,
+      title: true,
+      passPercent: true,
+      questions: {
+        orderBy: { sortOrder: "asc" },
+        select: {
+          id: true,
+          prompt: true,
+          options: { orderBy: { sortOrder: "asc" }, select: { id: true, text: true } },
+        },
+      },
+    },
+  });
 
   const previousHref = view.previousLessonId
     ? `/student/courses/${view.course.slug}/lessons/${view.previousLessonId}`
@@ -94,6 +112,14 @@ export default async function StudentLessonPage({
                   )}
                 />
                 <LessonMaterials materials={view.lesson.materials} />
+                {quiz && quiz.questions.length > 0 ? (
+                  <LessonQuiz
+                    quizId={quiz.id}
+                    title={quiz.title}
+                    passPercent={quiz.passPercent}
+                    questions={quiz.questions}
+                  />
+                ) : null}
                 <div className="lms-lesson-actions">
                   <div className="lms-lesson-actions-slot">
                     {previousHref ? (

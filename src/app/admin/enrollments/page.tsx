@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { EnrollmentStatus } from "@prisma/client";
 import { ConfirmSubmit } from "@/components/admin/ConfirmSubmit";
+import { issueCompletionAward } from "@/lib/learning/award-actions";
 import { setEnrollmentStatus } from "@/lib/admin/enrollment-actions";
 import { formatAdminDate } from "@/lib/admin/format";
 import { getAdminCourseOptions, listAdminEnrollments } from "@/lib/server/admin";
@@ -87,6 +88,12 @@ export default async function AdminEnrollmentsPage({
                   ({enrollment.progress.percent}%)
                 </td>
                 <td>
+                  {enrollment.status !== "CANCELLED" ? (
+                    <form action={issueCompletionAward}>
+                      <input type="hidden" name="enrollmentId" value={enrollment.id} />
+                      <button type="submit">Issue completion record</button>
+                    </form>
+                  ) : null}
                   {enrollment.status === "ACTIVE" ? (
                     <ConfirmSubmit
                       action={setEnrollmentStatus}

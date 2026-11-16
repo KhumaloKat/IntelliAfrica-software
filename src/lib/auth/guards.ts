@@ -14,10 +14,52 @@ export async function requireStudent() {
   if (!session?.user || !session.user.id) {
     redirect("/login?callbackUrl=/student/dashboard");
   }
-  if (session.user.role !== "STUDENT") {
+  if (session.user.role === "ADMIN") {
     redirect("/admin/dashboard");
   }
+  if (session.user.role === "INSTRUCTOR") {
+    redirect("/instructor");
+  }
+  if (session.user.role === "EMPLOYER") {
+    redirect("/employer");
+  }
   return session;
+}
+
+export async function requireInstructor() {
+  const session = await auth();
+  if (!session?.user?.id) {
+    redirect("/login?callbackUrl=/instructor");
+  }
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { id: true, name: true, email: true, role: true },
+  });
+  if (!user) {
+    redirect("/student/dashboard");
+  }
+  if (user.role === "EMPLOYER") {
+    redirect("/employer");
+  }
+  if (user.role !== "INSTRUCTOR" && user.role !== "ADMIN") {
+    redirect("/student/dashboard");
+  }
+  return user;
+}
+
+export async function requireEmployer() {
+  const session = await auth();
+  if (!session?.user?.id) {
+    redirect("/login?callbackUrl=/employer");
+  }
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { id: true, name: true, email: true, role: true },
+  });
+  if (!user || user.role !== "EMPLOYER") {
+    redirect(user?.role === "ADMIN" ? "/admin/employers" : "/student/dashboard");
+  }
+  return user;
 }
 
 export async function requireAdmin() {
@@ -35,6 +77,12 @@ export async function requireAdmin() {
     redirect("/login?callbackUrl=/admin/dashboard");
   }
 
+  if (user.role === "INSTRUCTOR") {
+    redirect("/instructor");
+  }
+  if (user.role === "EMPLOYER") {
+    redirect("/employer");
+  }
   if (user.role !== "ADMIN") {
     redirect("/student/dashboard");
   }

@@ -8,8 +8,10 @@ export default auth((req) => {
   const { pathname } = req.nextUrl;
   const isStudentArea = pathname.startsWith("/student");
   const isAdminArea = pathname.startsWith("/admin");
+  const isInstructorArea = pathname.startsWith("/instructor");
+  const isEmployerArea = pathname.startsWith("/employer");
 
-  if (!isStudentArea && !isAdminArea) {
+  if (!isStudentArea && !isAdminArea && !isInstructorArea && !isEmployerArea) {
     return NextResponse.next();
   }
 
@@ -22,16 +24,31 @@ export default auth((req) => {
   }
 
   if (isAdminArea && role !== "ADMIN") {
-    return NextResponse.redirect(new URL("/student/dashboard", req.nextUrl));
+    const nextPath =
+      role === "INSTRUCTOR" ? "/instructor" : role === "EMPLOYER" ? "/employer" : "/student/dashboard";
+    return NextResponse.redirect(new URL(nextPath, req.nextUrl));
+  }
+
+  if (isInstructorArea && role !== "INSTRUCTOR" && role !== "ADMIN") {
+    return NextResponse.redirect(
+      new URL(role === "EMPLOYER" ? "/employer" : "/student/dashboard", req.nextUrl),
+    );
+  }
+
+  if (isEmployerArea && role !== "EMPLOYER") {
+    const nextPath = role === "ADMIN" ? "/admin/employers" : role === "INSTRUCTOR" ? "/instructor" : "/student/dashboard";
+    return NextResponse.redirect(new URL(nextPath, req.nextUrl));
   }
 
   if (isStudentArea && role !== "STUDENT") {
-    return NextResponse.redirect(new URL("/admin/dashboard", req.nextUrl));
+    const nextPath =
+      role === "INSTRUCTOR" ? "/instructor" : role === "EMPLOYER" ? "/employer" : "/admin/dashboard";
+    return NextResponse.redirect(new URL(nextPath, req.nextUrl));
   }
 
   return NextResponse.next();
 });
 
 export const config = {
-  matcher: ["/student/:path*", "/admin/:path*"],
+  matcher: ["/student/:path*", "/admin/:path*", "/instructor/:path*", "/employer/:path*"],
 };

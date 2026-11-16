@@ -14,17 +14,19 @@ export function GeoContactForm({ heading = "Get in touch" }: { heading?: string 
   return (
     <form className="ge-form" action={formAction}>
       <h2>{heading}</h2>
-      <p className="ge-muted">Tell us about a project, RFQ or training cohort.</p>
+      <p className="ge-muted">
+        Training, corporate programmes, executive education, consulting or partnerships.
+      </p>
       <input name="name" type="text" placeholder="Full name *" required />
-      <input name="email" type="email" placeholder="Email *" required />
-      <select name="subject" required defaultValue="Request a Proposal">
+      <input name="email" type="email" placeholder="Work email *" required />
+      <select name="subject" required defaultValue="Training">
         {enquirySubjects.map((subject) => (
           <option key={subject} value={subject}>
             {subject}
           </option>
         ))}
       </select>
-      <textarea name="message" placeholder="Project, tender number or training need *" required />
+      <textarea name="message" placeholder="What do you want to achieve? *" required />
       <button type="submit" disabled={pending}>
         {pending ? "Sending…" : "Send message"}
       </button>

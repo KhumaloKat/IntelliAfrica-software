@@ -16,6 +16,7 @@ type StudentDashboardProps = {
   enrollments: StudentEnrollmentRecord[];
   justEnrolled: boolean;
   isEmailVerified: boolean;
+  awards: { id: string; certificateNumber: string; courseTitle: string; revoked: boolean }[];
 };
 
 export function StudentDashboard({
@@ -26,6 +27,7 @@ export function StudentDashboard({
   enrollments,
   justEnrolled,
   isEmailVerified,
+  awards,
 }: StudentDashboardProps) {
   return (
     <>
@@ -76,6 +78,27 @@ export function StudentDashboard({
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+          <div className="row">
+            <div className="col-lg-12">
+              <h3 className="student-courses-heading">Completion records</h3>
+              {awards.length === 0 ? (
+                <p className="student-empty-copy">
+                  An IntelliAfrica completion record appears here after it is issued. It is not an external certification.
+                </p>
+              ) : (
+                <ul>
+                  {awards.map((award) => (
+                    <li key={award.id}>
+                      <Link href={`/student/awards/${award.id}`}>
+                        {award.courseTitle} · {award.certificateNumber}
+                      </Link>
+                      {award.revoked ? " · revoked" : ""}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
           <div className="row">

@@ -10,6 +10,8 @@ datasource db {
 enum UserRole {
   STUDENT
   ADMIN
+  INSTRUCTOR
+  EMPLOYER
 }
 
 enum EnrollmentStatus {
@@ -62,6 +64,13 @@ enum EmailVerificationPurpose {
   VERIFY_EMAIL
   RESET_PASSWORD
   LOGIN_GRANT
+  ADMIN_MFA
+}
+
+enum CredentialClaimType {
+  INTELLIAFRICA_COMPLETION
+  INDEPENDENT_PREP
+  AUTHORISED
 }
 
 // Auth.js uses JWT sessions. Account/Session adapter tables are intentionally omitted.
@@ -83,6 +92,10 @@ model User {
   enrollmentRequests   EnrollmentRequest[] @relation("EnrollmentRequestApplicant")
   reviewedRequests     EnrollmentRequest[] @relation("EnrollmentRequestReviewer")
   verificationTokens   EmailVerificationToken[]
+  attendanceMarks      Attendance[]
+  awardAudits          AwardAudit[]
+  ownedOrganisation    Organisation?        @relation("OrganisationOwner")
+  organisationMembers  OrganisationMember[]
 }
 
 model EmailVerificationToken {
@@ -120,6 +133,9 @@ model Course {
   level                 String           @default("")
   platform              String           @default("")
   durationLabel         String           @default("")
+  deliveryLabel         String           @default("")
+  credentialOwner       String           @default("")
+  claimType             CredentialClaimType @default(INTELLIAFRICA_COMPLETION)
   categoryId            String
   published             Boolean          @default(false)
   sortOrder             Int              @default(0)
@@ -289,16 +305,73 @@ model QuizAnswer {
 }
 
 model Certificate {
-  id                 String   @id @default(cuid())
+  id                 String      @id @default(cuid())
   userId             String
   courseId           String
-  certificateNumber  String   @unique
-  issuedAt           DateTime @default(now())
+  certificateNumber  String      @unique
+  statement          String      @db.Text
+  issuedAt           DateTime    @default(now())
+  revokedAt          DateTime?
   pdfUrl             String?
-  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  course             Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  user               User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course             Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  audits             AwardAudit[]
 
   @@unique([userId, courseId])
+}
+
+enum AwardAction {
+  ISSUED
+  REVOKED
+}
+
+model Organisation {
+  id        String                 @id @default(cuid())
+  name      String
+  ownerId   String                 @unique
+  createdAt DateTime               @default(now())
+  owner     User                   @relation("OrganisationOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members   OrganisationMember[]
+}
+
+model OrganisationMember {
+  id             String       @id @default(cuid())
+  organisationId String
+  userId         String
+  createdAt      DateTime     @default(now())
+  organisation   Organisation @relation(fields: [organisationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([organisationId, userId])
+  @@index([userId])
+}
+
+model AwardAudit {
+  id            String      @id @default(cuid())
+  certificateId String
+  actorId       String
+  action        AwardAction
+  note          String?     @db.Text
+  createdAt     DateTime    @default(now())
+  certificate   Certificate @relation(fields: [certificateId], references: [id], onDelete: Cascade)
+  actor         User        @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([certificateId, createdAt])
+}
+
+model Attendance {
+  id             String       @id @default(cuid())
+  sessionId      String
+  registrationId String       @unique
+  present        Boolean
+  note           String?
+  markedById     String
+  markedAt       DateTime     @default(now())
+  session        CourseSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  registration   Registration  @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  markedBy       User          @relation(fields: [markedById], references: [id], onDelete: Restrict)
+
+  @@index([sessionId, markedAt])
 }
 
 model EnrollmentRequest {
@@ -346,6 +419,103 @@ model ContactMessage {
   message   String        @db.Text
   status    ContactStatus @default(NEW)
   createdAt DateTime      @default(now())
+}
+
+enum LeadKind {
+  GENERAL
+  CORPORATE
+  EXECUTIVE
+  CONSULTING
+  PARTNERSHIP
+}
+
+enum LeadStage {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL
+  WON
+  LOST
+  ARCHIVED
+}
+
+model Lead {
+  id           String    @id @default(cuid())
+  kind         LeadKind
+  stage        LeadStage @default(NEW)
+  name         String
+  email        String
+  phone        String?
+  organisation String?
+  country      String?
+  message      String    @db.Text
+  details      String?   @db.Text
+  consent      Boolean
+  source       String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([stage, createdAt])
+  @@index([kind, createdAt])
+}
+
+enum VatTreatment {
+  INCLUDED
+  EXCLUDED
+}
+
+enum RegistrationStatus {
+  PENDING_PAYMENT
+  INVOICE_REQUESTED
+  PAID
+  REFUND_DUE
+  CANCELLED
+}
+
+model CourseSession {
+  id               String            @id @default(cuid())
+  title            String
+  delivery         String
+  location         String
+  startsAt         DateTime
+  endsAt           DateTime
+  cutoffAt         DateTime?
+  instructor       String?
+  capacity         Int?
+  placesLeft       Int?
+  confirmed        Boolean           @default(false)
+  feeCents         Int?
+  vatTreatment     VatTreatment?
+  examIncluded     Boolean?
+  refundTerms      String?           @db.Text
+  checkoutEnabled  Boolean           @default(false)
+  createdAt        DateTime          @default(now())
+  registrations    Registration[]
+  attendance       Attendance[]
+
+  @@index([confirmed, startsAt])
+}
+
+model Registration {
+  id               String              @id @default(cuid())
+  sessionId        String
+  name             String
+  email            String
+  phone            String?
+  organisation     String?
+  consent          Boolean
+  status           RegistrationStatus
+  amountCents      Int
+  vatTreatment     VatTreatment
+  examIncluded     Boolean
+  gatewayPaymentId String?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  session          CourseSession       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  attendance       Attendance?
+
+  @@index([sessionId, status])
+  @@index([email, createdAt])
 }
 
 model TeamMember {

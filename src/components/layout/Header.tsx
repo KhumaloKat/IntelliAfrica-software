@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { logoutAction } from "@/lib/auth/actions";
-import { geo, navItems as geoNav } from "@/lib/geoelevate";
+import { site } from "@/lib/data";
+import { institute, primaryNav } from "@/lib/institute";
 
 export type HeaderUser = {
   name: string;
-  role: "STUDENT" | "ADMIN";
+  role: "STUDENT" | "ADMIN" | "INSTRUCTOR" | "EMPLOYER";
 } | null;
 
 type NavChild = { label: string; href: string; note?: string };
@@ -21,7 +22,9 @@ type NavItem = {
   children?: NavChild[];
 };
 
-const NAV_ITEMS: NavItem[] = geoNav.map((item) => ({
+const NAV_COLLAPSE = 1200;
+
+const NAV_ITEMS: NavItem[] = primaryNav.map((item) => ({
   label: item.label,
   href: item.href,
 }));
@@ -32,7 +35,6 @@ export function Header({ user }: { user: HeaderUser }) {
 
   const [sticky, setSticky] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("top");
   const [navPath, setNavPath] = useState(pathname);
   const [openSub, setOpenSub] = useState<string | null>(null);
 
@@ -62,30 +64,16 @@ export function Header({ user }: { user: HeaderUser }) {
       const box = headerText?.offsetHeight ?? 0;
       const headerHeight = header?.offsetHeight ?? 0;
       setSticky(window.scrollY >= Math.max(box - headerHeight, subHeight));
-
-      if (!isHome) {
-        return;
-      }
-
-      const scrollPos = window.scrollY + 80;
-      let current = "top";
-      for (const id of ["top", "platforms", "courses"] as const) {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollPos) {
-          current = id;
-        }
-      }
-      setActiveSection(current);
     };
 
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
+  }, []);
 
   useEffect(() => {
     const onResize = () => {
-      if (window.innerWidth >= 767) {
+      if (window.innerWidth >= NAV_COLLAPSE) {
         setMobileOpen(false);
         setOpenSub(null);
       }
@@ -94,12 +82,25 @@ export function Header({ user }: { user: HeaderUser }) {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) {
+      return;
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMobile();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen, closeMobile]);
+
   const scrollToHash = (hash: string) => {
     const target = document.querySelector(hash) as HTMLElement | null;
     if (!target) {
       return;
     }
-    if (window.innerWidth < 991) {
+    if (window.innerWidth < NAV_COLLAPSE) {
       closeMobile();
     }
     const top = target.getBoundingClientRect().top + window.scrollY - 80;
@@ -152,8 +153,23 @@ export function Header({ user }: { user: HeaderUser }) {
 
   const headerClass = `header-area header-sticky ge-header${sticky ? " background-header" : ""}`;
 
+  const learningHref =
+    user?.role === "STUDENT" ? "/student/dashboard" : "/login?callbackUrl=/student/dashboard";
+
   return (
     <header className={headerClass}>
+      {isStudentLms ? null : (
+        <div className="ia-utility">
+          <div className="container">
+            <Link href="/schedule" onClick={closeMobile}>
+              Schedule
+            </Link>
+            <Link href={learningHref} onClick={closeMobile}>
+              My Learning
+            </Link>
+          </div>
+        </div>
+      )}
       <div className="container">
         <div className="row">
           <div className="col-12">
@@ -165,8 +181,8 @@ export function Header({ user }: { user: HeaderUser }) {
               >
                 <img src="/intelliafrica-logo.png" alt="" />
                 <span>
-                  IntelliAfrica GeoElevate
-                  <small>{geo.line}</small>
+                  {site.shortName}
+                  <small>{institute.tagline}</small>
                 </span>
               </Link>
               <ul className={`nav${mobileOpen ? " is-open" : ""}`}>
@@ -231,7 +247,6 @@ export function Header({ user }: { user: HeaderUser }) {
                           onClick={(event) => {
                             event.preventDefault();
                             scrollToHash(`#${item.id}`);
-                            setActiveSection(item.id ?? "top");
                           }}
                         >
                           {item.label}
@@ -277,23 +292,36 @@ export function Header({ user }: { user: HeaderUser }) {
                     </form>
                   </li>
                 ) : (
-                  <>
-                    <li className="login-item">
-                      <Link href="/login" onClick={closeMobile}>
-                        Login
-                      </Link>
-                    </li>
-                    <li className="nav-cta">
-                      <Link href="/contact" onClick={closeMobile}>
-                        Request a Proposal
-                      </Link>
-                    </li>
-                  </>
+                  <li className="login-item">
+                    <Link href="/login" onClick={closeMobile}>
+                      Login
+                    </Link>
+                  </li>
+                )}
+                {isStudentLms ? null : (
+                  <li className="nav-cta">
+                    <Link href="/contact" onClick={closeMobile}>
+                      Contact
+                    </Link>
+                  </li>
                 )}
               </ul>
+              <Link href="/training" className="ia-search-link" aria-label="Search the catalogue" onClick={closeMobile}>
+                <i className="fa fa-search" aria-hidden="true" />
+              </Link>
               <a
                 className={`menu-trigger${mobileOpen ? " active" : ""}`}
+                role="button"
+                tabIndex={0}
+                aria-label="Menu"
+                aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((open) => !open)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    setMobileOpen((open) => !open);
+                  }
+                }}
               >
                 <span>Menu</span>
               </a>

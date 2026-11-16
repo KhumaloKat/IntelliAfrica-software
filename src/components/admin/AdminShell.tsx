@@ -14,6 +14,15 @@ const NAV = [
   { href: "/admin/enrollments", label: "Enrollments", icon: "fa-id-card" },
   { href: "/admin/enrollment-requests", label: "Requests", icon: "fa-clipboard" },
   { href: "/admin/messages", label: "Messages", icon: "fa-envelope" },
+  { href: "/admin/leads", label: "Leads", icon: "fa-filter" },
+  { href: "/admin/schedule", label: "Schedule", icon: "fa-calendar" },
+  { href: "/admin/registrations", label: "Registrations", icon: "fa-ticket" },
+  { href: "/instructor", label: "Attendance", icon: "fa-check-square" },
+  { href: "/admin/assessments", label: "Assessments", icon: "fa-pencil" },
+  { href: "/admin/awards", label: "Awards", icon: "fa-certificate" },
+  { href: "/admin/staff", label: "Instructors", icon: "fa-user" },
+  { href: "/admin/employers", label: "Employers", icon: "fa-building" },
+  { href: "/admin/sage", label: "Sage", icon: "fa-link" },
   { href: "/admin/team", label: "Team", icon: "fa-sitemap" },
 ];
 

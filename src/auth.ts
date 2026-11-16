@@ -25,7 +25,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         if (email && loginGrant) {
           const user = await prisma.user.findUnique({ where: { email } });
-          if (!user || !user.isEmailVerified) {
+        if (!user) {
+            return null;
+          }
+          if (user.role === "STUDENT" && !user.isEmailVerified) {
             return null;
           }
           const token = await findActiveToken(user.id, "LOGIN_GRANT");
@@ -64,6 +67,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
 
         if (user.role === "STUDENT" && !user.isEmailVerified) {
+          return null;
+        }
+
+        if (user.role === "ADMIN" || user.role === "INSTRUCTOR") {
           return null;
         }
 

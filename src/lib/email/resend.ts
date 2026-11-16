@@ -76,3 +76,35 @@ function escapeHtml(value: string) {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 }
+
+export async function sendPlainEmail({
+  to,
+  subject,
+  text,
+}: {
+  to: string;
+  subject: string;
+  text: string;
+}): Promise<ResendSendResult> {
+  const { apiKey, from } = getResendConfig();
+  if (!apiKey) {
+    return { ok: false, reason: "Resend is not configured." };
+  }
+  try {
+    const resend = new Resend(apiKey);
+    const { error } = await resend.emails.send({
+      from,
+      to,
+      subject,
+      text,
+    });
+    if (error) {
+      console.error("[resend] plain", error);
+      return { ok: false, reason: error.message };
+    }
+    return { ok: true };
+  } catch (error) {
+    console.error("[resend] plain", error);
+    return { ok: false, reason: "Could not send the email." };
+  }
+}

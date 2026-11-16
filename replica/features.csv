@@ -1,0 +1,18 @@
+feature,area,priority,original,clone,notes
+White header with text links and one pill button,chrome,must,yes,partial,IntelliAfrica header exists; button still uses the reference red
+Collapsed menu below the desktop breakpoint,chrome,must,yes,yes,Existing menu trigger
+Rounded blue hero with one primary action,home,must,yes,partial,Pattern is in place; colour is still the reference blue
+Side panel beside the hero,home,should,yes,partial,Uses a pattern, not their photograph
+Named practice areas without partner logos,home,must,yes,yes,Text only; logos are out of scope
+Four-part proof band without invented counts,home,should,yes,yes,Qualitative labels, not their statistics
+Service cards on a blue field with outline actions,home,must,yes,partial,Homepage cards exist
+Service page uses the same hero frame,pages,must,yes,partial,Inner pages use a full-width blue panel, not the side image
+Contact form with visible labels and consent,enquiry,must,yes,yes,IntelliAfrica form already has labels and consent; do not copy their placeholders-as-labels
+Breadcrumb under the hero,pages,could,yes,no,
+Search in the header,chrome,could,yes,no,Seen on the contact page only
+Publisher logo strip,home,skip,yes,skip,Partner marks are not ours to show
+Performance statistics,home,skip,yes,skip,Their counts are not our counts
+Award badges,home,skip,yes,skip,Unverified for IntelliAfrica
+Their photography and icons,visual,skip,yes,skip,Reference only in replica/screens
+Their sentences and product names,content,skip,yes,skip,IntelliAfrica copy stays
+Their office list and phone number,contact,skip,yes,skip,Keep the correspondence details already published for IntelliAfrica

@@ -58,6 +58,7 @@ export async function submitContactMessage(
 
   return {
     status: "success",
-    message: "Thank you. Your message has been sent.",
+    message:
+      "Thank you. Your enquiry has been received. Our team will contact you using the details provided.",
   };
 }

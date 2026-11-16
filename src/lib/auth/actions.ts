@@ -46,6 +46,26 @@ export async function loginAction(
 
   if (user) {
     const matches = await bcrypt.compare(parsed.data.password, user.passwordHash);
+    if (matches && (user.role === "ADMIN" || user.role === "INSTRUCTOR")) {
+      const { issueHashedToken, generateOtp, OTP_TTL_MS } = await import("@/lib/auth/otp");
+      const { sendPlainEmail } = await import("@/lib/email/resend");
+      const otp = generateOtp();
+      await issueHashedToken(user.id, "ADMIN_MFA", otp, OTP_TTL_MS);
+      const mailed = await sendPlainEmail({
+        to: user.email,
+        subject: "IntelliAfrica sign-in code",
+        text: `Your IntelliAfrica sign-in code is ${otp}. It expires in 10 minutes.`,
+      });
+      if (!mailed.ok && process.env.NODE_ENV !== "production") {
+        console.info(`[mfa] sign-in code for ${user.email}: ${otp}`);
+      }
+      const callback =
+        typeof callbackUrl === "string" && callbackUrl
+          ? `&callbackUrl=${encodeURIComponent(callbackUrl)}`
+          : "";
+      redirect(`/mfa?email=${encodeURIComponent(email)}${callback}`);
+    }
+
     if (matches && user.role === "STUDENT" && !user.isEmailVerified) {
       const mail = await sendStudentVerification({
         id: user.id,
@@ -91,7 +111,13 @@ export async function loginAction(
 
   redirect(
     resolvePostLoginPath(
-      user.role === "ADMIN" ? "ADMIN" : "STUDENT",
+      user.role === "ADMIN"
+        ? "ADMIN"
+        : user.role === "INSTRUCTOR"
+          ? "INSTRUCTOR"
+          : user.role === "EMPLOYER"
+            ? "EMPLOYER"
+            : "STUDENT",
       typeof callbackUrl === "string" ? callbackUrl : undefined,
     ),
   );

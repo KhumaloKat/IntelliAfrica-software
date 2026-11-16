@@ -29,7 +29,7 @@ export default async function LoginPage({
     <GeoAuthShell
       eyebrow="Your account"
       title="Login"
-      lead="Access training, project workspaces and IntelliAfrica GeoElevate services."
+      lead="Sign in to My Learning, course progress and your student account."
     >
       <LoginForm callbackUrl={safeCallback || undefined} />
     </GeoAuthShell>

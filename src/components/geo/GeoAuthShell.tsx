@@ -1,11 +1,9 @@
-import { GeoFooter } from "@/components/geo/GeoFooter";
-import { GeoPageHero } from "@/components/geo/GeoPageHero";
+import { InstituteFooter } from "@/components/institute/InstituteFooter";
 
 export function GeoAuthShell({
   eyebrow,
   title,
   lead,
-  image = "/images/geo/ge-drones.jpg",
   children,
 }: {
   eyebrow: string;
@@ -15,17 +13,18 @@ export function GeoAuthShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="ge-page">
-      <GeoPageHero
-        eyebrow={eyebrow}
-        title={title}
-        lead={lead}
-        image={image}
-      />
-      <section className="ge-section">
-        <div className="container ge-auth-wrap">{children}</div>
+    <div className="ia-public">
+      <section className="ia-page-hero">
+        <div className="container">
+          <p className="ia-kicker">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p className="ia-lead">{lead}</p>
+        </div>
       </section>
-      <GeoFooter />
+      <section className="ia-section">
+        <div className="container ia-auth-panel">{children}</div>
+      </section>
+      <InstituteFooter />
     </div>
   );
 }

@@ -21,7 +21,14 @@ export const authConfig = {
       return token;
     },
     session({ session, token }) {
-      const role = token.role === "ADMIN" ? "ADMIN" : "STUDENT";
+      const role =
+        token.role === "ADMIN"
+          ? "ADMIN"
+          : token.role === "INSTRUCTOR"
+            ? "INSTRUCTOR"
+            : token.role === "EMPLOYER"
+              ? "EMPLOYER"
+              : "STUDENT";
       session.user = {
         ...session.user,
         id: typeof token.id === "string" ? token.id : "",

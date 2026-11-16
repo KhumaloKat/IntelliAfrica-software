@@ -27,9 +27,19 @@ export default async function StudentDashboardPage({
     select: { isEmailVerified: true, image: true },
   });
 
-  const [stats, enrollments] = await Promise.all([
+  const [stats, enrollments, awards] = await Promise.all([
     getStudentEnrollmentStats(userId),
     getStudentEnrollments(userId),
+    prisma.certificate.findMany({
+      where: { userId },
+      orderBy: { issuedAt: "desc" },
+      select: {
+        id: true,
+        certificateNumber: true,
+        revokedAt: true,
+        course: { select: { title: true } },
+      },
+    }),
   ]);
 
   return (
@@ -41,6 +51,12 @@ export default async function StudentDashboardPage({
       enrollments={enrollments}
       justEnrolled={enrolled === "1"}
       isEmailVerified={account?.isEmailVerified ?? false}
+      awards={awards.map((award) => ({
+        id: award.id,
+        certificateNumber: award.certificateNumber,
+        courseTitle: award.course.title,
+        revoked: Boolean(award.revokedAt),
+      }))}
     />
   );
 }

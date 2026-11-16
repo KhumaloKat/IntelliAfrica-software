@@ -29,7 +29,7 @@ export default async function RegisterPage({
     <GeoAuthShell
       eyebrow="Join IntelliAfrica"
       title="Register"
-      lead="Create a student account for GeoElevate training and certification pathways."
+      lead="Create a student account for IntelliAfrica training pathways."
     >
       <RegisterForm callbackUrl={safeCallback || undefined} />
     </GeoAuthShell>

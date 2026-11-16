@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { auth } from "@/auth";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { site } from "@/lib/data";
+import { metadataBaseUrl } from "@/lib/site-url";
 import "@/styles/next-adaptations.css";
 import "@/styles/brand.css";
 import "@/styles/cloud.css";
 import "@/styles/vendor-platforms.css";
 import "@/styles/geoelevate.css";
+import "@/styles/institute.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(metadataBaseUrl()),
   title: {
     default: `${site.name} | ${site.tagline}`,
     template: `%s | ${site.name}`,
@@ -46,7 +49,7 @@ export default async function RootLayout({
         <link rel="icon" href="/intelliafrica-logo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/intelliafrica-logo.png" />
         <link
-          href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900"
+          href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
         <link href="/assets/css/bootstrap.min.css" rel="stylesheet" />

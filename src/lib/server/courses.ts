@@ -2,8 +2,6 @@ import "server-only";
 
 import { Prisma } from "@prisma/client";
 import {
-  courses as catalogueCourses,
-  getCourseBySlug,
   getCourseCategories,
   type Course,
 } from "@/lib/courses";
@@ -76,7 +74,7 @@ export async function getPublishedCourses(): Promise<Course[]> {
     return courses.map(toPublicCourse);
   } catch (error) {
     logCourseQuery("getPublishedCourses", error);
-    return catalogueCourses;
+    return [];
   }
 }
 
@@ -96,7 +94,7 @@ export async function getPublishedCourseBySlug(
     return course ? toPublicCourse(course) : null;
   } catch (error) {
     logCourseQuery("getPublishedCourseBySlug", error);
-    return getCourseBySlug(slug) ?? null;
+    return null;
   }
 }
 
@@ -123,8 +121,7 @@ export async function getPublishedCoursePageData(
     };
   } catch (error) {
     logCourseQuery("getPublishedCoursePageData", error);
-    const fallback = getCourseBySlug(slug);
-    return fallback ? { id: fallback.slug, course: fallback } : null;
+    return null;
   }
 }
 
@@ -167,6 +164,6 @@ export async function getPublishedCoursesByCategory(
     return courses.map(toPublicCourse);
   } catch (error) {
     logCourseQuery("getPublishedCoursesByCategory", error);
-    return catalogueCourses.filter((course) => course.category === categoryName);
+    return [];
   }
 }

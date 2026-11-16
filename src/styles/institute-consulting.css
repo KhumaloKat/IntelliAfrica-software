@@ -1,0 +1,90 @@
+.ia-consult-board,
+.ia-consult-method {
+  padding: 56px 0;
+}
+
+.ia-consult-board {
+  background: #f3f6fb;
+}
+
+.ia-consult-board h2,
+.ia-consult-method h2 {
+  margin: 0 0 12px;
+  color: #243044;
+  font-size: clamp(28px, 3vw, 36px);
+}
+
+.ia-consult-lead {
+  max-width: 68ch;
+  color: #5c6570;
+  margin: 0 0 28px;
+}
+
+.ia-consult-board ul,
+.ia-consult-method ol {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ia-consult-board ul {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ia-consult-board li,
+.ia-consult-method li {
+  padding: 22px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.ia-consult-board h3,
+.ia-consult-method h3 {
+  margin: 0 0 8px;
+  color: #243044;
+  font-size: 20px;
+}
+
+.ia-consult-board p,
+.ia-consult-method p {
+  margin: 0 0 10px;
+  color: #5c6570;
+  line-height: 1.5;
+}
+
+.ia-consult-board a {
+  color: #1e293b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ia-consult-method {
+  background: #fff;
+}
+
+.ia-consult-method ol {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  counter-reset: consult;
+}
+
+.ia-consult-method li {
+  border: 1px solid #e4e8ef;
+  counter-increment: consult;
+}
+
+.ia-consult-method li::before {
+  content: counter(consult, decimal-leading-zero);
+  display: block;
+  margin-bottom: 10px;
+  color: #1e293b;
+  font-weight: 800;
+}
+
+@media (max-width: 800px) {
+  .ia-consult-board ul,
+  .ia-consult-method ol {
+    grid-template-columns: 1fr;
+  }
+}

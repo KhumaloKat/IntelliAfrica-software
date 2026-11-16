@@ -5,11 +5,11 @@ export type {
 } from "@/lib/courses";
 
 export const site = {
-  name: "IntelliAfrica GeoElevate",
+  name: "IntelliAfrica",
   shortName: "IntelliAfrica",
-  tagline: "Drones | GIS | Spatial solutions",
+  tagline: "Learn. Lead. Govern. Transform.",
   description:
-    "IntelliAfrica GeoElevate is a South African geospatial company delivering drone mapping, ArcGIS and GIS services, asset management, Esri-aligned training, and enterprise spatial solutions for government and industry.",
+    "Business-focused AI, project management, IT governance, executive learning and enterprise consulting.",
 };
 
 export const contactInfo = {
@@ -117,15 +117,12 @@ export const applications = [
 ];
 
 export const enquirySubjects = [
-  "Request a Proposal",
-  "GIS / ArcGIS Services",
-  "Drone Mapping",
-  "Esri Training",
-  "Municipal / Tender Enquiry",
-  "Enterprise GIS",
-  "Partnership / Consortium",
-  "Academy Login Support",
-  "General Enquiry",
+  "Training",
+  "Corporate",
+  "Executive",
+  "Consulting",
+  "Partnership",
+  "General enquiry",
 ] as const;
 
 export const aboutContent = {
