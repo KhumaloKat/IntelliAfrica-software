@@ -21,6 +21,14 @@ const claimFilters: { value: "all" | ClaimType; label: string }[] = [
   { value: "authorised", label: "Authorised training" },
 ];
 
+const toneCount = 8;
+
+// Each academy gets a fixed colour tone (see `[data-tone]` rules in the stylesheet).
+function academyTone(academySlug: string) {
+  const index = academies.findIndex((item) => item.slug === academySlug);
+  return index % toneCount;
+}
+
 const prepCount = programmes.filter((item) => item.claim === "independent-prep").length;
 
 export function CertificationListing() {
@@ -132,37 +140,84 @@ export function CertificationListing() {
       </section>
 
       <section className="ia-certs-results">
-        <div className="ia-certs-wrap">
-          <p className="ia-certs-count">
-            {results.length} programmes. Dates, fees and authorisation appear only after they are
-            confirmed.
-          </p>
-          <ul className="ia-certs-grid">
-            {results.map((programme) => (
-              <li key={programme.slug}>
-                <Link href={`/courses/${programme.slug}`} className="ia-certs-card">
-                  <span
-                    className="ia-certs-card-cover"
-                    style={{ backgroundImage: `url(${academyImage(programme.academySlug)})` }}
-                  >
-                    <span>{programme.academyTitle}</span>
-                  </span>
-                  <span className="ia-certs-card-body">
-                    <small>{programme.academyTitle}</small>
-                    <strong>{programme.title}</strong>
-                    <em>
-                      {programme.duration} · {programme.level}
-                    </em>
-                    <span className="ia-certs-card-meta">{claimLabel(programme.claim)}</span>
-                    <span className="ia-certs-card-more">View programme →</span>
-                  </span>
-                </Link>
+        <div className="ia-certs-wrap ia-certs-browse">
+          <aside className="ia-certs-categories" aria-label="Programme categories">
+            <h2>Programme categories</h2>
+            <p>Browse programmes by academy to see which training falls under each area.</p>
+            <ul>
+              <li>
+                <button
+                  type="button"
+                  className={academySlug === "all" ? "is-on" : undefined}
+                  aria-pressed={academySlug === "all"}
+                  onClick={() => setAcademySlug("all")}
+                >
+                  <span>All programmes</span>
+                  <span className="ia-certs-cat-count">{programmes.length}</span>
+                </button>
               </li>
-            ))}
-          </ul>
-          {results.length === 0 ? (
-            <p className="ia-certs-empty">No programmes match those filters.</p>
-          ) : null}
+              {academies.map((academy) => {
+                const active = academySlug === academy.slug;
+                return (
+                  <li key={academy.slug}>
+                    <button
+                      type="button"
+                      className={active ? "is-on" : undefined}
+                      aria-pressed={active}
+                      onClick={() => setAcademySlug(academy.slug)}
+                    >
+                      <span>{academy.title}</span>
+                      <span className="ia-certs-cat-count">{academy.programmes.length}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
+
+          <div className="ia-certs-browse-main">
+            <p className="ia-certs-count">
+              {results.length} programmes. Dates, fees and authorisation appear only after they are
+              confirmed.
+            </p>
+            <ul className="ia-certs-tiles">
+              {results.map((programme) => {
+                const tone = academyTone(programme.academySlug);
+                return (
+                  <li key={programme.slug}>
+                    <Link
+                      href={`/courses/${programme.slug}`}
+                      className="ia-certs-tile"
+                      data-tone={tone}
+                    >
+                      <span className="ia-certs-tile-top">
+                        <span className="ia-certs-tile-panel">
+                          <small>{programme.academyTitle}</small>
+                          <strong>{programme.title}</strong>
+                        </span>
+                        <span
+                          className="ia-certs-tile-photo"
+                          aria-hidden="true"
+                          style={{ backgroundImage: `url(${academyImage(programme.academySlug)})` }}
+                        />
+                      </span>
+                      <span className="ia-certs-tile-foot">
+                        <span>
+                          {programme.duration} · {programme.level}
+                        </span>
+                        {programme.claim !== "completion" ? (
+                          <span className="ia-certs-tile-claim">{claimLabel(programme.claim)}</span>
+                        ) : null}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+            {results.length === 0 ? (
+              <p className="ia-certs-empty">No programmes match those filters.</p>
+            ) : null}
+          </div>
         </div>
       </section>
 

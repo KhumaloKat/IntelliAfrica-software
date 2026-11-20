@@ -672,10 +672,15 @@
 
 .ia-cookie p {
   margin: 0 0 12px;
+  color: #f4f7fc;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .ia-cookie a {
   color: #9ee7ef;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .ia-cookie button {

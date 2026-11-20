@@ -27,7 +27,6 @@ export function InstituteFooter() {
         <nav aria-label="Organisation">
           <p>Organisation</p>
           <Link href="/about">About</Link>
-          <Link href="/insights">Resources</Link>
           <Link href="/partners">Partners</Link>
           <Link href="/contact">Contact</Link>
         </nav>

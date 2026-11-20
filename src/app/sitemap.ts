@@ -15,7 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/industries",
     "/partners",
     "/schedule",
-    "/insights",
     "/contact",
     "/privacy",
     "/terms",

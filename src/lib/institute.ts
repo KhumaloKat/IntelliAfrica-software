@@ -14,7 +14,6 @@ export const primaryNav = [
   { label: "Consulting", href: "/consulting" },
   { label: "Corporate", href: "/corporate-training" },
   { label: "Executive", href: "/executive-education" },
-  { label: "Resources", href: "/insights" },
 ] as const;
 
 export const pathCards = [
