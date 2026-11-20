@@ -731,15 +731,24 @@
 .ia-motion-btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 0;
   overflow: hidden;
+  transition:
+    padding-left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
 }
 
+/* Collapsed at rest so the button stays balanced; expands on hover/focus. */
 .ia-motion-btn-icon {
   display: inline-grid;
   place-items: center;
-  width: 28px;
+  flex: 0 0 auto;
+  width: 0;
   height: 28px;
+  margin-right: 0;
+  overflow: hidden;
   border-radius: 999px;
   background: #e81c09;
   color: #fff;
@@ -747,18 +756,45 @@
   transform: translateX(-120%);
   opacity: 0;
   transition:
+    width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin-right 320ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 220ms ease;
 }
 
 .ia-motion-btn:hover .ia-motion-btn-icon,
 .ia-motion-btn:focus-visible .ia-motion-btn-icon {
+  width: 28px;
+  margin-right: 10px;
   transform: translateX(0);
   opacity: 1;
 }
 
-.ia-home-copy .ia-motion-btn {
-  padding-left: 14px;
+.ia-motion-btn:hover,
+.ia-motion-btn:focus-visible {
+  padding-left: 12px;
+}
+
+.ia-btn.ia-motion-btn {
+  transition:
+    padding-left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.ia-industry-more.ia-motion-btn {
+  padding-left: 20px;
+  transition:
+    padding-left 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ia-industry-more.ia-motion-btn:hover,
+.ia-industry-more.ia-motion-btn:focus-visible {
+  padding-left: 12px;
 }
 
 .ia-home-copy .ia-motion-btn-icon {

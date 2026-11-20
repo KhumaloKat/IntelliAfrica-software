@@ -130,13 +130,13 @@
 .ia-train-actions .ia-btn.ghost.light {
   background: transparent;
   border-color: rgba(255, 255, 255, 0.45);
-  color: #fff;
+  color: #fff !important;
 }
 
 .ia-train-actions .ia-btn.ghost.light:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: #fff;
-  color: #fff;
+  color: #fff !important;
 }
 
 .ia-train-hero-copy {
