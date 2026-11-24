@@ -1,10 +1,7 @@
 import "server-only";
 
-import {
-  getEmailServiceConfig,
-  missingOtpEmailConfig,
-} from "@/lib/email/config";
-import { sendEmailJsTemplate } from "@/lib/email/send";
+import { missingOtpEmailConfig } from "@/lib/email/config";
+import { sendOtpEmail } from "@/lib/email/resend";
 
 type OtpMailInput = {
   fullName: string;
@@ -13,18 +10,6 @@ type OtpMailInput = {
 };
 
 export type OtpSendResult = { sent: boolean; reason?: string };
-
-async function sendOtpMail(input: OtpMailInput, templateId: string) {
-  return sendEmailJsTemplate({
-    templateId,
-    params: {
-      full_name: input.fullName,
-      email: input.email,
-      to_email: input.email,
-      otp_code: input.otpCode,
-    },
-  });
-}
 
 function logDevOtp(kind: string, email: string, otp: string) {
   if (process.env.NODE_ENV !== "production") {
@@ -38,8 +23,14 @@ export async function sendVerificationOtp(input: OtpMailInput): Promise<OtpSendR
     logDevOtp("verify", input.email, input.otpCode);
     return { sent: false, reason: missing };
   }
-  const config = getEmailServiceConfig();
-  const result = await sendOtpMail(input, config.otpTemplateId);
+
+  const result = await sendOtpEmail({
+    to: input.email,
+    fullName: input.fullName,
+    otpCode: input.otpCode,
+    purpose: "verify",
+  });
+
   if (!result.ok) {
     logDevOtp("verify", input.email, input.otpCode);
     return { sent: false, reason: result.reason };
@@ -48,18 +39,19 @@ export async function sendVerificationOtp(input: OtpMailInput): Promise<OtpSendR
 }
 
 export async function sendPasswordResetOtp(input: OtpMailInput): Promise<OtpSendResult> {
-  const config = getEmailServiceConfig();
-  const templateId = config.resetTemplateId || config.otpTemplateId;
   const missing = missingOtpEmailConfig();
-  if (missing && !templateId) {
+  if (missing) {
     logDevOtp("reset", input.email, input.otpCode);
     return { sent: false, reason: missing };
   }
-  if (!config.serviceId || !config.publicKey || !templateId) {
-    logDevOtp("reset", input.email, input.otpCode);
-    return { sent: false, reason: "Email service is not configured for password reset." };
-  }
-  const result = await sendOtpMail(input, templateId);
+
+  const result = await sendOtpEmail({
+    to: input.email,
+    fullName: input.fullName,
+    otpCode: input.otpCode,
+    purpose: "reset",
+  });
+
   if (!result.ok) {
     logDevOtp("reset", input.email, input.otpCode);
     return { sent: false, reason: result.reason };

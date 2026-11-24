@@ -161,7 +161,7 @@ export async function resendVerificationOtpAction(
         return {
           error:
             result.reason ||
-            "We could not send the verification email. Check EmailJS and try again.",
+            "We could not send the verification email. Check Resend and try again.",
           message: "",
         };
       }

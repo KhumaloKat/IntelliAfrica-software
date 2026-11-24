@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   agentRules: false,
-  serverExternalPackages: ["@prisma/client", "bcryptjs", "@emailjs/nodejs"],
+  serverExternalPackages: ["@prisma/client", "bcryptjs"],
   async redirects() {
     return [
       { source: "/services", destination: "/consulting", permanent: false },

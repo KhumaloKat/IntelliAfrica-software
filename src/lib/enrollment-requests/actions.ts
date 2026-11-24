@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/db";
+import { sendTrainingRequestAlert } from "@/lib/email/resend";
 import type { CreateEnrollmentRequestState } from "@/lib/enrollment-requests/form-state";
 import { isEnrollmentRequestRateLimited } from "@/lib/enrollment-requests/rate-limit";
 import { createEnrollmentRequestSchema } from "@/lib/enrollment-requests/schemas";
@@ -149,55 +150,56 @@ export async function createEnrollmentRequest(
       },
     });
 
+    const notify = {
+      request_id: request.id,
+      course_title: course.title,
+      full_name: request.fullName,
+      email: request.email,
+      phone: request.phone,
+      organization: dash(request.organization),
+      country: dash(request.country),
+      training_type: request.trainingType,
+      preferred_date: request.preferredDate
+        ? request.preferredDate.toISOString().slice(0, 10)
+        : "—",
+      preferred_location: dash(request.preferredLocation),
+      number_of_participants: String(request.numberOfParticipants),
+      experience_level: dash(request.experienceLevel),
+      message: dash(request.message),
+      submitted_at: request.createdAt.toISOString(),
+    };
+
+    const mail = await sendTrainingRequestAlert(notify);
+    if (mail.ok) {
+      await prisma.enrollmentRequest.update({
+        where: { id: request.id },
+        data: { notificationSentAt: new Date(), notificationError: null },
+      });
+      return {
+        status: "success",
+        message: SUCCESS_MESSAGE,
+        requestId: request.id,
+      };
+    }
+
+    await prisma.enrollmentRequest.update({
+      where: { id: request.id },
+      data: {
+        notificationError:
+          "Admin email notification could not be sent. The request is still saved.",
+      },
+    });
+
     return {
       status: "success",
       message: SUCCESS_MESSAGE,
       requestId: request.id,
-      notify: {
-        request_id: request.id,
-        course_title: course.title,
-        full_name: request.fullName,
-        email: request.email,
-        phone: request.phone,
-        organization: dash(request.organization),
-        country: dash(request.country),
-        training_type: request.trainingType,
-        preferred_date: request.preferredDate
-          ? request.preferredDate.toISOString().slice(0, 10)
-          : "—",
-        preferred_location: dash(request.preferredLocation),
-        number_of_participants: String(request.numberOfParticipants),
-        experience_level: dash(request.experienceLevel),
-        message: dash(request.message),
-        submitted_at: request.createdAt.toISOString(),
-      },
+      emailNote:
+        "Your request was saved. We could not send the automatic admin email, but the academy can still see it in the dashboard.",
     };
   } catch (error) {
     console.error("[createEnrollmentRequest]", error);
     return { status: "error", message: GENERIC_ERROR };
-  }
-}
-
-export async function recordEnrollmentRequestNotification(
-  requestId: string,
-  sent: boolean,
-) {
-  if (!requestId) {
-    return;
-  }
-
-  try {
-    await prisma.enrollmentRequest.update({
-      where: { id: requestId },
-      data: sent
-        ? { notificationSentAt: new Date(), notificationError: null }
-        : {
-            notificationError:
-              "Admin email notification could not be sent. The request is still saved.",
-          },
-    });
-  } catch (error) {
-    console.error("[recordEnrollmentRequestNotification]", error);
   }
 }
 

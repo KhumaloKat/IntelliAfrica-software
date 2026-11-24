@@ -10,7 +10,8 @@ import {
   sendEnrollmentQuoteSchema,
   updateEnrollmentRequestStatusSchema,
 } from "@/lib/enrollment-requests/schemas";
-import { isQuoteEmailConfigured } from "@/lib/emailjs/config";
+import { isQuoteEmailConfigured } from "@/lib/email/config";
+import { sendQuoteEmail } from "@/lib/email/resend";
 
 export type AdminEnrollmentRequestState = {
   error: string;
@@ -97,35 +98,61 @@ export async function sendEnrollmentQuote(
 
   const request = await prisma.enrollmentRequest.findUnique({
     where: { id: parsed.data.requestId },
-    select: { id: true },
+    select: {
+      id: true,
+      fullName: true,
+      email: true,
+      course: { select: { title: true, slug: true } },
+      userId: true,
+    },
   });
   if (!request) {
     return { error: "Training request could not be found.", message: "" };
   }
+
+  const amount = parsed.data.quoteAmount.toFixed(2);
+  const currency = parsed.data.quoteCurrency;
+  const quoteMessage = parsed.data.quoteMessage || null;
 
   await prisma.enrollmentRequest.update({
     where: { id: request.id },
     data: {
       status: "QUOTED",
       quoteAmount: new Prisma.Decimal(parsed.data.quoteAmount),
-      quoteCurrency: parsed.data.quoteCurrency,
-      quoteMessage: parsed.data.quoteMessage || null,
+      quoteCurrency: currency,
+      quoteMessage,
       quoteSentAt: new Date(),
       reviewedAt: new Date(),
       reviewedById: admin.id,
     },
   });
-  revalidateRequestPaths(request.id);
+  revalidateRequestPaths(request.id, request.course.slug, request.userId);
 
   if (!isQuoteEmailConfigured()) {
     return {
       error: "",
       message:
-        "Quote saved. A separate EmailJS quote template is not configured yet, so no applicant email was sent.",
+        "Quote saved. RESEND_API_KEY is not configured, so no applicant email was sent.",
     };
   }
 
-  return { error: "", message: "Quote saved." };
+  const mail = await sendQuoteEmail({
+    to: request.email,
+    fullName: request.fullName,
+    courseTitle: request.course.title,
+    amount,
+    currency,
+    message: quoteMessage,
+  });
+
+  if (!mail.ok) {
+    return {
+      error: "",
+      message: `Quote saved, but the applicant email could not be sent: ${mail.reason}`,
+    };
+  }
+
+  return { error: "", message: "Quote saved and emailed to the applicant." };
 }
 
 export async function rejectEnrollmentRequest(formData: FormData) {

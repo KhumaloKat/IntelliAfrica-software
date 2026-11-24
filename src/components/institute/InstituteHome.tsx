@@ -9,15 +9,60 @@ import { Reveal } from "@/components/ui/Reveal";
 import "@/styles/institute-home.css";
 
 const helpCards = [
-  { icon: "fa-search", title: "Evaluation and selection", href: "/consulting" },
-  { icon: "fa-cogs", title: "Implementation support", href: "/consulting" },
-  { icon: "fa-refresh", title: "Recovery and review", href: "/consulting" },
-  { icon: "fa-plug", title: "Customisation and integration", href: "/consulting" },
-  { icon: "fa-magic", title: "Artificial intelligence", href: "/training" },
-  { icon: "fa-bar-chart", title: "Reporting and analytics", href: "/training/sas-analytics" },
-  { icon: "fa-users", title: "Team adoption", href: "/corporate-training" },
-  { icon: "fa-headphones", title: "Learning support", href: "/schedule" },
-  { icon: "fa-briefcase", title: "Executive briefing", href: "/executive-education" },
+  {
+    icon: "fa-search",
+    title: "Evaluation and selection",
+    text: "Compare options against the outcome you need before a tool or vendor becomes the strategy.",
+    href: "/consulting",
+  },
+  {
+    icon: "fa-cogs",
+    title: "Implementation support",
+    text: "Practical help to stand up delivery, governance and reporting once a decision is made.",
+    href: "/consulting",
+  },
+  {
+    icon: "fa-refresh",
+    title: "Recovery and review",
+    text: "Stabilise a programme that has drifted and put clear ownership back in place.",
+    href: "/consulting",
+  },
+  {
+    icon: "fa-plug",
+    title: "Customisation and integration",
+    text: "Shape training and advisory work around your systems, roles and operating model.",
+    href: "/consulting",
+  },
+  {
+    icon: "fa-magic",
+    title: "Artificial intelligence",
+    text: "Build management capability for AI projects, governance and responsible use.",
+    href: "/training",
+  },
+  {
+    icon: "fa-bar-chart",
+    title: "Reporting and analytics",
+    text: "Develop the skills to prepare, analyse and present data that supports decisions.",
+    href: "/training/sas-analytics",
+  },
+  {
+    icon: "fa-users",
+    title: "Team adoption",
+    text: "Equip a cohort with a shared language and practice across projects, governance or AI.",
+    href: "/corporate-training",
+  },
+  {
+    icon: "fa-headphones",
+    title: "Learning support",
+    text: "Find confirmed dates, enrolment routes and the next step for a listed programme.",
+    href: "/schedule",
+  },
+  {
+    icon: "fa-briefcase",
+    title: "Executive briefing",
+    text: "Short sessions for boards, directors and sponsors who need clarity on digital decisions.",
+    href: "/executive-education",
+  },
 ];
 
 const stripAreas = [
@@ -170,9 +215,12 @@ export function InstituteHome() {
         <div className="ia-help-cards">
           {helpCards.map((card, index) => (
             <Reveal key={card.title} delay={Math.min(index, 8) * 70}>
-              <article>
-                <i className={`fa ${card.icon}`} aria-hidden="true" />
+              <article className="ia-help-card">
+                <span className="ia-help-card-icon" aria-hidden="true">
+                  <i className={`fa ${card.icon}`} />
+                </span>
                 <h3>{card.title}</h3>
+                <p>{card.text}</p>
                 <Link href={card.href}>Learn more</Link>
               </article>
             </Reveal>

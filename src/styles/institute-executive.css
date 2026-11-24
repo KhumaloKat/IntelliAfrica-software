@@ -2,6 +2,7 @@
   --exec-ink: #0f172a;
   --exec-muted: #5c6570;
   --exec-blue: #1267e5;
+  --exec-blue-dark: #0b3d91;
   --exec-blue-soft: #8ab4ff;
   --exec-navy: #1e293b;
   --exec-card: #f4f6f9;
@@ -179,9 +180,10 @@
 .ia-exec-split-media img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   border-radius: 24px;
   object-fit: cover;
+  object-position: 50% 0%;
 }
 
 .ia-exec .ia-exec-split-copy h2 {
@@ -270,9 +272,10 @@
   width: 44px;
   height: 44px;
   margin-bottom: 18px;
+  border: 2px solid var(--exec-blue-dark);
   border-radius: 999px;
-  background: var(--exec-blue);
-  color: #fff;
+  background: #fff;
+  color: var(--exec-blue-dark);
   font-size: 18px;
 }
 

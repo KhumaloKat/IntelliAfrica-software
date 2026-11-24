@@ -20,8 +20,6 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
-    "@emailjs/nodejs": "^5.0.2",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
     "next": "^16.3.2",
