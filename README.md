@@ -36,7 +36,7 @@ Copy `.env.example` to `.env` and set at least:
 | `AUTH_SECRET` | Long random string for sessions and OTP hashing |
 | `AUTH_URL` | `http://localhost:3000` locally |
 | `AUTH_TRUST_HOST` | `true` |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional; creates an admin user on seed |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Optional seed overrides (default `admin@intelliafrica.local` / `AdminTest123`) |
 | `RESEND_API_KEY` | All outbound mail (OTP, contact, training alerts, quotes) |
 | `RESEND_FROM` | Verified sender, e.g. `IntelliAfrica <noreply@your-domain>` |
 | `CONTACT_TO_EMAIL` | Inbox for contact form and training-request alerts |
