@@ -1,5 +1,5 @@
 import { ForgotPasswordForm } from "@/components/auth/ForgotPasswordForm";
-import { GeoAuthShell } from "@/components/geo/GeoAuthShell";
+import { AuthShell } from "@/components/auth/AuthShell";
 import { site } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -11,12 +11,12 @@ export const metadata = {
 
 export default function ForgotPasswordPage() {
   return (
-    <GeoAuthShell
+    <AuthShell
       eyebrow="Your account"
       title="Forgot password"
       lead="Enter your email and we will send a reset code if an account exists."
     >
       <ForgotPasswordForm />
-    </GeoAuthShell>
+    </AuthShell>
   );
 }

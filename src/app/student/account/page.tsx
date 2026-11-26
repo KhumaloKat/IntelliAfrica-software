@@ -1,5 +1,4 @@
 import { requireStudent } from "@/lib/auth/guards";
-import { Footer } from "@/components/layout/Footer";
 import { ProfilePhotoField } from "@/components/student/ProfilePhotoField";
 import { prisma } from "@/lib/db";
 import { site } from "@/lib/data";
@@ -19,20 +18,8 @@ export default async function StudentAccountPage() {
   });
 
   return (
-    <>
-      <section className="heading-page header-text" id="top">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <h6>Student area</h6>
-              <h2>Account</h2>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="meetings-page student-dashboard-page">
-        <div className="container">
-          <div className="account-panel student-summary-panel">
+    <section className="lp-dash">
+      <div className="lp-panel student-summary-panel">
             <div className="student-summary-copy">
               <h3>Your account</h3>
               <p>
@@ -56,10 +43,7 @@ export default async function StudentAccountPage() {
               image={user?.image ?? null}
               name={user?.name ?? session.user.name ?? ""}
             />
-          </div>
-        </div>
-        <Footer />
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

@@ -1,48 +1,73 @@
 import Link from "next/link";
-import { institute } from "@/lib/institute";
+
+const columns = [
+  {
+    label: "Services",
+    links: [
+      { label: "Academy", href: "/training" },
+      { label: "Software development", href: "/software-development" },
+      { label: "Consulting", href: "/consulting" },
+      { label: "Organisations", href: "/corporate-training" },
+    ],
+  },
+  {
+    label: "Academy",
+    links: [
+      { label: "Programmes", href: "/training" },
+      { label: "Certifications", href: "/certifications" },
+      { label: "Schedule", href: "/schedule" },
+      { label: "Verify a record", href: "/verify" },
+    ],
+  },
+  {
+    label: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Industries", href: "/industries" },
+      { label: "Insights", href: "/insights" },
+      { label: "Case studies", href: "/case-studies" },
+      { label: "Contact", href: "/contact" },
+      { label: "Learner portal", href: "/login" },
+    ],
+  },
+  {
+    label: "Policies",
+    links: [
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Refunds", href: "/refunds" },
+      { label: "Accessibility", href: "/accessibility" },
+      { label: "Cookies", href: "/cookies" },
+    ],
+  },
+] as const;
 
 export function InstituteFooter() {
   return (
-    <footer className="ia-footer">
-      <div className="container ia-footer-grid">
-        <div>
-          <strong>{institute.name}</strong>
-          <p>{institute.descriptor}</p>
-          <p>{institute.tagline}</p>
+    <footer className="px-footer">
+      <div className="px-wrap px-footer-grid">
+        <div className="px-footer-brand">
+          <Link href="/" className="px-logo">
+            <img src="/intelliafrica-logo.png" alt="" />
+            <span>IntelliAfrica</span>
+          </Link>
+          <p>Practical training, software delivery and technology consulting for organisations.</p>
         </div>
-        <nav aria-label="Training">
-          <p>Training</p>
-          <Link href="/training">Catalogue</Link>
-          <Link href="/certifications">Certifications</Link>
-          <Link href="/schedule">Schedule</Link>
-          <Link href="/verify">Verify a record</Link>
-        </nav>
-        <nav aria-label="Services">
-          <p>Services</p>
-          <Link href="/consulting">Consulting</Link>
-          <Link href="/corporate-training">Corporate</Link>
-          <Link href="/executive-education">Executive</Link>
-          <Link href="/industries">Industries</Link>
-        </nav>
-        <nav aria-label="Organisation">
-          <p>Organisation</p>
-          <Link href="/about">About</Link>
-          <Link href="/partners">Partners</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
-        <nav aria-label="Policies">
-          <p>Policies</p>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/terms">Terms</Link>
-          <Link href="/refunds">Refunds</Link>
-          <Link href="/accessibility">Accessibility</Link>
-          <Link href="/cookies">Cookies</Link>
-        </nav>
+        {columns.map((column) => (
+          <nav key={column.label} aria-label={column.label}>
+            <p>{column.label}</p>
+            {column.links.map((link) => (
+              <Link key={link.label} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        ))}
       </div>
-      <div className="container ia-footer-base">
+      <div className="px-wrap px-footer-base">
         <p>
-          © {new Date().getFullYear()} {institute.name}. Partner marks, prices, course dates and
-          accreditation statements are published only after they are confirmed.
+          © {new Date().getFullYear()} IntelliAfrica. Partner marks, prices, course dates and accreditation
+          statements are published only after they are confirmed.
         </p>
       </div>
     </footer>

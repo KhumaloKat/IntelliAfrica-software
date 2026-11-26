@@ -1,5 +1,5 @@
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
-import { GeoAuthShell } from "@/components/geo/GeoAuthShell";
+import { AuthShell } from "@/components/auth/AuthShell";
 import { site } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -17,12 +17,12 @@ export default async function ResetPasswordPage({
   const { email } = await searchParams;
 
   return (
-    <GeoAuthShell
+    <AuthShell
       eyebrow="Your account"
       title="Reset password"
       lead="Enter the code from your email and choose a new password."
     >
       <ResetPasswordForm email={email?.trim().toLowerCase()} />
-    </GeoAuthShell>
+    </AuthShell>
   );
 }

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { RegisterForm } from "@/components/auth/RegisterForm";
-import { GeoAuthShell } from "@/components/geo/GeoAuthShell";
+import { AuthShell } from "@/components/auth/AuthShell";
 import { getSafeCallbackUrl, resolvePostLoginPath } from "@/lib/auth/callback-url";
 import { site } from "@/lib/data";
 
@@ -26,12 +26,12 @@ export default async function RegisterPage({
   }
 
   return (
-    <GeoAuthShell
+    <AuthShell
       eyebrow="Join IntelliAfrica"
       title="Register"
       lead="Create a student account for IntelliAfrica training pathways."
     >
       <RegisterForm callbackUrl={safeCallback || undefined} />
-    </GeoAuthShell>
+    </AuthShell>
   );
 }

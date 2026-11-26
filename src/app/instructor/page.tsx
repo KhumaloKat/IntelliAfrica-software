@@ -19,7 +19,12 @@ export default async function InstructorHomePage() {
         <div>
           <h1>Attendance</h1>
           <p>
-            {actor.name}. Mark who attended a confirmed session. The class still runs in My Learning; Moodle is not used.
+            {actor.name}. Mark who attended a confirmed public session. Programme live sessions, capstones, and weekly plans are separate.
+          </p>
+          <p>
+            <Link href="/instructor/live">Live sessions</Link>
+            {" · "}
+            <Link href="/instructor/learners">Learner records</Link>
           </p>
         </div>
       </div>

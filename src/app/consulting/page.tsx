@@ -1,76 +1,185 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { InstitutePage } from "@/components/institute/InstitutePage";
-import { approachSteps, consultingServices } from "@/lib/institute";
-import "@/styles/institute-consulting.css";
+import { InstituteFooter } from "@/components/institute/InstituteFooter";
+import { PartnerEnquiryForm } from "@/components/partner/PartnerEnquiryForm";
 
 export const metadata: Metadata = {
-  title: "AI & ICT Management Consulting",
+  title: "Technology consulting",
   description:
-    "AI strategy, digital governance, PMO, software project delivery and ERP transformation advisory.",
+    "Practical technology consulting across AI strategy, architecture, cloud, delivery, governance and enterprise systems.",
   alternates: { canonical: "/consulting" },
 };
 
-const stepNotes = [
-  "Agree the business outcome and who will own it.",
-  "Review delivery, governance and readiness before a scope is set.",
-  "Name the roadmap, controls and the advisory outputs.",
-  "Prepare the people who will use the new controls.",
-  "Support the change under an approved statement of work.",
-  "Agree the evidence that shows whether the work is progressing.",
-];
+const services = [
+  {
+    icon: "fa-lightbulb-o",
+    title: "AI and digital strategy",
+    text: "Define a practical technology and AI strategy aligned to the outcomes you need.",
+  },
+  {
+    icon: "fa-sitemap",
+    title: "Software and product architecture",
+    text: "Turn an idea into a viable product with an architecture and technical approach you can build on.",
+  },
+  {
+    icon: "fa-cloud",
+    title: "Cloud strategy and migration",
+    text: "Shape the cloud approach and plan a move that fits how the organisation operates.",
+  },
+  {
+    icon: "fa-refresh",
+    title: "DevOps and delivery improvement",
+    text: "Improve how teams build, test and release, so delivery is faster and more reliable.",
+  },
+  {
+    icon: "fa-database",
+    title: "Data and AI governance",
+    text: "Put policies, controls and practices in place for trusted, responsible use of data and AI.",
+  },
+  {
+    icon: "fa-shield",
+    title: "Cybersecurity and responsible AI",
+    text: "Strengthen security, manage risk and adopt AI with clear ownership.",
+  },
+  {
+    icon: "fa-tasks",
+    title: "Technology PMO and project assurance",
+    text: "Provide oversight and assurance so key technology initiatives stay on track.",
+  },
+  {
+    icon: "fa-cubes",
+    title: "Enterprise systems and integration",
+    text: "Improve core systems and connect them so operations, data and service delivery move together.",
+  },
+] as const;
+
+const steps = [
+  { title: "Understand", text: "Clarify the goals, context and the challenges that matter." },
+  { title: "Assess", text: "Evaluate the current state, the options and readiness." },
+  { title: "Recommend", text: "Set out practical recommendations and a way forward." },
+  { title: "Implement", text: "Support delivery, adoption and change in a hands-on way." },
+  { title: "Measure", text: "Track progress and outcomes so the change lasts." },
+] as const;
+
+const outputs = ["Assessment report", "Target architecture", "Roadmap", "Business case", "Implementation plan"] as const;
+
+const sectors = [
+  { title: "Public services", href: "/industries" },
+  { title: "Water and utilities", href: "/industries" },
+  { title: "Education", href: "/industries" },
+  { title: "Mining and agriculture", href: "/industries" },
+  { title: "Financial services", href: "/industries" },
+] as const;
 
 export default function ConsultingPage() {
   return (
-    <InstitutePage
-      tone="stage"
-      photo="/institute/consulting-workshop.jpg"
-      eyebrow="Consulting"
-      title="Move from strategy to measurable transformation"
-      lead="Specialist AI, programme, governance, process and ERP advisory. Training and consulting are separate unless a proposal joins them."
-      action={
-        <Link className="ia-btn" href="/contact?type=CONSULTING&from=/consulting">
-          Talk to us
-        </Link>
-      }
-    >
-      <section className="ia-consult-board">
-        <div className="container">
-          <h2>Consulting services</h2>
-          <p className="ia-consult-lead">
-            Engagements are scoped as a discovery workshop, diagnostic, implementation advisory, or
-            monthly oversight. Fees follow an approved statement of work.
-          </p>
-          <ul>
-            {consultingServices.map((service) => (
-              <li key={service.title}>
-                <h3>{service.title}</h3>
-                <p>{service.intro}</p>
-                <p>
-                  <strong>Deliverables. </strong>
-                  {service.deliverables}
-                </p>
-                <Link href={`/contact?type=CONSULTING&from=/consulting&service=${encodeURIComponent(service.title)}`}>
-                  Discuss this <span aria-hidden="true">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <div className="px-page">
+      <section className="px-page-hero">
+        <div className="px-wrap px-page-hero-grid">
+          <div>
+            <p className="px-kicker">Technology consulting</p>
+            <h1>Make confident technology decisions. Deliver measurable change.</h1>
+            <p className="px-lead">
+              Independent, practical consulting that helps organisations turn goals into clear, executable technology
+              outcomes.
+            </p>
+            <div className="px-actions">
+              <Link className="px-btn" href="#enquire">
+                Book a discovery call <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="px-btn px-btn-ghost" href="/software-development">
+                Explore software delivery
+              </Link>
+            </div>
+          </div>
+          <img
+            src="/institute/consulting-workshop.jpg"
+            alt="A team in a workshop reviewing work together"
+          />
         </div>
       </section>
-      <section className="ia-consult-method">
-        <div className="container">
-          <h2>How a consulting engagement runs</h2>
-          <ol>
-            {approachSteps.map((step, index) => (
-              <li key={step}>
-                <h3>{step}</h3>
-                <p>{stepNotes[index]}</p>
+
+      <section className="px-section" aria-labelledby="consulting-services-title">
+        <div className="px-wrap">
+          <p className="px-kicker">Consulting services</p>
+          <h2 id="consulting-services-title">Advice and delivery across the technology journey</h2>
+          <div className="px-service-grid">
+            {services.map((service) => (
+              <article key={service.title} className="px-service">
+                <span className="px-offer-icon" aria-hidden="true">
+                  <i className={`fa ${service.icon}`} />
+                </span>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-band" aria-labelledby="engagement-title">
+        <div className="px-wrap">
+          <p className="px-kicker">How an engagement runs</p>
+          <h2 id="engagement-title">From insight to impact</h2>
+          <ol className="px-steps px-steps-5">
+            {steps.map((step, index) => (
+              <li key={step.title}>
+                <span>{index + 1}</span>
+                <strong>{step.title}</strong>
+                <p>{step.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
-    </InstitutePage>
+
+      <section className="px-section" aria-labelledby="outputs-title">
+        <div className="px-wrap">
+          <p className="px-kicker">Typical outputs</p>
+          <h2 id="outputs-title">Tangible deliverables</h2>
+          <p className="px-note">
+            An engagement includes the outputs named in its statement of work. These are the kinds of artefacts teams
+            use to decide and to deliver.
+          </p>
+          <ul className="px-stack" aria-label="Typical consulting outputs">
+            {outputs.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <h3 className="px-subhead">Sectors</h3>
+          <div className="px-sector-row">
+            {sectors.map((sector) => (
+              <Link key={sector.title} href={sector.href}>
+                {sector.title}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-enquire">
+        <div className="px-wrap px-split">
+          <div>
+            <p className="px-kicker">Get in touch</p>
+            <h2>Let&apos;s explore the right technology approach</h2>
+            <p>
+              Book a discovery call to discuss your goals, challenges and the decision in front of you. Fees follow an
+              approved statement of work. Do not include confidential information in this form.
+            </p>
+          </div>
+          <PartnerEnquiryForm
+            kind="CONSULTING"
+            source="/consulting"
+            title="Talk to a consultant"
+            intro="Tell us what you need to decide or deliver."
+            serviceLabel="How can we help?"
+            services={services.map((service) => service.title)}
+            messageLabel="What decision or outcome are you working towards?"
+            submitLabel="Send message"
+          />
+        </div>
+      </section>
+      <InstituteFooter />
+    </div>
   );
 }

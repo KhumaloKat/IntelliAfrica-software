@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import type { ContactFormState } from "@/lib/contact/form-state";
 import { isContactEmailConfigured, sendContactEmail } from "@/lib/email/resend";
 
-const kindSchema = z.enum(["GENERAL", "CORPORATE", "EXECUTIVE", "CONSULTING", "PARTNERSHIP"]);
+const kindSchema = z.enum(["GENERAL", "CORPORATE", "EXECUTIVE", "CONSULTING", "PARTNERSHIP", "SOFTWARE"]);
 
 const leadSchema = z.object({
   kind: kindSchema,
@@ -33,7 +33,7 @@ export async function submitLead(
 
   const kind = String(formData.get("kind") ?? "GENERAL");
   const organisation = String(formData.get("organisation") ?? "").trim();
-  if ((kind === "CORPORATE" || kind === "CONSULTING" || kind === "PARTNERSHIP") && organisation.length < 2) {
+  if ((kind === "CORPORATE" || kind === "CONSULTING" || kind === "PARTNERSHIP" || kind === "SOFTWARE") && organisation.length < 2) {
     return { status: "error", message: "Enter the organisation name." };
   }
   if (formData.get("consent") !== "on") {
@@ -61,16 +61,18 @@ export async function submitLead(
     .map(([label, value]) => `${label}: ${value}`)
     .join("\n");
 
+  const text = (value: FormDataEntryValue | null) => (typeof value === "string" ? value : "");
+
   const parsed = leadSchema.safeParse({
     kind,
     name: formData.get("name"),
     email: formData.get("email"),
-    phone: formData.get("phone"),
+    phone: text(formData.get("phone")),
     organisation,
-    country: formData.get("country"),
+    country: text(formData.get("country")),
     message: formData.get("message"),
     consent: formData.get("consent"),
-    source: formData.get("source"),
+    source: text(formData.get("source")),
     details: detailLines,
   });
 

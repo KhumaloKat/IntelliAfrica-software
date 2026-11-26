@@ -7,18 +7,18 @@ export type {
 export const site = {
   name: "IntelliAfrica",
   shortName: "IntelliAfrica",
-  tagline: "Learn. Lead. Govern. Transform.",
+  tagline: "Train talent. Build software. Transform organisations.",
   description:
-    "Business-focused AI, project management, IT governance, executive learning and enterprise consulting.",
+    "Practical training and end-to-end digital delivery across academy programmes, software engineering and technology consulting.",
 };
 
+/** Previous office record. Do not present these values as confirmed IntelliAfrica contact details. */
 export const contactInfo = {
   phone: "+27 83 284 9549",
   email: "info@cxi-africa.com",
   address: "777 14th Rd, Noordwyk, Midrand, 1687",
   longitude: 28.1355,
   latitude: -25.9419,
-  website: "www.intelliafricadrone.co.za",
   socials: {
     facebook: "https://www.facebook.com/cxiaXR",
     instagram: "https://www.instagram.com/cxi_africa/",
@@ -124,35 +124,6 @@ export const enquirySubjects = [
   "Partnership",
   "General enquiry",
 ] as const;
-
-export const aboutContent = {
-  eyebrow: "About us",
-  title: "Leading geospatial innovation for a better South Africa",
-  intro:
-    "GeoElevate is the drones, GIS and spatial-solutions division of IntelliAfrica. We help government and industry plan, build and sustain critical infrastructure using drone capture, ArcGIS workflows, asset registers and professional training.",
-  sections: [
-    {
-      title: "Who we are",
-      body: "Based in Midrand, we combine aerial survey, enterprise GIS, water and utilities intelligence, and a learning academy. The drone practice and the geospatial practice are designed to bid and deliver together.",
-    },
-    {
-      title: "What we deliver",
-      body: "Drone mapping and inspections, GIS and ArcGIS enterprise systems, utility network and asset management, water and sanitation GIS, environmental and land management, Esri certification preparation, and GIS licensing support through authorised commercial partners where a tender requires it.",
-    },
-    {
-      title: "How we work with Esri technology",
-      body: "Esri and ArcGIS are trademarks of Esri. We train and implement ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise and related APIs. Official Esri partner, authorised-training or licence-resale status is confirmed in each proposal and bid pack — not assumed from this website.",
-    },
-    {
-      title: "Public sector",
-      body: "Municipal GIS strategies, web GIS portals, Enterprise GIS support, training RFQs and water/asset GIS programmes are the procurements this business unit is built for. We bid as lead, specialist or consortium member.",
-    },
-    {
-      title: "Academy",
-      body: "The learning space on this site remains available for scheduled courses. Completing a GeoElevate course does not by itself issue an Esri Technical Certification or a QCTO occupational award unless the cohort documentation says so.",
-    },
-  ],
-};
 
 export const platforms = [
   {

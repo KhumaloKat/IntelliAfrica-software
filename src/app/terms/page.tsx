@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { InstitutePage } from "@/components/institute/InstitutePage";
-import { contactInfo } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Terms of use",
@@ -37,8 +37,8 @@ export default function TermsPage() {
           </p>
           <h2>Questions</h2>
           <p>
-            Write to <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a> about these
-            terms. Registration details for the operating entity are published when they have been
+            Questions about these terms go through the <Link href="/contact">contact form</Link>.
+            Registration details for the operating entity are published when they have been
             confirmed.
           </p>
         </div>

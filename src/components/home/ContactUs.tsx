@@ -117,14 +117,6 @@ export function ContactUs() {
                   <h6>Street Address</h6>
                   <span>{contactInfo.address}</span>
                 </li>
-                <li>
-                  <h6>Website URL</h6>
-                  <span>
-                    <a href="https://www.intelliafricadrone.co.za">
-                      {contactInfo.website}
-                    </a>
-                  </span>
-                </li>
               </ul>
             </div>
           </div>

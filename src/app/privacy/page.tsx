@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { InstitutePage } from "@/components/institute/InstitutePage";
-import { contactInfo } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Privacy notice",
@@ -41,14 +41,11 @@ export default function PrivacyPage() {
           </p>
           <h2>Asking about your information</h2>
           <p>
-            To ask for access, correction, or deletion, email{" "}
-            <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a> or call {contactInfo.phone}.
-            Say which request you are making and the email address you used. We may need to confirm
-            that the request comes from you before we change a record.
-          </p>
-          <p>
-            The office address shown on the contact page is the address we currently publish for
-            correspondence. It is not presented here as a registered-office claim.
+            To ask for access, correction, or deletion, use the{" "}
+            <Link href="/contact">contact form</Link> and say which request you are making and the
+            email address you used. We may need to confirm that the request comes from you before we
+            change a record. A public phone number and office address are not published until they
+            are confirmed.
           </p>
         </div>
       </section>

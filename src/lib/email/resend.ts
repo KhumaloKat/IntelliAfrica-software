@@ -7,9 +7,7 @@ export type ResendSendResult = { ok: true } | { ok: false; reason: string };
 function getResendConfig() {
   return {
     apiKey: process.env.RESEND_API_KEY?.trim() ?? "",
-    from:
-      process.env.RESEND_FROM?.trim() ||
-      "IntelliAfrica <noreply@intelliafricadrone.co.za>",
+    from: process.env.RESEND_FROM?.trim() ?? "",
     to: process.env.CONTACT_TO_EMAIL?.trim() ?? "",
   };
 }
@@ -64,7 +62,7 @@ async function sendResendEmail({
   replyTo?: string;
 }): Promise<ResendSendResult> {
   const { apiKey, from } = getResendConfig();
-  if (!apiKey) {
+  if (!apiKey || !from) {
     return { ok: false, reason: "Resend is not configured." };
   }
 

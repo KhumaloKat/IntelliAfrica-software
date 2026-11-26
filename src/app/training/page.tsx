@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
-import { TrainingLanding } from "@/components/institute/TrainingLanding";
+import { InstituteFooter } from "@/components/institute/InstituteFooter";
+import { AcademyCatalogue } from "@/components/partner/AcademyCatalogue";
 
 export const metadata: Metadata = {
-  title: "Professional Training Courses",
+  title: "Academy",
   description:
-    "Explore AI management, PMP, PRINCE2, ITIL, Scrum, Lean Six Sigma, Sage and SAS professional training.",
+    "Software and AI programmes from IntelliAfrica. Each programme states whether it awards an IntelliAfrica certificate, includes vendor-exam preparation, or a QCTO pathway.",
   alternates: { canonical: "/training" },
 };
 
 export default function TrainingPage() {
-  return <TrainingLanding />;
+  return (
+    <>
+      <AcademyCatalogue />
+      <InstituteFooter />
+    </>
+  );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { InstitutePage } from "@/components/institute/InstitutePage";
-import { contactInfo } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Refunds",
@@ -25,8 +25,7 @@ export default function RefundsPage() {
             that session.
           </p>
           <p>
-            Questions about a proposal already sent can go to{" "}
-            <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>.
+            Questions about a proposal already sent can go through the <Link href="/contact">contact form</Link>.
           </p>
         </div>
       </section>

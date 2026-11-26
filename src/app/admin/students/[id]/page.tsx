@@ -40,6 +40,7 @@ export default async function AdminStudentDetailPage({
                   <th>Enrolled</th>
                   <th>Completed</th>
                   <th>Progress</th>
+                  <th>Record</th>
                 </tr>
               </thead>
               <tbody>
@@ -54,6 +55,9 @@ export default async function AdminStudentDetailPage({
                     <td>
                       {enrollment.progress.completedLessons}/{enrollment.progress.totalLessons}{" "}
                       ({enrollment.progress.percent}%)
+                    </td>
+                    <td>
+                      <Link href={`/admin/delivery/enrollments/${enrollment.id}`}>Capstone and plan</Link>
                     </td>
                   </tr>
                 ))}

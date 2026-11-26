@@ -37,7 +37,7 @@ export default async function AdminLeadsPage({
       <div className="admin-page-head">
         <div>
           <h1>Leads</h1>
-          <p>Corporate, consulting, executive and partnership enquiries.</p>
+          <p>Software, consulting, corporate, executive and partnership enquiries.</p>
         </div>
       </div>
       {unavailable ? (

@@ -1,4 +1,7 @@
+import { Suspense } from "react";
 import { requireStudent } from "@/lib/auth/guards";
+import { LearnerShell } from "@/components/student/LearnerShell";
+import "@/styles/learner.css";
 
 export default async function StudentLayout({
   children,
@@ -6,5 +9,9 @@ export default async function StudentLayout({
   children: React.ReactNode;
 }>) {
   await requireStudent();
-  return <div className="lms-area">{children}</div>;
+  return (
+    <Suspense>
+      <LearnerShell>{children}</LearnerShell>
+    </Suspense>
+  );
 }

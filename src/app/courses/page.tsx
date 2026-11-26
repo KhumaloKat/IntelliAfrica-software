@@ -30,7 +30,7 @@ export default async function CoursesPage({
         <div className="container">
           <div className="row">
             <div className="col-lg-12">
-              <h6>GeoElevate academy</h6>
+              <h6>Academy</h6>
               <h2>Courses</h2>
               <p className="page-heading-intro">
                 Every course is numbered and grouped by tier: Foundations, then

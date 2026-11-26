@@ -19,7 +19,8 @@ export function LeadForm({
 }) {
   const [state, formAction, pending] = useActionState(submitLead, initialContactFormState);
   const [kind, setKind] = useState<LeadKind>(initialKind);
-  const organisationRequired = kind === "CORPORATE" || kind === "CONSULTING" || kind === "PARTNERSHIP";
+  const organisationRequired =
+    kind === "CORPORATE" || kind === "CONSULTING" || kind === "PARTNERSHIP" || kind === "SOFTWARE";
 
   return (
     <form className="ge-form" action={formAction}>
@@ -34,6 +35,7 @@ export function LeadForm({
           <option value="CORPORATE">Corporate training</option>
           <option value="EXECUTIVE">Executive education</option>
           <option value="CONSULTING">Consulting</option>
+          <option value="SOFTWARE">Software development</option>
           <option value="PARTNERSHIP">Partnership</option>
         </select>
       </label>
@@ -125,7 +127,7 @@ export function LeadForm({
           </label>
         </>
       ) : null}
-      {kind === "CONSULTING" ? (
+      {kind === "CONSULTING" || kind === "SOFTWARE" ? (
         <>
           <label className="ia-field">
             Your role
@@ -147,7 +149,7 @@ export function LeadForm({
         </>
       ) : null}
       <label className="ia-field">
-        {kind === "CONSULTING"
+        {kind === "CONSULTING" || kind === "SOFTWARE"
           ? "Describe the problem you want to solve"
           : kind === "PARTNERSHIP"
             ? "What kind of partnership are you proposing?"

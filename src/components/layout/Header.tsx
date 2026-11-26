@@ -151,7 +151,7 @@ export function Header({ user }: { user: HeaderUser }) {
     return pathname === item.href;
   };
 
-  const headerClass = `header-area header-sticky ge-header${sticky ? " background-header" : ""}`;
+  const headerClass = `header-area header-sticky${sticky ? " background-header" : ""}`;
 
   const learningHref =
     user?.role === "STUDENT" ? "/student/dashboard" : "/login?callbackUrl=/student/dashboard";

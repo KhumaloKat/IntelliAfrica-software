@@ -96,6 +96,9 @@ model User {
   awardAudits          AwardAudit[]
   ownedOrganisation    Organisation?        @relation("OrganisationOwner")
   organisationMembers  OrganisationMember[]
+  mentorFeedback       MentorFeedback[]     @relation("MentorFeedbackAuthor")
+  liveAttendance       LiveAttendance[]     @relation("LiveAttendanceLearner")
+  liveAttendanceMarks  LiveAttendance[]     @relation("LiveAttendanceMarker")
 }
 
 model EmailVerificationToken {
@@ -150,6 +153,7 @@ model Course {
   materials             CourseMaterial[]
   enrollments           Enrollment[]
   certificates          Certificate[]
+  liveSessions          LiveSession[]
   enrollmentRequests    EnrollmentRequest[]
   learningPaths         LearningPathCourse[]
 }
@@ -234,8 +238,77 @@ model Enrollment {
   completedAt DateTime?
   user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
   course      Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  capstone    Capstone?
+  weeklyPlan  WeeklyPlan?
 
   @@unique([userId, courseId])
+}
+
+enum CapstoneStatus {
+  PLAN
+  IN_DEVELOPMENT
+  UNDER_REVIEW
+  COMPLETE
+}
+
+model Capstone {
+  id           String           @id @default(cuid())
+  enrollmentId String           @unique
+  status       CapstoneStatus   @default(PLAN)
+  repoNote     String           @default("") @db.Text
+  updatedAt    DateTime         @updatedAt
+  enrollment   Enrollment       @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  feedback     MentorFeedback[]
+}
+
+model MentorFeedback {
+  id         String   @id @default(cuid())
+  capstoneId String
+  authorId   String
+  body       String   @db.Text
+  createdAt  DateTime @default(now())
+  capstone   Capstone @relation(fields: [capstoneId], references: [id], onDelete: Cascade)
+  author     User     @relation("MentorFeedbackAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+
+  @@index([capstoneId, createdAt])
+}
+
+model WeeklyPlan {
+  id           String     @id @default(cuid())
+  enrollmentId String     @unique
+  weekOf       DateTime
+  body         String     @db.Text
+  updatedAt    DateTime   @updatedAt
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+}
+
+model LiveSession {
+  id         String           @id @default(cuid())
+  courseId   String
+  title      String
+  startsAt   DateTime
+  endsAt     DateTime
+  place      String           @default("")
+  createdAt  DateTime         @default(now())
+  course     Course           @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  attendance LiveAttendance[]
+
+  @@index([courseId, startsAt])
+}
+
+model LiveAttendance {
+  id         String      @id @default(cuid())
+  sessionId  String
+  userId     String
+  present    Boolean
+  markedById String
+  markedAt   DateTime    @default(now())
+  session    LiveSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user       User        @relation("LiveAttendanceLearner", fields: [userId], references: [id], onDelete: Cascade)
+  markedBy   User        @relation("LiveAttendanceMarker", fields: [markedById], references: [id], onDelete: Restrict)
+
+  @@unique([sessionId, userId])
+  @@index([sessionId, markedAt])
 }
 
 model LessonProgress {
@@ -427,6 +500,7 @@ enum LeadKind {
   EXECUTIVE
   CONSULTING
   PARTNERSHIP
+  SOFTWARE
 }
 
 enum LeadStage {

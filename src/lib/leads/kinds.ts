@@ -1,4 +1,4 @@
-export const leadKinds = ["GENERAL", "CORPORATE", "EXECUTIVE", "CONSULTING", "PARTNERSHIP"] as const;
+export const leadKinds = ["GENERAL", "CORPORATE", "EXECUTIVE", "CONSULTING", "PARTNERSHIP", "SOFTWARE"] as const;
 
 export type LeadKind = (typeof leadKinds)[number];
 

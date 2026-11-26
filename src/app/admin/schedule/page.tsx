@@ -26,7 +26,7 @@ export default async function AdminSchedulePage() {
       <div className="admin-page-head">
         <div>
           <h1>Schedule</h1>
-          <p>Only confirmed sessions appear on the public schedule. A fee is public only after checkout is published.</p>
+          <p>Only confirmed sessions appear on the public schedule. A fee is public only after checkout is published. Learner live sessions are recorded under Learner delivery and do not appear here.</p>
         </div>
       </div>
       {unavailable ? (

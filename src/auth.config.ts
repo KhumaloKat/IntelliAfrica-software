@@ -4,7 +4,7 @@ export const authConfig = {
   secret:
     process.env.AUTH_SECRET ||
     (process.env.NODE_ENV !== "production"
-      ? "dev-only-intelli-africa-geo-elevate-auth-secret"
+      ? "dev-only-intelli-africa-auth-secret"
       : undefined),
   trustHost: true,
   session: { strategy: "jwt" },

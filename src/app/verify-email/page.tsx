@@ -1,5 +1,5 @@
 import { VerifyEmailForm } from "@/components/auth/VerifyEmailForm";
-import { GeoAuthShell } from "@/components/geo/GeoAuthShell";
+import { AuthShell } from "@/components/auth/AuthShell";
 import { site } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export default async function VerifyEmailPage({
   const { email, callbackUrl, mail } = await searchParams;
 
   return (
-    <GeoAuthShell
+    <AuthShell
       eyebrow="Your account"
       title="Verify email"
       lead="Enter the 6-digit code we sent so we can activate your student account."
@@ -27,6 +27,6 @@ export default async function VerifyEmailPage({
         callbackUrl={callbackUrl}
         mailFailed={mail === "0"}
       />
-    </GeoAuthShell>
+    </AuthShell>
   );
 }

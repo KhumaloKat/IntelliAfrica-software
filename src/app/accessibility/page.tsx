@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { InstitutePage } from "@/components/institute/InstitutePage";
-import { contactInfo } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Accessibility",
@@ -24,10 +24,9 @@ export default function AccessibilityPage() {
             a failed submission stays on the page with an error message.
           </p>
           <p>
-            If a page blocks you, email{" "}
-            <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a> with the page address
-            and what you were trying to do. We will reply with a practical alternative while the
-            page is corrected.
+            If a page blocks you, use the <Link href="/contact">contact form</Link> with the page
+            address and what you were trying to do. We will reply with a practical alternative while
+            the page is corrected.
           </p>
         </div>
       </section>

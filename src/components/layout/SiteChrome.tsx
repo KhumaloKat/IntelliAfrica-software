@@ -2,8 +2,9 @@
 
 import { usePathname } from "next/navigation";
 import { CookieNotice } from "@/components/institute/CookieNotice";
-import { Header, type HeaderUser } from "@/components/layout/Header";
+import type { HeaderUser } from "@/components/layout/Header";
 import { ThemeSync } from "@/components/layout/ThemeSync";
+import { PartnerHeader } from "@/components/partner/PartnerHeader";
 
 export function SiteChrome({
   user,
@@ -25,7 +26,7 @@ export function SiteChrome({
       <a className="ia-skip" href="#main">
         Skip to content
       </a>
-      <Header user={user} />
+      <PartnerHeader user={user} />
       <main id="main">{children}</main>
       <CookieNotice />
     </>

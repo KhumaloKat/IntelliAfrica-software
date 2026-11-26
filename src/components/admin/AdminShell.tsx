@@ -16,6 +16,7 @@ const NAV = [
   { href: "/admin/messages", label: "Messages", icon: "fa-envelope" },
   { href: "/admin/leads", label: "Leads", icon: "fa-filter" },
   { href: "/admin/schedule", label: "Schedule", icon: "fa-calendar" },
+  { href: "/admin/delivery", label: "Learner delivery", icon: "fa-comments" },
   { href: "/admin/registrations", label: "Registrations", icon: "fa-ticket" },
   { href: "/instructor", label: "Attendance", icon: "fa-check-square" },
   { href: "/admin/assessments", label: "Assessments", icon: "fa-pencil" },

@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { contactInfo } from "@/lib/data";
-import { LeadForm } from "@/components/institute/LeadForm";
-import { isLeadKind } from "@/lib/leads/kinds";
-import { InstitutePage } from "@/components/institute/InstitutePage";
+import { InstituteFooter } from "@/components/institute/InstituteFooter";
+import { ContactEnquiryForm } from "@/components/partner/ContactEnquiryForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Enquire about training, consulting, partnerships and corporate programmes.",
+  description:
+    "Send an enquiry to IntelliAfrica. Phone, email, office address and social profiles are published only after they are confirmed.",
   alternates: { canonical: "/contact" },
 };
 
@@ -16,40 +15,44 @@ type ContactPageProps = {
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const query = await searchParams;
-  const initialKind = isLeadKind(query.type) ? query.type : "GENERAL";
   const source =
-    query.from && query.from.startsWith("/") && !query.from.startsWith("//")
-      ? query.from.slice(0, 80)
-      : "/contact";
+    query.from && query.from.startsWith("/") && !query.from.startsWith("//") ? query.from.slice(0, 80) : "/contact";
 
   return (
-    <InstitutePage
-      eyebrow="Contact"
-      title="Tell us what you want to achieve"
-      lead="Every enquiry is sent from this page: training, corporate programmes, executive education, consulting and partnerships."
-      tone="stage"
-      photo="/institute/contact-office.jpg"
-    >
-      <section className="ia-section ia-contact-wrap">
-        <div className="container ge-split ia-contact-panel">
-          <LeadForm
-            key={initialKind}
-            initialKind={initialKind}
+    <div className="px-page">
+      <section className="px-page-hero">
+        <div className="px-wrap">
+          <p className="px-kicker">Contact</p>
+          <h1>Talk to IntelliAfrica.</h1>
+          <p className="px-lead">
+            Use the form. A phone number, email address, office and social profiles are shown here only after they are
+            confirmed. Until then, this form is the way to reach the team.
+          </p>
+        </div>
+      </section>
+      <section className="px-enquire">
+        <div className="px-wrap px-split">
+          <div>
+            <h2>What we can reply about</h2>
+            <ul className="px-stack">
+              <li>Academy programmes and cohorts for organisations</li>
+              <li>Software development</li>
+              <li>Consulting and partnerships</li>
+            </ul>
+            <p className="px-note">
+              Do not include confidential information. The reply uses the email or phone you provide. No public office
+              address is published yet.
+            </p>
+          </div>
+          <ContactEnquiryForm
+            initialKind={query.type}
             source={source}
             service={query.service?.slice(0, 120) ?? ""}
             topic={query.topic?.slice(0, 120) ?? ""}
           />
-          <aside className="ge-office">
-            <h3>Head office</h3>
-            <p>{contactInfo.address}</p>
-            <p>{contactInfo.phone}</p>
-            <p>
-              <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a>
-            </p>
-            <p>Monday–Friday, 08:00–17:00</p>
-          </aside>
         </div>
       </section>
-    </InstitutePage>
+      <InstituteFooter />
+    </div>
   );
 }
