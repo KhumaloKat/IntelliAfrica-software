@@ -35,7 +35,6 @@ export function LeadForm({
           <option value="CORPORATE">Corporate training</option>
           <option value="EXECUTIVE">Executive education</option>
           <option value="CONSULTING">Consulting</option>
-          <option value="SOFTWARE">Software development</option>
           <option value="PARTNERSHIP">Partnership</option>
         </select>
       </label>

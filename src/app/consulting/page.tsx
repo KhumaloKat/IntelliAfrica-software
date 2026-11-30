@@ -12,42 +12,42 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    icon: "fa-lightbulb-o",
+    image: "/institute/service-ai-strategy.jpg",
     title: "AI and digital strategy",
     text: "Define a practical technology and AI strategy aligned to the outcomes you need.",
   },
   {
-    icon: "fa-sitemap",
+    image: "/institute/service-architecture.jpg",
     title: "Software and product architecture",
     text: "Turn an idea into a viable product with an architecture and technical approach you can build on.",
   },
   {
-    icon: "fa-cloud",
+    image: "/institute/service-cloud.jpg",
     title: "Cloud strategy and migration",
     text: "Shape the cloud approach and plan a move that fits how the organisation operates.",
   },
   {
-    icon: "fa-refresh",
+    image: "/institute/service-devops.jpg",
     title: "DevOps and delivery improvement",
     text: "Improve how teams build, test and release, so delivery is faster and more reliable.",
   },
   {
-    icon: "fa-database",
+    image: "/institute/service-governance.jpg",
     title: "Data and AI governance",
     text: "Put policies, controls and practices in place for trusted, responsible use of data and AI.",
   },
   {
-    icon: "fa-shield",
+    image: "/institute/service-security.jpg",
     title: "Cybersecurity and responsible AI",
     text: "Strengthen security, manage risk and adopt AI with clear ownership.",
   },
   {
-    icon: "fa-tasks",
+    image: "/institute/service-pmo.jpg",
     title: "Technology PMO and project assurance",
     text: "Provide oversight and assurance so key technology initiatives stay on track.",
   },
   {
-    icon: "fa-cubes",
+    image: "/institute/service-integration.jpg",
     title: "Enterprise systems and integration",
     text: "Improve core systems and connect them so operations, data and service delivery move together.",
   },
@@ -74,28 +74,36 @@ const sectors = [
 export default function ConsultingPage() {
   return (
     <div className="px-page">
-      <section className="px-page-hero">
-        <div className="px-wrap px-page-hero-grid">
+      <section className="px-page-hero cs-hero">
+        <div className="px-wrap cs-hero-grid">
           <div>
-            <p className="px-kicker">Technology consulting</p>
-            <h1>Make confident technology decisions. Deliver measurable change.</h1>
+            <nav className="cs-crumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link>
+              <span aria-hidden="true">›</span>
+              <span>Technology consulting</span>
+              <span aria-hidden="true">›</span>
+              <span aria-current="page">Services</span>
+            </nav>
+            <h1>
+              <span>Turn technology choices into</span>
+              <span>
+                <em>measurable delivery.</em>
+              </span>
+            </h1>
             <p className="px-lead">
-              Independent, practical consulting that helps organisations turn goals into clear, executable technology
-              outcomes.
+              Practical technology advisory and delivery support that helps South African organisations make the right
+              technology choices and turn them into real business results.
             </p>
             <div className="px-actions">
               <Link className="px-btn" href="#enquire">
-                Book a discovery call <span aria-hidden="true">→</span>
+                Book a discovery session <span aria-hidden="true">→</span>
               </Link>
-              <Link className="px-btn px-btn-ghost" href="/software-development">
-                Explore software delivery
+              <Link className="px-btn-ghost" href="/contact">
+                Discuss your needs
               </Link>
             </div>
           </div>
-          <img
-            src="/institute/consulting-workshop.jpg"
-            alt="A team in a workshop reviewing work together"
-          />
+          <img src="/institute/services-hero.jpg" alt="" />
         </div>
       </section>
 
@@ -103,12 +111,10 @@ export default function ConsultingPage() {
         <div className="px-wrap">
           <p className="px-kicker">Consulting services</p>
           <h2 id="consulting-services-title">Advice and delivery across the technology journey</h2>
-          <div className="px-service-grid">
+          <div className="px-service-grid cs-cards">
             {services.map((service) => (
               <article key={service.title} className="px-service">
-                <span className="px-offer-icon" aria-hidden="true">
-                  <i className={`fa ${service.icon}`} />
-                </span>
+                <img src={service.image} alt="" />
                 <h3>{service.title}</h3>
                 <p>{service.text}</p>
               </article>
@@ -157,7 +163,7 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      <section className="px-enquire">
+      <section className="px-enquire" id="enquire">
         <div className="px-wrap px-split">
           <div>
             <p className="px-kicker">Get in touch</p>

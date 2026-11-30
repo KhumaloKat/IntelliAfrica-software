@@ -10,7 +10,6 @@ const kinds: { value: LeadKind; label: string }[] = [
   { value: "CORPORATE", label: "Training for an organisation" },
   { value: "EXECUTIVE", label: "Executive education" },
   { value: "CONSULTING", label: "Consulting" },
-  { value: "SOFTWARE", label: "Software development" },
   { value: "PARTNERSHIP", label: "Partnership" },
 ];
 

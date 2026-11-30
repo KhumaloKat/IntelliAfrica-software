@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     absolute: "IntelliAfrica | Training, software and consulting",
   },
   description:
-    "Practical training and end-to-end digital delivery. Academy programmes, software engineering and technology consulting.",
+    "Programmes for people learning software and AI. Software delivery and consulting for organisations.",
   alternates: { canonical: "/" },
 };
 
@@ -23,7 +23,7 @@ export default function HomePage() {
           name: "IntelliAfrica",
           ...(origin ? { url: origin } : {}),
           description:
-            "Practical training and end-to-end digital delivery. Academy programmes, software engineering and technology consulting.",
+            "Programmes for people learning software and AI. Software delivery and consulting for organisations.",
         }}
       />
       <PartnerHome />

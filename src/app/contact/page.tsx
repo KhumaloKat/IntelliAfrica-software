@@ -36,7 +36,6 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             <h2>What we can reply about</h2>
             <ul className="px-stack">
               <li>Academy programmes and cohorts for organisations</li>
-              <li>Software development</li>
               <li>Consulting and partnerships</li>
             </ul>
             <p className="px-note">

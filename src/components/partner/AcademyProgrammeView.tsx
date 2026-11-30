@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { InstituteFooter } from "@/components/institute/InstituteFooter";
 import { PartnerEnquiryForm } from "@/components/partner/PartnerEnquiryForm";
-import type { AcademyProgramme } from "@/lib/academy-programmes";
+import { programmeImage, type AcademyProgramme } from "@/lib/academy-programmes";
 
 export function AcademyProgrammeView({ programme }: { programme: AcademyProgramme }) {
   const facts = [
@@ -18,12 +18,15 @@ export function AcademyProgrammeView({ programme }: { programme: AcademyProgramm
     <>
       <article className="px-page">
         <section className="px-page-hero">
-          <div className="px-wrap">
-            <p className="px-kicker">
-              <Link href="/training">Academy</Link>
-            </p>
-            <h1>{programme.title}</h1>
-            <p className="px-lead">{programme.summary}</p>
+          <div className="px-wrap px-page-hero-grid">
+            <div>
+              <p className="px-kicker">
+                <Link href="/training">Academy</Link>
+              </p>
+              <h1>{programme.title}</h1>
+              <p className="px-lead">{programme.summary}</p>
+            </div>
+            <img src={programmeImage(programme.slug)} alt="" />
           </div>
         </section>
 

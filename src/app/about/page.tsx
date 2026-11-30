@@ -12,13 +12,8 @@ export const metadata: Metadata = {
 const offers = [
   {
     title: "Academy",
-    text: "Software and AI programmes with a stated credential. None of the current catalogue is a QCTO award.",
+    text: "The software development offer: software, AI, cloud and testing in one catalogue. None of it is a QCTO award.",
     href: "/training",
-  },
-  {
-    title: "Software development",
-    text: "Delivery from an idea through design, build, deploy and support.",
-    href: "/software-development",
   },
   {
     title: "Consulting",
@@ -77,7 +72,7 @@ export default function AboutPage() {
           <h2 id="about-published">What is not on this page yet</h2>
           <ul className="px-stack">
             <li>Leadership names, biographies and qualifications, until they are approved for publication.</li>
-            <li>Named clients and project references. Case studies stay labelled as concepts until a client approves them.</li>
+            <li>Named clients and project references, until a client approves them for publication.</li>
             <li>A phone number, email address, office and social profiles. Those are published on the contact page only after IntelliAfrica confirms them.</li>
           </ul>
           <p>

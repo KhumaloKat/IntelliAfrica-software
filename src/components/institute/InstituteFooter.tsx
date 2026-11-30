@@ -5,7 +5,6 @@ const columns = [
     label: "Services",
     links: [
       { label: "Academy", href: "/training" },
-      { label: "Software development", href: "/software-development" },
       { label: "Consulting", href: "/consulting" },
       { label: "Organisations", href: "/corporate-training" },
     ],
@@ -24,8 +23,6 @@ const columns = [
     links: [
       { label: "About", href: "/about" },
       { label: "Industries", href: "/industries" },
-      { label: "Insights", href: "/insights" },
-      { label: "Case studies", href: "/case-studies" },
       { label: "Contact", href: "/contact" },
       { label: "Learner portal", href: "/login" },
     ],
@@ -51,7 +48,6 @@ export function InstituteFooter() {
             <img src="/intelliafrica-logo.png" alt="" />
             <span>IntelliAfrica</span>
           </Link>
-          <p>Practical training, software delivery and technology consulting for organisations.</p>
         </div>
         {columns.map((column) => (
           <nav key={column.label} aria-label={column.label}>

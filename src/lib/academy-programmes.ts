@@ -306,3 +306,7 @@ export const academyProgrammes: AcademyProgramme[] = [
 export function getAcademyProgramme(slug: string) {
   return academyProgrammes.find((item) => item.slug === slug) ?? null;
 }
+
+export function programmeImage(slug: string) {
+  return `/institute/prog-${slug}.jpg`;
+}

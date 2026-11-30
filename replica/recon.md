@@ -1,96 +1,86 @@
-# Recon map: Rand Group public website (web)
+# Recon map: LaunchCode learners page (web)
 
-Scope: the public marketing pattern only — header, homepage sections, a service page, the overview page, the contact form, and the footer. Not their software catalogue, partner programme, awards, or client work.
-For: IntelliAfrica’s existing institute site. The name, catalogue, and wording stay IntelliAfrica’s. This is not a new product and it is not a resale of their practice.
-Date: 2026-11-12
+Scope: the public learners marketing page only — header pattern noted, hero, proof row, three-step band, two career-path panels, programme cards, and the closing ask. Not their employer site, donor site, job board, application system, or graduate stories.
+For: IntelliAfrica’s existing academy, using IntelliAfrica programmes and colours. This is not a second LaunchCode and it does not claim their outcomes.
+Date: 2026-11-26
 
 ## Sources
 
 | # | source | URL | notes |
 | --- | --- | --- | --- |
-| 1 | marketing homepage | https://www.randgroup.com/ | hero, publisher strip, proof band, service cards, industries, footer |
-| 2 | company overview | https://www.randgroup.com/overview/ | same hero pattern, section with image and text |
-| 3 | service page | https://www.randgroup.com/evaluation-selection/ | inner hero, breadcrumb, two-column section |
-| 4 | contact | https://www.randgroup.com/contact/ | form on a blue panel, consent checkbox, phone line |
-| 5 | reference screenshots | replica/screens/ | layout reference only; not for the public site |
+| 1 | learners marketing page | https://www.launchcode.org/learners | hero, proof figures, steps, two paths, course cards, footer. Read in the browser. |
+| 2 | reference views | session screenshots | layout reference only; not saved into the public site |
 
-No help centre, pricing page, changelog, store listing, or signed-in account was used. Public pages only. Their JavaScript and network calls were not saved.
+No help centre, pricing page, changelog, store listing, or signed-in account was used. Public page only. Their JavaScript and network calls were not saved.
 
 ## Core loop
 
-A visitor understands an offer, picks a service or industry, and sends an enquiry. That is the loop worth keeping. Their publisher partnerships and client proof are not.
+A visitor understands there are two ways into technical work, picks a programme, and asks to join. Their hiring-partner network, salary claims, and free-tuition promise are not part of this loop.
 
 ## Screens
 
 | ID | screen | route / how to reach | purpose | key components | states seen |
 | --- | --- | --- | --- | --- | --- |
-| S01 | Home | / | Explain the offer and route to a conversation | header, hero panel, logo strip, proof band, service-card grid, industry list, footer | filled desktop; mobile nav collapsed |
-| S02 | Overview | /overview/ | Company story | same header and hero, breadcrumb, image-and-text split | filled |
-| S03 | Service | /evaluation-selection/ | One service in the same frame | hero, breadcrumb, heading plus side note | filled |
-| S04 | Contact | /contact/ | Capture an enquiry | blue panel, two-column fields, select, textarea, consent, pill button | empty form |
-| S05 | Footer | every public page | Wayfinding | five link columns, legal line | filled |
+| S01 | Learners | /learners | Explain the offer and route to a programme | header, two-column hero, proof row, step cards, path panels, programme cards, footer | filled desktop |
+| S02 | Programme | linked from a card | One programme in the existing catalogue | existing programme page | not re-opened in this pass |
+| S03 | Enquiry | linked from the closing ask | Ask about a place | existing contact form | not re-opened in this pass |
 
-States not seen, so not claimed: form error, form success, loading, empty search, signed-in account.
+States not seen, so not claimed: form error, form success, empty catalogue, signed-in learner, mobile menu open.
 
 ## Flows
 
 ```
-F01 Visitor asks for a conversation
-    S01 home -> header or hero button -> S04 contact -> submit
-    happy path clicks: 2
-    edge: required fields empty, consent unchecked, narrow screen uses the menu
-
-F02 Visitor opens a service
-    S01 home -> Services menu or a service card -> S03
+F01 Visitor opens a programme
+    S01 learners -> path or programme card -> S02 programme
     happy path clicks: 1
-    edge: menu is collapsed under the desktop breakpoint
+    edge: narrow screen stacks the cards
+
+F02 Visitor asks about a place
+    S01 learners -> closing link -> S03 contact
+    happy path clicks: 1
+    edge: they can also use the existing header contact link
 ```
 
 ## Components
 
 | component | variants | states | used on |
 | --- | --- | --- | --- |
-| Header | desktop row, collapsed menu | default, menu open | S01–S05 |
-| Primary button | red pill | default | S01–S04 |
-| Outline button | blue border, white fill | default | S01 service cards |
-| Hero | blue rounded panel plus a side image | filled | S01–S03 |
-| Proof band | light grey rounded row of four figures | filled | S01 |
-| Service card | white, large radius, title, outline button | filled | S01 |
-| Text field | pill, placeholder as the label | empty | S04 |
-| Select | pill | empty | S04 |
-| Consent checkbox | single line | unchecked | S04 |
-| Footer columns | heading plus stacked links | filled | S05 |
+| Header | existing site header | default | S01 |
+| Primary button | filled pill | default | S01 |
+| Secondary button | dark pill | default | S01 |
+| Hero | text column plus a panel | filled | S01 |
+| Proof row | four figures | filled | S01 |
+| Step card | white, one highlighted | filled | S01 |
+| Path panel | text side plus a colour panel with role chips | filled | S01 |
+| Programme card | kicker, title, summary, facts, learning list, button | filled | S01 |
+| Wide programme card | colour panel plus learning list and one button | filled | S01 |
 
 ## Inferred data model
 
 ```
-Enquiry  name, email, phone, organisation, topic, message, consent
-         evidence: S04 field names and the consent checkbox
-         confidence: high for the fields shown; their select options are their catalogue, not ours
+Programme  slug, title, summary, domain, level, format, duration, effort, outcomes
+           evidence: S01 cards and the existing academy catalogue
+           confidence: high; IntelliAfrica already stores this in code, not in their CMS
 
-Page     slug, title, summary, sections
-         evidence: S01–S03 share one hero frame
-         confidence: medium; this is a pattern, not a CMS schema
+Enquiry    existing lead form
+           evidence: S03 is the current contact page
+           confidence: high
 ```
 
-Relationships: one enquiry is not tied to a user account on the public form.
+Relationships: a programme belongs to one domain. An enquiry is not tied to a user account on the public form.
 
 ## Feature matrix
 
-See `features.csv`. Must: 8, should: 4, could: 2, skip: 6.
+See `features.csv`. Must: 8, should: 2, could: 0, skip: 6.
 
 ## Out of scope (cannot or should not be cloned)
 
-- Their name, logo, photographs, icons, and sentences.
-- Partner marks and any claim that IntelliAfrica holds those partnerships.
-- Award badges, client counts, retention rates, and years-in-business figures.
-- Their software catalogue, locations, and phone number.
-- Their consent wording. IntelliAfrica already has its own consent line.
+- Their name, logo, photographs, graduate posts, code graphic, and employer logos.
+- Their statistics (careers launched, hiring partners, earnings, salary change, graduate placement rate).
+- A claim that training is free or that a job is guaranteed.
+- Their application and “reserve a spot” workflow. IntelliAfrica already has an enquiry form.
+- Donor and employer marketing pages.
 
 ## Size
 
-Screens 5, flows 2, entities 2. Hard parts: none in this slice; payments, accounts, and the catalogue already exist on the IntelliAfrica site. Size: S for the marketing pattern. Rebuilding their whole practice would be XL and is not this project.
-
-## Already on the IntelliAfrica site
-
-The homepage, header, and footer already follow this frame. The live accent is still their blue and red. replica-design records that colour as a role and replaces it with IntelliAfrica’s own palette before the pattern is treated as finished. Reference screenshots stay in `replica/screens/` and are not served by the site.
+Screens 1 new, flows 2, entities 0 new. Hard parts: none beyond layout. Size: S.

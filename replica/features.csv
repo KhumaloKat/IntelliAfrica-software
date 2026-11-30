@@ -1,18 +1,17 @@
 feature,area,priority,original,clone,notes
-White header with text links and one pill button,chrome,must,yes,partial,IntelliAfrica header exists; button still uses the reference red
-Collapsed menu below the desktop breakpoint,chrome,must,yes,yes,Existing menu trigger
-Rounded blue hero with one primary action,home,must,yes,partial,Pattern is in place; colour is still the reference blue
-Side panel beside the hero,home,should,yes,partial,Uses a pattern, not their photograph
-Named practice areas without partner logos,home,must,yes,yes,Text only; logos are out of scope
-Four-part proof band without invented counts,home,should,yes,yes,Qualitative labels, not their statistics
-Service cards on a blue field with outline actions,home,must,yes,partial,Homepage cards exist
-Service page uses the same hero frame,pages,must,yes,partial,Inner pages use a full-width blue panel, not the side image
-Contact form with visible labels and consent,enquiry,must,yes,yes,IntelliAfrica form already has labels and consent; do not copy their placeholders-as-labels
-Breadcrumb under the hero,pages,could,yes,no,
-Search in the header,chrome,could,yes,no,Seen on the contact page only
-Publisher logo strip,home,skip,yes,skip,Partner marks are not ours to show
-Performance statistics,home,skip,yes,skip,Their counts are not our counts
-Award badges,home,skip,yes,skip,Unverified for IntelliAfrica
-Their photography and icons,visual,skip,yes,skip,Reference only in replica/screens
-Their sentences and product names,content,skip,yes,skip,IntelliAfrica copy stays
-Their office list and phone number,contact,skip,yes,skip,Keep the correspondence details already published for IntelliAfrica
+Two-column hero with a primary and a secondary action,learners,must,yes,yes,IntelliAfrica wording and colours
+Proof row of four figures,learners,must,yes,yes,Use catalogue facts only. Do not reuse their statistics
+Three step cards over a band,learners,must,yes,yes,
+Two path panels with role chips,learners,must,yes,yes,AI programmes and software programmes
+Wide featured programme card,learners,must,yes,yes,One per path
+Programme cards with facts and a learning list,learners,must,yes,yes,Drawn from the existing catalogue
+Card action opens the programme,learners,must,yes,yes,
+Closing ask to enquire,learners,must,yes,yes,Existing contact form
+Logo strip of hiring companies,learners,should,yes,skip,Their partners are not ours
+Quote carousel of graduates,learners,should,yes,skip,Their people and posts are not ours
+Employer marketing page,site,could,yes,skip,Outside the learners slice
+Donor marketing page,site,could,yes,skip,Outside the learners slice
+Job placement promise,offer,must,yes,skip,Not an IntelliAfrica claim
+Free tuition claim,offer,must,yes,skip,Fees are not published as free
+Salary and placement statistics,proof,must,yes,skip,Those figures belong to them
+Application checkout,enrolment,should,yes,skip,Enquiry form already exists

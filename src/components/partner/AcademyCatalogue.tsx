@@ -1,11 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import { ProgrammeCard } from "@/components/partner/ProgrammeCard";
 import {
   academyProgrammes,
   credentialFilters,
-  type AcademyProgramme,
   type CredentialFilter,
 } from "@/lib/academy-programmes";
 
@@ -15,13 +14,6 @@ const domains = ["any", ...new Set(academyProgrammes.map((item) => item.domain))
 const levels = ["any", ...new Set(academyProgrammes.map((item) => item.level))];
 const formats = ["any", ...new Set(academyProgrammes.map((item) => item.format))];
 const durations = ["any", ...new Set(academyProgrammes.map((item) => item.duration))];
-
-function credentialLine(programme: AcademyProgramme) {
-  if (programme.credentialTags.includes("vendor")) {
-    return "IntelliAfrica certificate · vendor-exam preparation";
-  }
-  return "IntelliAfrica certificate";
-}
 
 export function AcademyCatalogue() {
   const [domain, setDomain] = useState(any);
@@ -152,19 +144,7 @@ export function AcademyCatalogue() {
             <ul className="px-programme-list">
               {results.map((item) => (
                 <li key={item.slug}>
-                  <article className="px-programme">
-                    <p className="px-kicker">{item.domain}</p>
-                    <h3>
-                      <Link href={`/training/${item.slug}`}>{item.title}</Link>
-                    </h3>
-                    <p>{item.summary}</p>
-                    <ul className="px-meta">
-                      <li>{item.level}</li>
-                      <li>{item.format}</li>
-                      <li>{item.duration}</li>
-                    </ul>
-                    <p className="px-credential">{credentialLine(item)}</p>
-                  </article>
+                  <ProgrammeCard programme={item} />
                 </li>
               ))}
             </ul>

@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["@prisma/client", "bcryptjs"],
   async redirects() {
     return [
-      { source: "/services", destination: "/consulting", permanent: false },
+      { source: "/software-development", destination: "/learners", permanent: false },
       { source: "/projects", destination: "/about", permanent: false },
       { source: "/sectors", destination: "/industries", permanent: false },
       { source: "/tenders", destination: "/contact", permanent: false },

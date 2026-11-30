@@ -10,6 +10,7 @@ import "@/styles/vendor-platforms.css";
 import "@/styles/forms.css";
 import "@/styles/institute.css";
 import "@/styles/partner.css";
+import "@/styles/showcase.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(metadataBaseUrl()),
