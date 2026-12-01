@@ -54,8 +54,17 @@ main#main {
   -webkit-backdrop-filter: blur(28px) saturate(1.8);
 }
 
+.px-header.is-open {
+  background: #fbf3e6;
+  border-bottom-color: #e4eeeb;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
 .px-header.is-open::before {
-  background: rgba(255, 255, 255, 0.94);
+  background: #fbf3e6;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -749,6 +758,7 @@ main#main {
   .px-header.is-open .px-nav {
     display: flex;
     flex: 1 0 100%;
+    background: #fbf3e6;
   }
 
   .px-nav ul {
@@ -796,7 +806,7 @@ main#main {
   }
 }
 
-@media (max-width: 280px) {
+@media (max-width: 900px) {
   .px-header-actions .px-portal,
   .px-header-actions form {
     display: none;
@@ -805,6 +815,7 @@ main#main {
   .px-nav .px-portal-menu {
     display: inline-flex;
     margin-top: 8px;
+    width: 100%;
   }
 }
 

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { InstituteFooter } from "@/components/institute/InstituteFooter";
 import { OfferArt } from "@/components/partner/OfferArt";
+import { StackOrbit } from "@/components/partner/StackOrbit";
 import { academyProgrammes } from "@/lib/academy-programmes";
 
 const tabs = [
@@ -74,18 +75,6 @@ const specialties = [
   },
 ] as const;
 
-const tiles = [
-  { name: "TypeScript", mark: "TS", left: "74%", top: "34%" },
-  { name: "React", mark: "Re", left: "48%", top: "18%" },
-  { name: "Python", mark: "Py", left: "22%", top: "30%" },
-  { name: "SQL", mark: "SQL", left: "12%", top: "58%" },
-  { name: "Git", mark: "Git", left: "33%", top: "68%" },
-  { name: "APIs", mark: "API", left: "56%", top: "62%" },
-  { name: "Cloud", mark: "Cl", left: "70%", top: "72%" },
-  { name: "Testing", mark: "QA", left: "86%", top: "50%" },
-  { name: "Next.js", mark: "Nx", left: "62%", top: "40%" },
-];
-
 const marks = [
   {
     title: "Provider certificate",
@@ -155,7 +144,6 @@ export function PartnerHome() {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("programme");
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [hot, setHot] = useState<string | null>("React");
   const active = tabs.find((item) => item.id === tab) ?? tabs[0];
   const count = academyProgrammes.length;
 
@@ -172,24 +160,26 @@ export function PartnerHome() {
       <section className="sv-hero">
         <div className="sv-stars" aria-hidden="true" />
         <div className="sv-stars sv-stars-far" aria-hidden="true" />
-        <div className="sv-mark" aria-hidden="true">
-          <span className="sv-ring" />
-          <span className="sv-ring sv-ring-2" />
-          <img className="sv-figure-logo" src="/institute/logo-glow.png" alt="" />
-          <span className="sv-chip sv-chip-code">{"</>"}</span>
-          <span className="sv-chip sv-chip-cloud">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.5 3.5 0 0 0 7 18z" />
-            </svg>
-          </span>
-          <span className="sv-chip sv-chip-cpu">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="7" y="7" width="10" height="10" rx="2" />
-              <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
-            </svg>
-          </span>
+        <div className="sv-hero-pair">
+          <div className="sv-mark" aria-hidden="true">
+            <span className="sv-ring" />
+            <span className="sv-ring sv-ring-2" />
+            <img className="sv-figure-logo" src="/institute/logo-glow.png" alt="" />
+            <span className="sv-chip sv-chip-code">{"</>"}</span>
+            <span className="sv-chip sv-chip-cloud">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.5A3.5 3.5 0 0 0 7 18z" />
+              </svg>
+            </span>
+            <span className="sv-chip sv-chip-cpu">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="7" width="10" height="10" rx="2" />
+                <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+              </svg>
+            </span>
+          </div>
+          <img className="sv-figure-person" src="/institute/hero-learner.png" alt="" />
         </div>
-        <img className="sv-figure-person" src="/institute/hero-learner.png" alt="" />
         <div className="px-wrap sv-hero-bottom">
           <div className="sv-hero-grid">
             <div>
@@ -294,24 +284,7 @@ export function PartnerHome() {
           <p className="sv-kicker sv-center">Tools the programmes use</p>
           <h2 id="stack-title">A working stack.</h2>
           <p>Names of tools practised in the catalogue. They are not partnership marks.</p>
-          <div className="sv-sky">
-            <svg viewBox="0 0 1200 280" aria-hidden="true">
-              <path d="M40,40 Q600,210 1160,40" fill="none" stroke="rgba(255,255,255,0.28)" strokeDasharray="2 8" />
-            </svg>
-            {tiles.map((tile) => (
-              <button
-                key={tile.name}
-                type="button"
-                className={hot === tile.name ? "is-hot" : ""}
-                style={{ left: tile.left, top: tile.top }}
-                onMouseEnter={() => setHot(tile.name)}
-                onFocus={() => setHot(tile.name)}
-              >
-                <span>{tile.mark}</span>
-                <em>{tile.name}</em>
-              </button>
-            ))}
-          </div>
+          <StackOrbit />
           <Link href="/training">See the programmes →</Link>
         </div>
       </section>

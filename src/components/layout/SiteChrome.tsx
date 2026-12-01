@@ -14,10 +14,15 @@ export function SiteChrome({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isAdmin = pathname.startsWith("/admin");
+  const isWorkspace = pathname.startsWith("/admin") || pathname.startsWith("/student");
 
-  if (isAdmin) {
-    return (<><ThemeSync />{children}</>);
+  if (isWorkspace) {
+    return (
+      <>
+        <ThemeSync />
+        {children}
+      </>
+    );
   }
 
   return (

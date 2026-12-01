@@ -9,21 +9,14 @@ import { site } from "@/lib/data";
 const NAV = [
   { href: "/admin/dashboard", label: "Dashboard", icon: "fa-th-large" },
   { href: "/admin/courses", label: "Courses", icon: "fa-graduation-cap" },
-  { href: "/admin/learning-paths", label: "Learning paths", icon: "fa-road" },
   { href: "/admin/students", label: "Students", icon: "fa-users" },
   { href: "/admin/enrollments", label: "Enrollments", icon: "fa-id-card" },
   { href: "/admin/enrollment-requests", label: "Requests", icon: "fa-clipboard" },
   { href: "/admin/messages", label: "Messages", icon: "fa-envelope" },
   { href: "/admin/leads", label: "Leads", icon: "fa-filter" },
   { href: "/admin/schedule", label: "Schedule", icon: "fa-calendar" },
-  { href: "/admin/delivery", label: "Learner delivery", icon: "fa-comments" },
-  { href: "/admin/registrations", label: "Registrations", icon: "fa-ticket" },
-  { href: "/instructor", label: "Attendance", icon: "fa-check-square" },
   { href: "/admin/assessments", label: "Assessments", icon: "fa-pencil" },
   { href: "/admin/awards", label: "Awards", icon: "fa-certificate" },
-  { href: "/admin/staff", label: "Instructors", icon: "fa-user" },
-  { href: "/admin/employers", label: "Employers", icon: "fa-building" },
-  { href: "/admin/sage", label: "Sage", icon: "fa-link" },
   { href: "/admin/team", label: "Team", icon: "fa-sitemap" },
 ];
 

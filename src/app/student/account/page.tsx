@@ -14,35 +14,38 @@ export default async function StudentAccountPage() {
   const session = await requireStudent();
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
-    select: { name: true, email: true, isEmailVerified: true, role: true, image: true },
+    select: { name: true, email: true, isEmailVerified: true, image: true },
   });
+
+  const name = user?.name ?? session.user.name ?? "";
+  const email = user?.email ?? session.user.email ?? "";
 
   return (
     <section className="lp-dash">
+      <header className="lp-welcome">
+        <p className="lp-hello">Your account</p>
+        <p className="lp-lead">This is the profile used for your IntelliAfrica learner record.</p>
+      </header>
       <div className="lp-panel student-summary-panel">
-            <div className="student-summary-copy">
-              <h3>Your account</h3>
-              <p>
-                <strong>Name:</strong> {user?.name ?? session.user.name}
-              </p>
-              <p>
-                <strong>Email:</strong> {user?.email ?? session.user.email}
-              </p>
-              <p>
-                <strong>Role:</strong> Student
-              </p>
-              <p>
-                <span
-                  className={`verify-status-badge ${user?.isEmailVerified ? "is-verified" : "is-pending"}`}
-                >
-                  {user?.isEmailVerified ? "Email verified" : "Email not verified"}
-                </span>
-              </p>
-            </div>
-            <ProfilePhotoField
-              image={user?.image ?? null}
-              name={user?.name ?? session.user.name ?? ""}
-            />
+        <div className="student-summary-copy">
+          <p>
+            <strong>Name</strong>
+            <span>{name || "—"}</span>
+          </p>
+          <p>
+            <strong>Email</strong>
+            <span>{email || "—"}</span>
+          </p>
+          <p>
+            <strong>Email status</strong>
+            <span>
+              {user?.isEmailVerified
+                ? "Confirmed"
+                : "Not confirmed yet. You can still use the portal. We may ask you to confirm this address later."}
+            </span>
+          </p>
+        </div>
+        <ProfilePhotoField image={user?.image ?? null} name={name} />
       </div>
     </section>
   );

@@ -1,48 +1,54 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { logoutAction } from "@/lib/auth/actions";
 
-const sections = [
-  { href: "/student/dashboard#programme", label: "Programme" },
-  { href: "/student/dashboard#modules", label: "Modules" },
-  { href: "/student/dashboard#assessments", label: "Assessments" },
-  { href: "/student/dashboard#certificate", label: "Certificate" },
-  { href: "/student/dashboard#capstone", label: "Capstone" },
-  { href: "/student/dashboard#calendar", label: "Calendar" },
-  { href: "/student/dashboard#week", label: "Weekly plan" },
-  { href: "/student/dashboard#mentor", label: "Mentor feedback" },
+const nav = [
+  { href: "/student/dashboard", label: "Home", match: (path: string) => path === "/student/dashboard" },
+  { href: "/student/account", label: "Account", match: (path: string) => path.startsWith("/student/account") },
 ];
 
 export function LearnerShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const demo = useSearchParams().get("demo") === "1";
-  const onDashboard = pathname === "/student/dashboard";
 
   return (
-    <div className="lp-shell">
-      <nav className="lp-side" aria-label="Learner">
-        <p className="lp-side-kicker">Learner portal</p>
-        <Link href="/student/dashboard" aria-current={onDashboard && !demo ? "page" : undefined}>
-          Overview
+    <div className="lp-app">
+      <a className="ia-skip" href="#learner-main">
+        Skip to content
+      </a>
+      <header className="lp-top">
+        <Link href="/student/dashboard" className="lp-brand">
+          <img src="/intelliafrica-logo.png" alt="" />
+          <span>IntelliAfrica</span>
         </Link>
-        {sections.map((item) => {
-          const [path, hash] = item.href.split("#");
-          const href = `${path}${demo ? "?demo=1" : ""}${hash ? `#${hash}` : ""}`;
-          return (
-            <Link key={item.href} href={href}>
+        <p className="lp-top-label">Learner portal</p>
+        <div className="lp-top-actions">
+          <Link href="/learners">Browse programmes</Link>
+          <form action={logoutAction}>
+            <button type="submit">Sign out</button>
+          </form>
+        </div>
+      </header>
+      <div className="lp-shell">
+        <nav className="lp-side" aria-label="Learner">
+          {nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={item.match(pathname) ? "page" : undefined}
+            >
               {item.label}
             </Link>
-          );
-        })}
-        <Link href="/student/account" aria-current={pathname.startsWith("/student/account") ? "page" : undefined}>
-          Account
-        </Link>
-        <Link className="lp-side-demo" href={demo ? "/student/dashboard" : "/student/dashboard?demo=1"}>
-          {demo ? "My record" : "Sample layout"}
-        </Link>
-      </nav>
-      <div className="lp-content">{children}</div>
+          ))}
+          {pathname.startsWith("/student/courses") ? (
+            <Link href="/student/dashboard">Back to home</Link>
+          ) : null}
+        </nav>
+        <div className="lp-content" id="learner-main">
+          {children}
+        </div>
+      </div>
     </div>
   );
 }

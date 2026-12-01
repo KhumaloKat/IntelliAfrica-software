@@ -32,9 +32,9 @@ export default async function AdminDashboardPage() {
   const firstName = user.name.split(/\s+/).filter(Boolean)[0] || "Admin";
   const now = new Date();
   const funnel = [
-    { label: "New", value: stats.trainingRequestsNew, tone: "blue" },
-    { label: "Contacted", value: stats.trainingRequestsContacted, tone: "blue" },
-    { label: "Quoted", value: stats.trainingRequestsQuoted, tone: "orange" },
+    { label: "New", value: stats.trainingRequestsNew, tone: "teal" },
+    { label: "Contacted", value: stats.trainingRequestsContacted, tone: "teal" },
+    { label: "Quoted", value: stats.trainingRequestsQuoted, tone: "gold" },
     { label: "Approved", value: stats.trainingRequestsApproved, tone: "green" },
     { label: "Rejected", value: stats.trainingRequestsRejected, tone: "red" },
   ];

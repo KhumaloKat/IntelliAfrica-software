@@ -138,6 +138,12 @@
 .sv-chip-cloud { right: -6%; top: 4%; animation-delay: -2.2s; }
 .sv-chip-cpu { left: 16%; bottom: 6%; animation-delay: -3.4s; }
 
+.sv-hero-pair {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .sv-figure-person {
   position: absolute;
   z-index: 2;
@@ -158,7 +164,9 @@
 }
 
 .sv-hero .px-wrap {
-  width: min(1180px, calc(100% - clamp(72px, 10vw, 160px)));
+  width: min(1180px, calc(100% - 48px));
+  margin-left: clamp(28px, 3.5vw, 48px);
+  margin-right: auto;
 }
 
 .sv-hero-grid {
@@ -543,66 +551,95 @@
 
 .sv-sky {
   position: relative;
-  height: 340px;
-  margin-top: 10px;
+  height: 300px;
+  margin: 20px 0 8px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
 }
 
 .sv-sky svg {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 70px;
+  inset: 8px 0 24px;
   width: 100%;
-  height: 220px;
+  height: auto;
+  pointer-events: none;
+}
+
+.sv-sky-link {
+  position: absolute;
+  left: 50%;
+  top: 54px;
+  z-index: 2;
+  width: 1px;
+  height: 92px;
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .sv-sky button {
   position: absolute;
-  display: grid;
-  place-items: center;
-  width: 74px;
-  height: 74px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  top: 40%;
+  left: 50%;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 10px;
-  background: rgba(7, 21, 37, 0.72);
+  background: rgba(7, 21, 37, 0.78);
   color: #fff;
   font: inherit;
-  font-weight: 800;
   cursor: pointer;
-  animation: sv-float 6s ease-in-out infinite;
-  animation-delay: calc(var(--n, 0) * -0.4s);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  transform: translate(-50%, -50%);
+  transition: width 0.35s ease, background 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform, left, top, opacity;
 }
 
-.sv-sky button:nth-child(3n) { animation-delay: -1.2s; }
-.sv-sky button:nth-child(3n + 1) { animation-delay: -2.4s; }
-
-.sv-sky em {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: #e7f6f1;
-  color: #0c2340;
-  font-size: 12px;
-  font-style: normal;
+.sv-tile-mark {
+  flex: 0 0 auto;
+  font-size: 15px;
   font-weight: 800;
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(4px);
+  letter-spacing: -0.04em;
 }
 
-.sv-sky button.is-hot,
-.sv-sky button:hover,
-.sv-sky button:focus-visible {
-  outline: 1px solid #e3a23a;
-  background: #0c2340;
+.sv-tile-copy {
+  display: none;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.15;
 }
 
-.sv-sky button.is-hot em,
-.sv-sky button:hover em,
-.sv-sky button:focus-visible em {
-  opacity: 1;
-  transform: none;
+.sv-tile-copy b {
+  display: block;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.sv-tile-copy small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(231, 246, 241, 0.72);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sv-sky button.is-hot {
+  width: 168px;
+  outline: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(8, 24, 44, 0.94);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.sv-sky button.is-hot .sv-tile-copy {
+  display: block;
 }
 
 .sv-stack .px-wrap > a {
@@ -795,50 +832,176 @@
   }
 
   .sv-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     min-height: auto;
-    padding-top: 48px;
+    padding: 80px 0 28px;
   }
 
-  .sv-mark {
-    left: auto;
-    right: 0;
-    top: 8px;
-    width: 168px;
+  .sv-hero-pair {
+    position: relative;
+    inset: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 210px;
+    margin-bottom: 8px;
   }
 
   .sv-chip {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    font-size: 12px;
+    display: none;
+  }
+
+  .sv-mark {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: min(150px, 42vw);
+    aspect-ratio: 1;
+    z-index: 1;
+  }
+
+  .sv-figure-logo {
+    left: 10%;
+    top: 10%;
+    width: 80%;
   }
 
   .sv-figure-person {
-    height: 210px;
-    max-width: 46%;
-    right: -8px;
+    position: relative;
+    z-index: 2;
+    right: auto;
+    left: auto;
+    top: auto;
     bottom: auto;
-    top: 36px;
+    width: min(168px, 46vw);
+    height: auto;
+    max-width: 168px;
+    margin: 0;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.28));
+  }
+
+  .sv-hero .px-wrap {
+    width: calc(100% - 32px);
+    margin: 0 16px;
+  }
+
+  .sv-hero-bottom {
+    padding-bottom: 20px;
+  }
+
+  .sv-hero h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .sv-hero h1 span {
+    white-space: normal;
+  }
+
+  .sv-hero-copy p {
+    max-width: none;
   }
 
   .sv-hero-grid,
   .sv-panel,
   .sv-spec article,
   .sv-work article,
-  .sv-numbers > .px-wrap > div,
   .sv-marks > .px-wrap > div,
   .sv-tabs,
   .sv-panel ul {
     grid-template-columns: 1fr;
   }
 
+  .sv-numbers > .px-wrap > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .sv-numbers p {
+    padding: 0 6px;
+  }
+
+  .sv-numbers strong {
+    font-size: clamp(28px, 8vw, 40px);
+  }
+
+  .sv-numbers span {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .sv-sky {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    height: auto;
+    margin: 24px 0 8px;
+    mask-image: none;
+  }
+
+  .sv-sky svg,
+  .sv-sky-link,
+  .sv-sky button[data-loop="1"] {
+    display: none;
+  }
+
+  .sv-sky button {
+    position: static;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    min-height: 76px;
+    padding: 10px 8px;
+    transform: none !important;
+    opacity: 1 !important;
+    flex-direction: column;
+  }
+
+  .sv-sky .sv-tile-copy {
+    display: block;
+    text-align: center;
+  }
+
+  .sv-sky button.is-hot {
+    width: 100%;
+  }
+
   .sv-trust {
     align-items: flex-start;
     flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .sv-trust p {
+    max-width: none;
+  }
+
+  .sv-trust ul {
+    gap: 10px 18px;
+  }
+
+  .sv-trust li {
+    font-size: 17px;
+  }
+
+  .sv-trust li:nth-child(3) {
+    font-size: 13px;
   }
 
   .sv-hero-copy .sv-cta {
     width: 100%;
+  }
+
+  .sv-next {
+    padding: 48px 0 40px;
   }
 
   .sv-slider {
