@@ -220,8 +220,8 @@ export function PartnerHome() {
               <span>or a closed cohort</span>
             </h2>
             <p className="sv-lead">
-              A published programme, advice on a technology decision, or training for a named group. Three defined
-              routes. One catalogue.
+              A published programme, advice on a technology decision, or training for a named group.
+              <span>Three defined routes. One catalogue.</span>
             </p>
           </div>
           <div className="sv-tabs" role="tablist">
@@ -232,15 +232,17 @@ export function PartnerHome() {
             ))}
           </div>
           <div className="sv-panel" key={active.id}>
-            <div>
+            <div className="sv-panel-copy">
               <h3>{active.title}</h3>
               <p>{active.text}</p>
-              <p className="sv-best">Best for</p>
-              <ul>
-                {active.best.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <div className="sv-best-block">
+                <p className="sv-best">Best for</p>
+                <ul>
+                  {active.best.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
               <Link href={active.href}>
                 {active.cta} <span aria-hidden="true">→</span>
               </Link>
@@ -307,16 +309,16 @@ export function PartnerHome() {
             ←
           </button>
           <div className="sv-slider-view">
-            <div className="sv-slider-track" style={{ transform: `translateX(calc(11% - ${slide} * 78%))` }}>
+            <div className="sv-slider-track" style={{ transform: `translateX(calc(6% - ${slide} * 88%))` }}>
               {academyProgrammes.map((item, index) => (
                 <article key={item.slug} className={index === slide ? "is-on" : ""}>
                   <div className="sv-photo">
                     <OfferArt scene={item.slug} />
                   </div>
-                  <div>
-                    <p>{item.domain}</p>
+                  <div className="sv-work-copy">
+                    <p className="sv-work-kicker">{item.domain}</p>
                     <h3>{item.title}</h3>
-                    <p>{item.summary}</p>
+                    <p className="sv-work-summary">{item.summary}</p>
                     <ul>
                       <li>{item.duration}</li>
                       <li>{item.format}</li>
