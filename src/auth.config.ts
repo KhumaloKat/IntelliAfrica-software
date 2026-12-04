@@ -1,12 +1,13 @@
 import type { NextAuthConfig } from "next-auth";
+import { getAuthSecret } from "@/lib/auth/secret";
 
 export const authConfig = {
+  trustHost: true,
   secret:
-    process.env.AUTH_SECRET ||
+    getAuthSecret() ||
     (process.env.NODE_ENV !== "production"
       ? "dev-only-intelli-africa-auth-secret"
       : undefined),
-  trustHost: true,
   session: { strategy: "jwt" },
   pages: {
     signIn: "/login",

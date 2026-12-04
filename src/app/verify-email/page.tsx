@@ -1,5 +1,6 @@
 import { VerifyEmailForm } from "@/components/auth/VerifyEmailForm";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { readDevOtp } from "@/lib/auth/verification-actions";
 import { site } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,7 @@ export default async function VerifyEmailPage({
   searchParams: Promise<{ email?: string; callbackUrl?: string; mail?: string }>;
 }) {
   const { email, callbackUrl, mail } = await searchParams;
+  const devOtp = await readDevOtp();
 
   return (
     <AuthShell
@@ -26,6 +28,7 @@ export default async function VerifyEmailPage({
         email={email?.trim().toLowerCase() ?? ""}
         callbackUrl={callbackUrl}
         mailFailed={mail === "0"}
+        devOtp={devOtp}
       />
     </AuthShell>
   );

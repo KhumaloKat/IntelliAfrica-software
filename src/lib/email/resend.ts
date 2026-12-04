@@ -4,40 +4,89 @@ import { Resend } from "resend";
 
 export type ResendSendResult = { ok: true } | { ok: false; reason: string };
 
+const VERIFIED_MAIL_DOMAIN = "intelli-africa.com";
+const DEFAULT_FROM = `IntelliAfrica Academy <noreply@${VERIFIED_MAIL_DOMAIN}>`;
+
+function cleanEnv(value: string | undefined) {
+  return (value ?? "").trim().replace(/^['"]+|['"]+$/g, "").trim();
+}
+
+function firstEnv(...keys: string[]) {
+  for (const key of keys) {
+    const value = cleanEnv(process.env[key]);
+    if (value) {
+      return value;
+    }
+  }
+  return "";
+}
+
+function extractEmail(from: string) {
+  const angled = from.match(/<([^>]+)>/);
+  return (angled?.[1] ?? from).trim();
+}
+
+function mailDomain(email: string) {
+  return email.split("@").at(-1)?.replace(/>/g, "").trim().toLowerCase() ?? "";
+}
+
+function normalizeFrom(from: string) {
+  if (!from) {
+    return DEFAULT_FROM;
+  }
+  const email = extractEmail(from);
+  if (mailDomain(email) === VERIFIED_MAIL_DOMAIN) {
+    return from.includes("<") ? from : `IntelliAfrica Academy <${email}>`;
+  }
+  return DEFAULT_FROM;
+}
+
 function getResendConfig() {
+  const apiKey = firstEnv("RESEND_API_KEY");
+  const from = normalizeFrom(firstEnv("RESEND_FROM", "EMAIL_FROM", "MAIL_FROM", "FROM"));
   return {
-    apiKey: process.env.RESEND_API_KEY?.trim() ?? "",
-    from: process.env.RESEND_FROM?.trim() ?? "",
-    to: process.env.CONTACT_TO_EMAIL?.trim() ?? "",
+    apiKey,
+    from,
+    to: firstEnv("CONTACT_TO_EMAIL", "CONTACT_EMAIL", "CONTACT_TO"),
   };
 }
 
 export function missingResendConfig() {
-  const { apiKey } = getResendConfig();
-  if (!apiKey) {
-    return "Missing RESEND_API_KEY.";
+  if (getResendConfig().apiKey) {
+    return "";
   }
-  return "";
+  return "Email sending is not configured on this server.";
 }
 
 export function isResendConfigured() {
-  return !missingResendConfig();
+  return Boolean(getResendConfig().apiKey);
+}
+
+export function isOtpEmailConfigured() {
+  return isResendConfigured();
 }
 
 export function isContactEmailConfigured() {
-  const { apiKey, to } = getResendConfig();
-  return Boolean(apiKey && to);
+  const { to } = getResendConfig();
+  return isResendConfigured() && Boolean(to);
 }
 
 export function missingContactEmailConfig() {
-  const { apiKey, to } = getResendConfig();
-  if (!apiKey) {
-    return "Missing RESEND_API_KEY.";
+  if (!isResendConfigured()) {
+    return "Email sending is not configured on this server.";
   }
-  if (!to) {
-    return "Missing CONTACT_TO_EMAIL.";
+  if (!getResendConfig().to) {
+    return "No contact inbox is set.";
   }
   return "";
+}
+
+function publicResendReason(message: string) {
+  const text = message.trim();
+  if (/not verified/i.test(text) || /testing emails/i.test(text)) {
+    return "Resend rejected the From address. Send from an address at intelli-africa.com (for example noreply@intelli-africa.com), not a subdomain or Gmail.";
+  }
+  return text || "Could not send the email.";
 }
 
 function escapeHtml(value: string) {
@@ -48,7 +97,7 @@ function escapeHtml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
-async function sendResendEmail({
+async function sendMail({
   to,
   subject,
   text,
@@ -62,30 +111,56 @@ async function sendResendEmail({
   replyTo?: string;
 }): Promise<ResendSendResult> {
   const { apiKey, from } = getResendConfig();
-  if (!apiKey || !from) {
-    return { ok: false, reason: "Resend is not configured." };
+  if (!apiKey) {
+    return { ok: false, reason: "Email sending is not configured on this server." };
+  }
+  if (!to) {
+    return { ok: false, reason: "No recipient address is set." };
   }
 
+  const sender = from || DEFAULT_FROM;
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from,
-      to,
+      from: sender,
+      to: [to],
+      ...(replyTo ? { replyTo } : {}),
       subject,
       text,
-      html,
-      replyTo,
+      html: html ?? `<p>${escapeHtml(text).replace(/\n/g, "<br />")}</p>`,
     });
-
     if (error) {
-      console.error("[resend]", error);
-      return { ok: false, reason: error.message };
+      const fromDomain = sender.split("@").at(-1)?.replace(">", "") ?? "";
+      console.error("[resend]", { fromDomain, error });
+      return { ok: false, reason: publicResendReason(error.message) };
     }
     return { ok: true };
   } catch (error) {
     console.error("[resend]", error);
     return { ok: false, reason: "Could not send the email." };
   }
+}
+
+export async function sendResendEmail(input: {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+  replyTo?: string;
+}) {
+  return sendMail(input);
+}
+
+export async function sendPlainEmail({
+  to,
+  subject,
+  text,
+}: {
+  to: string;
+  subject: string;
+  text: string;
+}): Promise<ResendSendResult> {
+  return sendMail({ to, subject, text });
 }
 
 export async function sendContactEmail({
@@ -101,10 +176,10 @@ export async function sendContactEmail({
 }): Promise<ResendSendResult> {
   const { to } = getResendConfig();
   if (!to) {
-    return { ok: false, reason: "CONTACT_TO_EMAIL is not configured." };
+    return { ok: false, reason: "No contact inbox is set." };
   }
 
-  return sendResendEmail({
+  return sendMail({
     to,
     replyTo: email,
     subject: `[IntelliAfrica] ${subject}`,
@@ -125,18 +200,6 @@ export async function sendContactEmail({
   });
 }
 
-export async function sendPlainEmail({
-  to,
-  subject,
-  text,
-}: {
-  to: string;
-  subject: string;
-  text: string;
-}): Promise<ResendSendResult> {
-  return sendResendEmail({ to, subject, text });
-}
-
 export async function sendOtpEmail({
   to,
   fullName,
@@ -148,35 +211,54 @@ export async function sendOtpEmail({
   otpCode: string;
   purpose: "verify" | "reset";
 }): Promise<ResendSendResult> {
-  const isVerify = purpose === "verify";
-  const subject = isVerify
+  return sendAccountOtpEmail({
+    fullName,
+    email: to,
+    otpCode,
+    purpose,
+  });
+}
+
+export async function sendAccountOtpEmail({
+  fullName,
+  email,
+  otpCode,
+  purpose,
+}: {
+  fullName: string;
+  email: string;
+  otpCode: string;
+  purpose: "verify" | "reset";
+}): Promise<ResendSendResult> {
+  const verifying = purpose === "verify";
+  const subject = verifying
     ? "Your IntelliAfrica verification code"
     : "Your IntelliAfrica password reset code";
-  const intro = isVerify
+  const intro = verifying
     ? "Use this code to verify your IntelliAfrica account."
     : "Use this code to reset your IntelliAfrica password.";
-  const text = [
-    `Hi ${fullName},`,
-    "",
-    intro,
-    "",
-    `Your code is: ${otpCode}`,
-    "",
-    "This code expires shortly. If you did not request it, you can ignore this email.",
-    "",
-    "IntelliAfrica",
-  ].join("\n");
+  const name = fullName.trim() || "there";
 
-  return sendResendEmail({
-    to,
+  return sendMail({
+    to: email,
     subject,
-    text,
+    text: [
+      `Hello ${name},`,
+      "",
+      intro,
+      "",
+      otpCode,
+      "",
+      "This code expires in 10 minutes.",
+      "",
+      "If you did not ask for this, you can ignore the email.",
+    ].join("\n"),
     html: `
-      <p>Hi ${escapeHtml(fullName)},</p>
+      <p>Hello ${escapeHtml(name)},</p>
       <p>${escapeHtml(intro)}</p>
-      <p style="font-size:28px;font-weight:700;letter-spacing:0.12em">${escapeHtml(otpCode)}</p>
-      <p>This code expires shortly. If you did not request it, you can ignore this email.</p>
-      <p>IntelliAfrica</p>
+      <p style="font-size:28px;letter-spacing:6px;font-weight:700;">${escapeHtml(otpCode)}</p>
+      <p>This code expires in 10 minutes.</p>
+      <p>If you did not ask for this, you can ignore the email.</p>
     `,
   });
 }
@@ -186,7 +268,7 @@ export async function sendTrainingRequestAlert(
 ): Promise<ResendSendResult> {
   const { to } = getResendConfig();
   if (!to) {
-    return { ok: false, reason: "CONTACT_TO_EMAIL is not configured." };
+    return { ok: false, reason: "No contact inbox is set." };
   }
 
   const rows = [
@@ -214,9 +296,9 @@ export async function sendTrainingRequestAlert(
     params.message || "—",
   ].join("\n");
 
-  return sendResendEmail({
+  return sendMail({
     to,
-    replyTo: params.email || undefined,
+    ...(params.email ? { replyTo: params.email } : {}),
     subject: `[IntelliAfrica] Training request: ${params.course_title || "Course"}`,
     text,
     html: `
@@ -250,37 +332,29 @@ export async function sendQuoteEmail({
   currency: string;
   message?: string | null;
 }): Promise<ResendSendResult> {
-  const text = [
-    `Hi ${fullName},`,
-    "",
-    `Here is a quotation for ${courseTitle}.`,
-    "",
-    `Amount: ${amount} ${currency}`,
-    message ? "" : null,
-    message || null,
-    "",
-    "Reply to this email if you have questions.",
-    "",
-    "IntelliAfrica",
-  ]
-    .filter((line) => line !== null)
-    .join("\n");
+  const name = fullName.trim() || "there";
+  const quoteLine = `${amount} ${currency}`.trim();
+  const note = message?.trim() ?? "";
 
-  return sendResendEmail({
+  return sendMail({
     to,
-    subject: `Quotation for ${courseTitle}`,
-    text,
+    subject: `[IntelliAfrica] Quote for ${courseTitle}`,
+    text: [
+      `Hello ${name},`,
+      "",
+      `Here is a quote for ${courseTitle}: ${quoteLine}.`,
+      note ? "" : null,
+      note || null,
+      "",
+      "This quote is from IntelliAfrica Academy.",
+    ]
+      .filter((line) => line !== null)
+      .join("\n"),
     html: `
-      <p>Hi ${escapeHtml(fullName)},</p>
-      <p>Here is a quotation for <strong>${escapeHtml(courseTitle)}</strong>.</p>
-      <p><strong>Amount:</strong> ${escapeHtml(amount)} ${escapeHtml(currency)}</p>
-      ${
-        message
-          ? `<p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>`
-          : ""
-      }
-      <p>Reply to this email if you have questions.</p>
-      <p>IntelliAfrica</p>
+      <p>Hello ${escapeHtml(name)},</p>
+      <p>Here is a quote for <strong>${escapeHtml(courseTitle)}</strong>: ${escapeHtml(quoteLine)}.</p>
+      ${note ? `<p>${escapeHtml(note).replace(/\n/g, "<br />")}</p>` : ""}
+      <p>This quote is from IntelliAfrica Academy.</p>
     `,
   });
 }

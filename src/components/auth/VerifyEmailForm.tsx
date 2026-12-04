@@ -15,10 +15,12 @@ export function VerifyEmailForm({
   email,
   callbackUrl,
   mailFailed,
+  devOtp,
 }: {
   email: string;
   callbackUrl?: string;
   mailFailed?: boolean;
+  devOtp?: string;
 }) {
   const [verifyState, verifyAction, verifying] = useActionState(verifyEmailAction, initial);
   const [resendState, resendAction, resending] = useActionState(
@@ -34,9 +36,16 @@ export function VerifyEmailForm({
           Enter the 6-digit code we emailed to <strong>{email || "your email"}</strong>.
           Check spam if it is not in your inbox.
         </p>
-        {mailFailed ? (
+        {mailFailed && !devOtp ? (
           <p className="auth-form-error" role="alert">
-            We could not send that email just now. Use Resend code, or try again shortly.
+            We could not email that code. Tap Resend code and the exact reason will show under
+            the button.
+          </p>
+        ) : null}
+        {devOtp ? (
+          <p className="auth-form-success" role="status">
+            This local app is not using the online Resend keys. Your verification code is{" "}
+            <strong>{devOtp}</strong>.
           </p>
         ) : null}
         <input type="hidden" name="email" value={email} />
@@ -51,14 +60,12 @@ export function VerifyEmailForm({
           {verifying ? "Verifying..." : "Verify email"}
         </button>
       </form>
-      <form className="ge-form" action={resendAction}>
+      <form className="ge-form auth-resend-form" action={resendAction}>
         <input type="hidden" name="email" value={email} />
-        <p className="auth-form-copy">
-          Didn&apos;t receive it?{" "}
-          <button type="submit" className="auth-text-button" disabled={resending || !email}>
-            {resending ? "Sending..." : "Resend code"}
-          </button>
-        </p>
+        <p className="auth-form-copy">Didn&apos;t receive it?</p>
+        <button type="submit" className="auth-text-button" disabled={resending || !email}>
+          {resending ? "Sending..." : "Resend code"}
+        </button>
         {resendState.error ? (
           <p className="auth-form-error" role="alert">
             {resendState.error}

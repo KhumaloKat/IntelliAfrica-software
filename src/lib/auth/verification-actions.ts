@@ -1,6 +1,7 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { signIn } from "@/auth";
 import {
@@ -15,7 +16,7 @@ import {
 } from "@/lib/auth/otp";
 import { passwordSchema } from "@/lib/auth/password-policy";
 import { prisma } from "@/lib/db";
-import { isOtpEmailConfigured } from "@/lib/email/config";
+import { isOtpEmailConfigured } from "@/lib/email/resend";
 import { sendPasswordResetOtp, sendVerificationOtp } from "@/lib/email/otp-mail";
 import { fulfillApprovedPendingEnrollmentRequests } from "@/lib/enrollment-requests/fulfill";
 
@@ -36,6 +37,46 @@ function normalizeOtp(value: FormDataEntryValue | null) {
   return typeof value === "string" ? value.replace(/\s+/g, "") : "";
 }
 
+const DEV_OTP_COOKIE = "ia_dev_otp";
+
+async function rememberDevOtp(otp: string) {
+  if (process.env.NODE_ENV === "production") {
+    return;
+  }
+  try {
+    const jar = await cookies();
+    jar.set(DEV_OTP_COOKIE, otp, {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+      maxAge: Math.floor(OTP_TTL_MS / 1000),
+    });
+  } catch (error) {
+    console.error("[verify-email] could not store local code", error);
+  }
+}
+
+async function clearDevOtp() {
+  try {
+    const jar = await cookies();
+    jar.delete(DEV_OTP_COOKIE);
+  } catch {
+    /* ignore */
+  }
+}
+
+export async function readDevOtp() {
+  if (process.env.NODE_ENV === "production") {
+    return "";
+  }
+  try {
+    const jar = await cookies();
+    return jar.get(DEV_OTP_COOKIE)?.value ?? "";
+  } catch {
+    return "";
+  }
+}
+
 export async function sendStudentVerification(user: {
   id: string;
   name: string;
@@ -48,16 +89,18 @@ export async function sendStudentVerification(user: {
       email: user.email,
       otpCode: otp,
     });
-    const persist =
-      result.sent ||
-      (!isOtpEmailConfigured() && process.env.NODE_ENV !== "production");
-    if (persist) {
-      await issueHashedToken(user.id, "VERIFY_EMAIL", otp, OTP_TTL_MS);
+    await issueHashedToken(user.id, "VERIFY_EMAIL", otp, OTP_TTL_MS);
+    if (result.sent) {
+      await clearDevOtp();
+    } else {
+      await rememberDevOtp(otp);
     }
     return result;
   } catch (error) {
     console.error("[verify-email] send failed", error);
-    return { sent: false as const };
+    await issueHashedToken(user.id, "VERIFY_EMAIL", otp, OTP_TTL_MS);
+    await rememberDevOtp(otp);
+    return { sent: false as const, reason: "Could not send the verification email." };
   }
 }
 
@@ -161,7 +204,7 @@ export async function resendVerificationOtpAction(
         return {
           error:
             result.reason ||
-            "We could not send the verification email. Check Resend and try again.",
+            "We could not send the verification email. Please try again in a moment.",
           message: "",
         };
       }

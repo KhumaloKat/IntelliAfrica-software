@@ -942,6 +942,11 @@ html[data-theme="dark"] .home-steps span {
 }
 
 @media (max-width: 991px) {
+  .ct-hero .ct-orbits,
+  .ct-hero .ct-offer-marks {
+    display: none;
+  }
+
   .ia-site .training-areas {
     padding: 64px 0 72px;
   }

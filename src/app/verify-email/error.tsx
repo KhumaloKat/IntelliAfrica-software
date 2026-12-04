@@ -15,8 +15,7 @@ export default function VerifyEmailError({
             <h2>Unable to load this page</h2>
             <p className="page-heading-intro">
               The verification page hit a server error. Reload and try Resend
-              code again. If email still does not arrive, check RESEND_API_KEY
-              and RESEND_FROM on the server.
+              code again. The exact send error is shown under Resend code.
             </p>
             <button type="button" className="btn btn-primary" onClick={reset}>
               Try again

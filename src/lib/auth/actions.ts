@@ -12,7 +12,19 @@ import { prisma } from "@/lib/db";
 
 export type AuthFormState = {
   error: string;
+  name?: string;
+  email?: string;
 };
+
+function isNextRedirect(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "digest" in error &&
+    typeof (error as { digest: unknown }).digest === "string" &&
+    (error as { digest: string }).digest.startsWith("NEXT_REDIRECT")
+  );
+}
 
 const GENERIC_LOGIN_ERROR = "Invalid email or password.";
 const GENERIC_REGISTER_ERROR = "Could not create the account. Please try again.";
@@ -99,10 +111,14 @@ export async function loginAction(
       return { error: GENERIC_LOGIN_ERROR };
     }
   } catch (error) {
-    if (error instanceof AuthError) {
-      return { error: GENERIC_LOGIN_ERROR };
+    if (isNextRedirect(error)) {
+      throw error;
     }
-    throw error;
+    if (error instanceof AuthError) {
+      redirect("/login?error=1");
+    }
+    console.error("[login]", error);
+    redirect("/login?error=1");
   }
 
   if (!user) {
@@ -127,6 +143,10 @@ export async function registerAction(
   _prev: AuthFormState,
   formData: FormData,
 ): Promise<AuthFormState> {
+  const nameValue = String(formData.get("name") ?? "");
+  const emailValue = String(formData.get("email") ?? "");
+  const preserved = { name: nameValue, email: emailValue };
+
   const parsed = registerSchema.safeParse({
     name: formData.get("name"),
     email: formData.get("email"),
@@ -136,6 +156,7 @@ export async function registerAction(
 
   if (!parsed.success) {
     return {
+      ...preserved,
       error:
         "Enter a valid name, email, and password (8+ characters, including uppercase, lowercase, and a number).",
     };
@@ -144,78 +165,64 @@ export async function registerAction(
   const email = parsed.data.email.trim().toLowerCase();
   const callbackUrl = formData.get("callbackUrl");
 
+  let user: { id: string; name: string; email: string; role: string } | null = null;
+
   try {
-    let user:
-      | { id: string; name: string; email: string; role: string }
-      | null = null;
-
-    try {
-      user = await prisma.user.create({
-        data: {
-          name: parsed.data.name,
-          email,
-          passwordHash: await bcrypt.hash(parsed.data.password, 12),
-          role: "STUDENT",
-          isEmailVerified: false,
-        },
-        select: { id: true, name: true, email: true, role: true },
-      });
-    } catch (error) {
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === "P2002"
-      ) {
-        const existing = await prisma.user.findUnique({
-          where: { email },
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            role: true,
-            isEmailVerified: true,
-          },
-        });
-        if (
-          existing &&
-          existing.role === "STUDENT" &&
-          !existing.isEmailVerified
-        ) {
-          user = existing;
-        } else {
-          return { error: GENERIC_REGISTER_ERROR };
-        }
-      } else {
-        console.error("[register] create failed", error);
-        return { error: GENERIC_REGISTER_ERROR };
-      }
-    }
-
-    if (!user) {
-      return { error: GENERIC_REGISTER_ERROR };
-    }
-
-    const mail = await sendStudentVerification(user);
-    const callback =
-      typeof callbackUrl === "string" && callbackUrl
-        ? `&callbackUrl=${encodeURIComponent(callbackUrl)}`
-        : "";
-    const mailQuery = mail.sent ? "" : "&mail=0";
-    redirect(
-      `/verify-email?email=${encodeURIComponent(email)}${callback}${mailQuery}`,
-    );
+    user = await prisma.user.create({
+      data: {
+        name: parsed.data.name,
+        email,
+        passwordHash: await bcrypt.hash(parsed.data.password, 12),
+        role: "STUDENT",
+        isEmailVerified: false,
+      },
+      select: { id: true, name: true, email: true, role: true },
+    });
   } catch (error) {
-    if (
-      typeof error === "object" &&
-      error &&
-      "digest" in error &&
-      typeof error.digest === "string" &&
-      error.digest.startsWith("NEXT_REDIRECT")
-    ) {
+    if (isNextRedirect(error)) {
       throw error;
     }
-    console.error("[register]", error);
-    return { error: GENERIC_REGISTER_ERROR };
+    if (
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2002"
+    ) {
+      const existing = await prisma.user.findUnique({
+        where: { email },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          role: true,
+          isEmailVerified: true,
+        },
+      });
+      if (existing && existing.role === "STUDENT" && !existing.isEmailVerified) {
+        user = existing;
+      } else {
+        return {
+          ...preserved,
+          error: "An account already exists for this email. Sign in, or reset your password.",
+        };
+      }
+    } else {
+      console.error("[register] create failed", error);
+      return { ...preserved, error: GENERIC_REGISTER_ERROR };
+    }
   }
+
+  if (!user) {
+    return { ...preserved, error: GENERIC_REGISTER_ERROR };
+  }
+
+  const mail = await sendStudentVerification(user);
+  const callback =
+    typeof callbackUrl === "string" && callbackUrl
+      ? `&callbackUrl=${encodeURIComponent(callbackUrl)}`
+      : "";
+  const mailQuery = mail.sent ? "" : "&mail=0";
+  redirect(
+    `/verify-email?email=${encodeURIComponent(email)}${callback}${mailQuery}`,
+  );
 }
 
 export async function logoutAction() {

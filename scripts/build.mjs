@@ -30,8 +30,8 @@ run("npx", ["prisma", "generate"], {
 
 if (hasDatabase) {
   run("npx", ["prisma", "migrate", "deploy"]);
-  run("npx", ["tsx", "prisma/seed-team.ts"]);
   run("npx", ["tsx", "prisma/seed-catalogue.ts"]);
+  run("npx", ["tsx", "prisma/seed-team.ts"]);
   run("npx", ["tsx", "prisma/seed-admin.ts"]);
 }
 

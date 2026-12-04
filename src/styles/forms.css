@@ -65,13 +65,26 @@
 }
 
 .ge-form a,
-.ge-auth-form a,
-.ge-form .auth-text-button,
-.ge-auth-form .auth-text-button {
+.ge-auth-form a {
   color: var(--form-teal);
   font-weight: 600;
+}
+
+.auth-resend-form button,
+.auth-text-button,
+.ge-form .auth-text-button,
+.ge-auth-form .auth-text-button {
+  -webkit-appearance: none;
+  appearance: none;
   background: none;
   border: 0;
   padding: 0;
+  color: #2d9a5a;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.auth-resend-form button:hover,
+.auth-text-button:hover {
+  color: #247a48;
 }

@@ -7,7 +7,7 @@ export const RESEND_COOLDOWN_MS = 60 * 1000;
 export const LOGIN_GRANT_TTL_MS = 2 * 60 * 1000;
 
 function pepper() {
-  return process.env.AUTH_SECRET ?? process.env.AUTH_SECRET ?? "intelli-africa-otp-pepper";
+  return process.env.AUTH_SECRET?.trim() || process.env.NEXTAUTH_SECRET?.trim() || "intelli-africa-otp-pepper";
 }
 
 export function generateOtp() {

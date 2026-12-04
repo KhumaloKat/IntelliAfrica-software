@@ -18,8 +18,22 @@ export function RegisterForm({ callbackUrl }: { callbackUrl?: string }) {
         verification code before you can sign in.
       </p>
       {callbackUrl ? <input type="hidden" name="callbackUrl" value={callbackUrl} /> : null}
-      <input name="name" type="text" autoComplete="name" placeholder="Full name *" required />
-      <input name="email" type="email" autoComplete="email" placeholder="Email *" required />
+      <input
+        name="name"
+        type="text"
+        autoComplete="name"
+        placeholder="Full name *"
+        defaultValue={state.name ?? ""}
+        required
+      />
+      <input
+        name="email"
+        type="email"
+        autoComplete="email"
+        placeholder="Email *"
+        defaultValue={state.email ?? ""}
+        required
+      />
       <input
         name="password"
         type="password"

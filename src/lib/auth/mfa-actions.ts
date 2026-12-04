@@ -45,10 +45,20 @@ export async function confirmMfa(
       return { error: "The sign-in could not be completed. Request a new code." };
     }
   } catch (error) {
-    if (error instanceof AuthError) {
-      return { error: "The sign-in could not be completed. Request a new code." };
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "digest" in error &&
+      typeof error.digest === "string" &&
+      error.digest.startsWith("NEXT_REDIRECT")
+    ) {
+      throw error;
     }
-    throw error;
+    if (error instanceof AuthError) {
+      redirect("/login?error=1");
+    }
+    console.error("[mfa]", error);
+    redirect("/login?error=1");
   }
   redirect(
     resolvePostLoginPath(

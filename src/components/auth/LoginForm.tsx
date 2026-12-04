@@ -1,16 +1,14 @@
-"use client";
-
 import Link from "next/link";
-import { useActionState } from "react";
-import { loginAction, type AuthFormState } from "@/lib/auth/actions";
 
-const initialState: AuthFormState = { error: "" };
-
-export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
-  const [state, formAction, pending] = useActionState(loginAction, initialState);
-
+export function LoginForm({
+  callbackUrl,
+  error,
+}: {
+  callbackUrl?: string;
+  error?: string;
+}) {
   return (
-    <form className="ge-form ge-auth-form" action={formAction}>
+    <form className="ge-form ge-auth-form" action="/api/login" method="post">
       <h2>Login</h2>
       <p className="ge-muted">
         Sign in with the email and password for your IntelliAfrica account.
@@ -24,14 +22,12 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
         placeholder="Password *"
         required
       />
-      {state.error ? (
+      {error ? (
         <p className="auth-form-error" role="alert">
-          {state.error}
+          {error}
         </p>
       ) : null}
-      <button type="submit" disabled={pending}>
-        {pending ? "Signing in..." : "Login"}
-      </button>
+      <button type="submit">Login</button>
       <p className="auth-form-copy">
         <Link href="/forgot-password">Forgot password?</Link>
       </p>

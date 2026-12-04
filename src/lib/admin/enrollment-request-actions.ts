@@ -132,7 +132,7 @@ export async function sendEnrollmentQuote(
     return {
       error: "",
       message:
-        "Quote saved. RESEND_API_KEY is not configured, so no applicant email was sent.",
+        "Quote saved. Email sending is not configured on this server, so no applicant email was sent.",
     };
   }
 
