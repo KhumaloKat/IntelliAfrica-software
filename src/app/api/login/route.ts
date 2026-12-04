@@ -81,13 +81,7 @@ export async function POST(request: Request) {
   }
 
   const destination = resolvePostLoginPath(
-    user.role === "ADMIN"
-      ? "ADMIN"
-      : user.role === "INSTRUCTOR"
-        ? "INSTRUCTOR"
-        : user.role === "EMPLOYER"
-          ? "EMPLOYER"
-          : "STUDENT",
+    user.role === "EMPLOYER" ? "EMPLOYER" : "STUDENT",
     typeof callbackUrl === "string" ? callbackUrl : undefined,
   );
 
